@@ -113,6 +113,8 @@ class Store:
         self.lock = threading.RLock()
         self.rules = dict(DEFAULT_RULES)
         self.follow_previews = {}
+        self.inference_previews = {}
+        self.pairing_edit_previews = {}
         self.tournament = None
         saved = None
         if self.path.exists():
@@ -146,13 +148,18 @@ class Store:
         self.forecast = workspace_view(self.tournament, self.rules)
 
     def state(self):
+        from .rule_catalog import rule_catalog
+        from .feeds import snapshot_hash
+        from .player_facts import player_facts_map
+        from .projection import round_summary
         status = follow_status(self.tournament, self.rules) if self.tournament.get("tracking") else None
         if status and self.forecast.get("status") != "ok":
             status["readiness"]["ready"] = False
             status["readiness"]["issues"] = list(dict.fromkeys(status["readiness"]["issues"] + self.forecast.get("issues", [])))
-        return deepcopy({"tournament": self.tournament, "rules": self.rules,
-                         "forecast": self.forecast, "sources": CATALOG, "engines": engine_status(),
-                         "followStatus": status, "directorStatus": self.director_status()})
+        return deepcopy({"tournament": self.tournament, "rules": self.rules, "workspaceHash": snapshot_hash(self.tournament),
+                         "forecast": self.forecast, "playerFacts": player_facts_map(self.tournament),
+                         "roundSummary": round_summary(self.tournament), "sources": CATALOG, "engines": engine_status(),
+                         "followStatus": status, "directorStatus": self.director_status(), "ruleCatalog": rule_catalog()})
 
     def director_status(self):
         if not is_managed(self.tournament):
@@ -302,6 +309,53 @@ def make_handler(store, config=None):
                 return False
             return True
 
+        def apply_inferred_settings(self, body):
+            from .forecast_settings import forecast_fingerprint, normalize_forecast_settings
+            with store.lock:
+                pending = store.inference_previews.get(body.get("previewId"))
+                if not pending or time.monotonic()-pending[0] > 900:
+                    self.json({"error": "This rule comparison expired. Compare the published rounds again."}, 409)
+                    return
+                if is_managed(store.tournament) or forecast_fingerprint(store.tournament, store.rules) != pending[1]:
+                    self.json({"error": "Rules or results changed after this comparison. Compare them again before selecting a hypothesis."}, 409)
+                    return
+                comparison = pending[2]
+                candidate = next((item for item in comparison.get("candidates", []) if item.get("id") == body.get("candidateId")), None)
+                if not candidate or candidate.get("status") not in {"complete", "partial"} or not candidate.get("metrics", {}).get("opponentComparable"):
+                    raise ValueError("Choose an assessed hypothesis with comparable published pairings.")
+                tournament, rules = deepcopy(store.tournament), normalize_rules(candidate["rules"])
+                acceleration = candidate["acceleration"]
+                previous_acceleration = tournament.get("acceleration", "none")
+                if isinstance(previous_acceleration, dict):
+                    previous_acceleration = previous_acceleration.get("method", "none")
+                manual_points = any(v.get("points", 0) for player in tournament["players"] for v in player.get("virtualPoints", []))
+                if manual_points:
+                    previous_acceleration = "manual"
+                if acceleration in {"none", "baku"} and manual_points:
+                    raise ValueError("Review existing manual virtual points before selecting a different acceleration model.")
+                if acceleration == "baku":
+                    tournament["acceleration"] = "baku"
+                elif acceleration in {"none", "manual"}:
+                    tournament.pop("acceleration", None)
+                else:
+                    raise ValueError("This acceleration hypothesis is unsupported.")
+                changed = [key for key in rules if rules[key] != store.rules[key]]
+                settings = normalize_forecast_settings(tournament.get("forecastSettings"))
+                settings["ruleKnowledge"].update({key: "assumed" for key in changed})
+                if acceleration != previous_acceleration:
+                    settings["eventKnowledge"]["acceleration"] = "assumed"
+                tournament["forecastSettings"] = settings
+                tracking = tournament.setdefault("tracking", {"enabled": True})
+                if tracking.get("profile", "unknown") == "unknown":
+                    tracking["assumedProfile"] = rules["profile"]
+                tracking["inferredHypothesis"] = {"appliedAt": datetime.now(timezone.utc).isoformat(),
+                    "candidateId": candidate["id"], "profile": rules["profile"], "acceleration": acceleration,
+                    "evidence": deepcopy(candidate["metrics"]), "roundsUsed": comparison.get("roundsUsed", []),
+                    "rulesChanged": changed, "description": "Selected from observed pairing evidence; unconfirmed hypothesis."}
+                result = store.apply(tournament, rules)
+                store.inference_previews.pop(body.get("previewId"), None)
+                self.json(result)
+
         def authorized_api(self, path):
             if path == "/api/health" or not path.startswith("/api/") or configuration.authorized(self.headers.get("Authorization")):
                 return True
@@ -327,6 +381,9 @@ def make_handler(store, config=None):
             elif parsed.path == "/api/state":
                 with store.lock:
                     self.json(store.state())
+            elif parsed.path == "/api/rules":
+                from .rule_catalog import rule_catalog
+                self.json(rule_catalog())
             elif parsed.path == "/api/follow/status":
                 with store.lock:
                     self.json(store.state()["followStatus"] or follow_status(store.tournament, store.rules))
@@ -397,10 +454,13 @@ def make_handler(store, config=None):
                 self.json({"error": "Unknown API route."}, 404)
             else:
                 static_paths = {"/": "index.html", "/index.html": "index.html", "/app.js": "app.js", "/styles.css": "styles.css",
-                                "/simulation.js": "simulation.js", "/follow.js": "follow.js", "/director.js": "director.js", "/pwa.js": "pwa.js", "/sw.js": "sw.js", "/offline.html": "offline.html",
+                                "/simulation.js": "simulation.js", "/follow.js": "follow.js", "/director.js": "director.js", "/rule-controls.js": "rule-controls.js", "/pairing-edits.js": "pairing-edits.js", "/pwa.js": "pwa.js", "/sw.js": "sw.js", "/offline.html": "offline.html",
                                 "/manifest.webmanifest": "manifest.webmanifest"}
                 for name in ("icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "icon.svg"):
                     static_paths["/icons/" + name] = "icons/" + name
+                static_paths["/live-rounds.js"] = "live-rounds.js"
+                static_paths["/opponent-forecast.js"] = "opponent-forecast.js"
+                static_paths["/player-facts.js"] = "player-facts.js"
                 relative = static_paths.get(parsed.path)
                 if not relative or not (ROOT / "web" / relative).is_file():
                     self.json({"error": "Not found."}, 404)
@@ -483,15 +543,23 @@ def make_handler(store, config=None):
                         rules = dict(DEFAULT_RULES) if path.endswith("/new") else dict(store.rules)
                         tracking = tournament["tracking"]
                         if tracking["profile"] in {"us-chess", "fide-dutch"}:
+                            if rules["profile"] != tracking["profile"]:
+                                from .pairing import PROFILE_DEFAULTS
+                                rules.update(PROFILE_DEFAULTS.get(tracking["profile"], {}))
                             rules["profile"] = tracking["profile"]
                         if tracking.get("firstRoundColor"):
                             rules["firstRoundColor"] = tracking["firstRoundColor"]
+                        if "rules" in body:
+                            if not isinstance(body["rules"], dict):
+                                raise ValueError("Pairing rules must be an object.")
+                            rules = normalize_rules({**rules, **body["rules"]})
                         self.json(store.apply(tournament, rules, replace_workspace=path.endswith("/new")))
                 elif path == "/api/follow/preview":
                     from .feeds import fetch_feed, parse_feed_bytes, preview_feed
                     source_url = body.get("url")
                     if source_url:
-                        fetched = fetch_feed(source_url, section=body.get("section"))
+                        fetched = fetch_feed(source_url, section=body.get("section"),
+                                             report_type=body.get("reportType"), round_filter=body.get("round"))
                         incoming, source_url = fetched["tournament"], fetched["sourceUrl"]
                     elif isinstance(body.get("text"), str):
                         incoming = parse_feed_bytes(body["text"].encode("utf-8"), body.get("filename", "standings.csv"), section=body.get("section"))
@@ -501,6 +569,9 @@ def make_handler(store, config=None):
                         raise ValueError("Provide a standings URL, pasted standings, or an imported tournament preview.")
                     with store.lock:
                         preview = preview_feed(store.tournament, incoming, source_url=source_url)
+                        preview["sourceSelection"] = {"reportType": body.get("reportType", "auto"),
+                                                      "section": str(body["section"]) if body.get("section") is not None else "",
+                                                      "round": body.get("round") or ""}
                         preview_id = secrets.token_urlsafe(18)
                         now = time.monotonic()
                         store.follow_previews = {key: value for key, value in store.follow_previews.items() if now - value[0] < 900}
@@ -509,7 +580,7 @@ def make_handler(store, config=None):
                         store.follow_previews[preview_id] = (now, deepcopy(preview))
                         self.json({**preview, "previewId": preview_id})
                 elif path == "/api/follow/apply":
-                    from .feeds import snapshot_hash
+                    from .feeds import snapshot_hash, automatic_update_reasons
                     with store.lock:
                         pending = store.follow_previews.get(body.get("previewId"))
                         if not pending or time.monotonic() - pending[0] > 900:
@@ -519,17 +590,132 @@ def make_handler(store, config=None):
                         if snapshot_hash(store.tournament) != preview["baseHash"]:
                             self.json({"error": "Tournament settings or results changed after this preview. Refresh and review the source again."}, 409)
                             return
+                        if "automatic" in body and not isinstance(body["automatic"], bool):
+                            raise ValueError("Automatic following must be true or false.")
+                        if body.get("automatic"):
+                            reasons = automatic_update_reasons(store.tournament, preview)
+                            if reasons:
+                                self.json({"error":"This source update needs review: " + " ".join(reasons),"code":"SOURCE_REVIEW_REQUIRED","autoApplySafe":False,"autoApplyReasons":reasons},409)
+                                return
                         tournament = deepcopy(preview["tournament"])
                         tracking = tournament.setdefault("tracking", {"enabled": True})
                         tracking["lastAppliedAt"] = datetime.now(timezone.utc).isoformat()
                         refreshed_source = tournament.get("provenance", {}).get("lastStandingsRefresh", {}).get("source", "")
                         if refreshed_source.startswith("https://"):
                             tracking["sourceUrl"] = refreshed_source
+                            selection = preview.get("sourceSelection", {})
+                            tracking["sourceReportType"] = selection.get("reportType") or "auto"
+                            tracking["sourceSection"] = selection.get("section") or ""
+                            tracking["sourceRound"] = selection.get("round") or ""
                         self.json(store.apply(tournament))
                         store.follow_previews.pop(body["previewId"], None)
+                elif path in {"/api/pairings/edit/preview", "/api/pairings/results/preview"}:
+                    from .pairing_edits import preview_pairing_edit
+                    from .live_results import preview_result_edit
+                    with store.lock:
+                        preview = preview_result_edit(store.tournament, body, store.rules) if path.endswith("/results/preview") else preview_pairing_edit(store.tournament, body)
+                        now = time.monotonic()
+                        store.pairing_edit_previews = {key: value for key, value in store.pairing_edit_previews.items() if now - value[0] < 900}
+                        if len(store.pairing_edit_previews) >= 10:
+                            store.pairing_edit_previews.pop(next(iter(store.pairing_edit_previews)))
+                        preview_id = secrets.token_urlsafe(18)
+                        store.pairing_edit_previews[preview_id] = (now, deepcopy(preview))
+                        self.json({**preview, "previewId": preview_id})
+                elif path == "/api/pairings/edit/apply":
+                    from .pairing_edits import apply_pairing_edit
+                    with store.lock:
+                        pending = store.pairing_edit_previews.get(body.get("previewId"))
+                        if not pending or time.monotonic() - pending[0] > 900:
+                            self.json({"error": "This pairing correction preview expired. Review the current round again."}, 409)
+                            return
+                        tournament = apply_pairing_edit(store.tournament, pending[1],
+                                                        confirm_outcome_review=body.get("confirmOutcomeReview", False))
+                        self.json(store.apply(tournament))
+                        store.pairing_edit_previews.pop(body["previewId"], None)
+                elif path == "/api/inference":
+                    from .inference import infer_settings
+                    from .forecast_settings import forecast_fingerprint
+                    with store.lock:
+                        if is_managed(store.tournament):
+                            raise ValueError("Learning settings is for following an event. Managed events use their announced rules.")
+                        tournament, rules = deepcopy(store.tournament), deepcopy(store.rules)
+                        fingerprint = forecast_fingerprint(tournament, rules)
+                    comparison = infer_settings(tournament, rules, settings=body.get("settings"))
+                    with store.lock:
+                        if forecast_fingerprint(store.tournament, store.rules) != fingerprint:
+                            self.json({"error": "The event changed during the comparison. Compare its current published rounds again."}, 409)
+                            return
+                        now = time.monotonic()
+                        store.inference_previews = {key: value for key, value in store.inference_previews.items() if now-value[0] < 900}
+                        if len(store.inference_previews) >= 10:
+                            store.inference_previews.pop(next(iter(store.inference_previews)))
+                        preview_id = secrets.token_urlsafe(18)
+                        store.inference_previews[preview_id] = (now, fingerprint, deepcopy(comparison))
+                        self.json({**comparison, "previewId": preview_id})
+                elif path == "/api/inference/apply":
+                    self.apply_inferred_settings(body)
+                elif path == "/api/confidence":
+                    from .confidence import analyze_confidence
+                    from .projection import analyze_projection, recommended_target_round, round_summary
+                    from .forecast_settings import forecast_fingerprint, normalize_forecast_settings
+                    with store.lock:
+                        from .feeds import snapshot_hash
+                        if body.get("expectedWorkspaceHash") is not None and body["expectedWorkspaceHash"] != snapshot_hash(store.tournament):
+                            self.json({"error":"Saved tournament data changed. Refresh the latest forecast.","code":"STALE_WORKSPACE"},409)
+                            return
+                        if is_managed(store.tournament):
+                            raise ValueError("Confidence analysis is for forecasts. Managed rounds use reviewed fixed assignments in Run tournament.")
+                        summary = round_summary(store.tournament)
+                        if body.get("targetRound") is not None:
+                            from .validation import integer
+                            requested_target = integer(body["targetRound"], "Forecast round", 1, store.tournament["rounds"])
+                            if requested_target <= summary["latestPublishedRound"]:
+                                raise ValueError("That round's pairings are already published. Refresh the source and forecast the next unpublished round.")
+                        if summary["targetRound"] is None and body.get("targetRound") is None:
+                            store.forecast.pop("confidence", None)
+                            self.json({"confidence": None, "roundSummary": summary,
+                                       "status": "complete" if summary["sectionComplete"] else "final-round-published"})
+                            return
+                        tournament, rules, base = deepcopy(store.tournament), deepcopy(store.rules), deepcopy(store.forecast)
+                        fingerprint = forecast_fingerprint(tournament, rules)
+                        for key in ("inputHash", "rulesHash"):
+                            if body.get(key) is not None and body[key] != base.get(key):
+                                self.json({"error": "The forecast changed. Reload it before analyzing confidence."}, 409)
+                                return
+                        settings = normalize_forecast_settings(body.get("forecastSettings", tournament.get("forecastSettings")))
+                    target = body.get("targetRound", recommended_target_round(tournament))
+                    if "targetRound" in body:
+                        from .validation import integer
+                        target = integer(target, "Forecast round", 1, tournament["rounds"])
+                    if target == tournament["completedRounds"] + 1:
+                        assessment = analyze_confidence(tournament, rules, base, settings=settings)
+                    else:
+                        assessment = analyze_projection(tournament, rules, base, target_round=target, settings=settings)
+                    with store.lock:
+                        if forecast_fingerprint(store.tournament, store.rules) != fingerprint:
+                            self.json({"error": "Rules or results changed during the analysis. Analyze the current forecast again."}, 409)
+                            return
+                        # Derived analysis is read-only and never enters tournament history or saved rules.
+                        store.forecast["confidence"] = assessment
+                        self.json({"confidence": assessment, "inputHash": base.get("inputHash"),
+                                   "rulesHash": base.get("rulesHash"), "snapshotHash": fingerprint})
                 elif path == "/api/forecast":
                     with store.lock:
                         tournament = deepcopy(body.get("tournament") or store.tournament)
+                        if "forecastSettings" in body:
+                            from .forecast_settings import normalize_forecast_settings
+                            tournament["forecastSettings"] = normalize_forecast_settings(body["forecastSettings"])
+                        if "acceleration" in body:
+                            selected = body["acceleration"]
+                            if selected not in {"none", "baku", "manual"}:
+                                raise ValueError("Choose a supported acceleration model.")
+                            manual = any(v.get("points", 0) for p in tournament["players"] for v in p.get("virtualPoints", []))
+                            if manual and selected != "manual":
+                                raise ValueError("Review entered manual virtual points before selecting another acceleration model.")
+                            if selected == "baku":
+                                tournament["acceleration"] = "baku"
+                            else:
+                                tournament.pop("acceleration", None)
                         if tournament.get("tracking", {}).get("profile") == "unknown" and isinstance(body.get("rules"), dict):
                             tournament["tracking"]["assumedProfile"] = normalize_rules(body["rules"])["profile"]
                         self.json(store.apply(tournament, body.get("rules", store.rules))["forecast"])

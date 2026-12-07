@@ -1,0 +1,117 @@
+{
+  "mappedDefinitivePairingNumbers": 0,
+  "mappedEqualRatingTies": [
+    {
+      "players": [
+        {
+          "id": "10212430",
+          "name": "Beavers, Carl T"
+        },
+        {
+          "id": "12412040",
+          "name": "Brack, Frank Edward"
+        }
+      ],
+      "rating": 1912,
+      "schedule": "Open 4-Day"
+    },
+    {
+      "players": [
+        {
+          "id": "33234618",
+          "name": "FAID Jr., GAMAL BELAL"
+        },
+        {
+          "id": "33245318",
+          "name": "Fuselier, Ian"
+        },
+        {
+          "id": "31717987",
+          "name": "Reeves, Hector"
+        }
+      ],
+      "rating": 0,
+      "schedule": "Open 4-Day"
+    },
+    {
+      "players": [
+        {
+          "id": "11352758",
+          "name": "Riley, Nathaniel"
+        },
+        {
+          "id": "16727150",
+          "name": "Rowe-Watters, Chauncey"
+        }
+      ],
+      "rating": 1900,
+      "schedule": "Open 4-Day"
+    }
+  ],
+  "mappedUnrated": [
+    {
+      "id": "33234618",
+      "name": "FAID Jr., GAMAL BELAL",
+      "schedule": "Open 4-Day"
+    },
+    {
+      "id": "33245318",
+      "name": "Fuselier, Ian",
+      "schedule": "Open 4-Day"
+    },
+    {
+      "id": "31717987",
+      "name": "Reeves, Hector",
+      "schedule": "Open 4-Day"
+    }
+  ],
+  "open-3-day": {
+    "definitivePairingNumbers": 0,
+    "firstPlayerShape": {
+      "active": true,
+      "id": "12533911",
+      "name": "Apper, Lorna Zoe",
+      "rating": 0,
+      "results": [],
+      "sourceId": "12533911"
+    },
+    "nonzeroRatings": 0,
+    "provenance": {
+      "format": "Standings table",
+      "importedAt": "2026-11-26T00:34:00.037693+00:00",
+      "importedFile": "registration-report (1).csv",
+      "lastImportedAt": "2026-11-26T00:34:00.037700+00:00",
+      "source": "registration-report (1).csv"
+    },
+    "scheduledByeRecords": 0,
+    "warnings": [
+      "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+      "This standings source supplies no round history. Totals do not establish opponents, results or played colors."
+    ]
+  },
+  "open-4-day": {
+    "definitivePairingNumbers": 0,
+    "firstPlayerShape": {
+      "active": true,
+      "id": "33182772",
+      "name": "Anderson, Michael",
+      "rating": 0,
+      "results": [],
+      "sourceId": "33182772"
+    },
+    "nonzeroRatings": 0,
+    "provenance": {
+      "format": "Standings table",
+      "importedAt": "2026-11-26T00:34:00.034942+00:00",
+      "importedFile": "registration-report.csv",
+      "lastImportedAt": "2026-11-26T00:34:00.034949+00:00",
+      "source": "registration-report.csv"
+    },
+    "scheduledByeRecords": 0,
+    "warnings": [
+      "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+      "This standings source supplies no round history. Totals do not establish opponents, results or played colors."
+    ]
+  },
+  "ratingsByesWarningCoverage": "See each parser warnings; parser-provided nonzero rating and bye counts above are zero although source columns exist."
+}

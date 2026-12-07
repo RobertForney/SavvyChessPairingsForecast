@@ -22,6 +22,9 @@ def validate_tournament(raw):
     if not isinstance(raw, dict):
         raise ValueError("Tournament must be a JSON object.")
     result = deepcopy(raw)
+    if "forecastSettings" in raw:
+        from .forecast_settings import normalize_forecast_settings
+        result["forecastSettings"] = normalize_forecast_settings(raw["forecastSettings"])
     result["name"] = str(raw.get("name", "Untitled tournament"))[:240]
     result["section"] = str(raw.get("section", "Open"))[:120]
     result["rounds"] = integer(raw.get("rounds", 7), "Tournament rounds", 1, 50)

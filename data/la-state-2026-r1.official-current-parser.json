@@ -1,0 +1,470 @@
+{
+  "acceleration": "unknown",
+  "firstRoundColor": null,
+  "name": "Official registration-only R1 reconstruction",
+  "players": [
+    {
+      "active": true,
+      "id": "33182772",
+      "name": "Anderson, Michael",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "33182772"
+    },
+    {
+      "active": true,
+      "id": "12876351",
+      "name": "Baxter, Paul Anthony",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "12876351"
+    },
+    {
+      "active": true,
+      "id": "10212430",
+      "name": "Beavers, Carl T",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "10212430"
+    },
+    {
+      "active": true,
+      "id": "12412040",
+      "name": "Brack, Frank Edward",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "12412040"
+    },
+    {
+      "active": true,
+      "id": "30945472",
+      "name": "Breaux, Jacob",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "30945472"
+    },
+    {
+      "active": true,
+      "id": "32530917",
+      "name": "Brooks, Sara",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32530917"
+    },
+    {
+      "active": true,
+      "id": "31906704",
+      "name": "Butler, Bryan",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "31906704"
+    },
+    {
+      "active": true,
+      "id": "12595721",
+      "name": "Casby, Joseph",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "12595721"
+    },
+    {
+      "active": true,
+      "id": "12497048",
+      "name": "Caveney, Adam S",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "12497048"
+    },
+    {
+      "active": true,
+      "id": "32420868",
+      "name": "Cloud, Kevin",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32420868"
+    },
+    {
+      "active": true,
+      "id": "32420924",
+      "name": "Cloud, Mason",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32420924"
+    },
+    {
+      "active": true,
+      "id": "11489061",
+      "name": "Costanza, Mitchell",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "11489061"
+    },
+    {
+      "active": true,
+      "id": "33234618",
+      "name": "FAID Jr., GAMAL BELAL",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "33234618"
+    },
+    {
+      "active": true,
+      "id": "33245318",
+      "name": "Fuselier, Ian",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "33245318"
+    },
+    {
+      "active": true,
+      "id": "12694454",
+      "name": "Hargrove, James Eryk",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "12694454"
+    },
+    {
+      "active": true,
+      "id": "16531240",
+      "name": "Janusa, Austin",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "16531240"
+    },
+    {
+      "active": true,
+      "id": "32556798",
+      "name": "Lutz, Nicholas",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32556798"
+    },
+    {
+      "active": true,
+      "id": "32190448",
+      "name": "Marks, Jonathon",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32190448"
+    },
+    {
+      "active": true,
+      "id": "30190077",
+      "name": "Martin, Malik",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "30190077"
+    },
+    {
+      "active": true,
+      "id": "15446333",
+      "name": "Ner, John Kenneth T",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "15446333"
+    },
+    {
+      "active": true,
+      "id": "11489052",
+      "name": "Phillips, Rene W",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "11489052"
+    },
+    {
+      "active": true,
+      "id": "31717987",
+      "name": "Reeves, Hector",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "31717987"
+    },
+    {
+      "active": true,
+      "id": "32528885",
+      "name": "Reyes, Oshrie Jhames",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32528885"
+    },
+    {
+      "active": true,
+      "id": "32528936",
+      "name": "Reyes, Prince Jhamie",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32528936"
+    },
+    {
+      "active": true,
+      "id": "11352758",
+      "name": "Riley, Nathaniel",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "11352758"
+    },
+    {
+      "active": true,
+      "id": "32699022",
+      "name": "Rodriguez, Abdiel David",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32699022"
+    },
+    {
+      "active": true,
+      "id": "16727150",
+      "name": "Rowe-Watters, Chauncey",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "16727150"
+    },
+    {
+      "active": true,
+      "id": "14659094",
+      "name": "Serice, Jackson",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "14659094"
+    },
+    {
+      "active": true,
+      "id": "16088776",
+      "name": "Stewart, Aubrey Elijah",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "16088776"
+    },
+    {
+      "active": true,
+      "id": "30692424",
+      "name": "Wells, Torian Latravis",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "30692424"
+    },
+    {
+      "active": true,
+      "id": "15137535",
+      "name": "Wilder, Marcel Eugene",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "15137535"
+    },
+    {
+      "active": true,
+      "id": "30770821",
+      "name": "Yuan, Roy",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "30770821"
+    },
+    {
+      "active": true,
+      "id": "32349288",
+      "name": "Ziemba, Radoslaw",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 4-Day",
+      "sourceId": "32349288"
+    },
+    {
+      "active": true,
+      "id": "12533911",
+      "name": "Apper, Lorna Zoe",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "12533911"
+    },
+    {
+      "active": true,
+      "id": "12568990",
+      "name": "Bennett, Roland D",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "12568990"
+    },
+    {
+      "active": true,
+      "id": "32824058",
+      "name": "Braband, Bryce Carter",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "32824058"
+    },
+    {
+      "active": true,
+      "id": "32824009",
+      "name": "Braband, Jude",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "32824009"
+    },
+    {
+      "active": true,
+      "id": "32684996",
+      "name": "Cryer, Anthony",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "32684996"
+    },
+    {
+      "active": true,
+      "id": "31396931",
+      "name": "Dela Bajan, Vaughn Daemian",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "31396931"
+    },
+    {
+      "active": true,
+      "id": "12546378",
+      "name": "Etienne, Jace A",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "12546378"
+    },
+    {
+      "active": true,
+      "id": "14069988",
+      "name": "Forney, Robert",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "14069988"
+    },
+    {
+      "active": true,
+      "id": "17055557",
+      "name": "Kabachnik, Kevin",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "17055557"
+    },
+    {
+      "active": true,
+      "id": "12845401",
+      "name": "FM Matta, Nicholas F",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "12845401"
+    },
+    {
+      "active": true,
+      "id": "10379504",
+      "name": "Minvielle, Steven L",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "10379504"
+    },
+    {
+      "active": true,
+      "id": "31891143",
+      "name": "Murru, Vihas",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "31891143"
+    },
+    {
+      "active": true,
+      "id": "31912622",
+      "name": "Natal, Gregory",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "31912622"
+    },
+    {
+      "active": true,
+      "id": "30884711",
+      "name": "Ren, Hannah",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "30884711"
+    },
+    {
+      "active": true,
+      "id": "32093700",
+      "name": "Samant, Ishan",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "32093700"
+    },
+    {
+      "active": true,
+      "id": "12049250",
+      "name": "Slaton Jr, Hershel",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "12049250"
+    },
+    {
+      "active": true,
+      "id": "12840610",
+      "name": "Tagorda, Ramon",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "12840610"
+    },
+    {
+      "active": true,
+      "id": "13743486",
+      "name": "Webster, Dex",
+      "rating": 0,
+      "results": [],
+      "schedule": "Open 3-Day",
+      "sourceId": "13743486"
+    }
+  ],
+  "profile": "us-chess",
+  "rounds": 7,
+  "schedulePolicy": "separate",
+  "section": "Open"
+}

@@ -11,6 +11,11 @@
   let hooks;
   const state = { initialized: false, loading: false, sequence: 0, source: 'sample', sourceTournament: null, metadata: null, rules: null, throughRound: 0, result: null, error: '', capturedAt: null, restored: false };
 
+  const factsTournament = () => state.result?.tournament || state.sourceTournament || {};
+  const factOptions = options => ({throughRound:Number(state.result?.throughRound ?? state.throughRound ?? 0),...options});
+  const playerText = (player, options={}) => window.SavvyPlayerFacts?.plain(player,factsTournament(),factOptions(options)) ?? String(typeof player==='object' ? player?.name ?? player?.id ?? '' : player ?? '');
+  const playerName = (player, options={}) => window.SavvyPlayerFacts?.html(player,factsTournament(),factOptions(options)) ?? esc(playerText(player,options));
+  const playerMessage = text => window.SavvyPlayerFacts?.message(text,factsTournament(),factOptions({})) ?? esc(text);
   const app = () => hooks?.getAppState() || {};
   const offline = () => Boolean(app().offline);
   const disabled = () => state.loading || offline();
@@ -22,7 +27,7 @@
   const rate = value => typeof value === 'number' && Number.isFinite(value) ? `${(value * 100).toFixed(1).replace(/\.0$/, '')}%` : '—';
   const names = ids => (ids || []).map(id => {
     const player = state.sourceTournament?.players?.find(p => String(p.id) === String(id)) || state.result?.tournament?.players?.find(p => String(p.id) === String(id));
-    return player ? `${player.name} (#${id})` : `#${id}`;
+    return player ? `${playerText(player)} (#${id})` : `#${id}`;
   }).join(', ');
 
   function remember() {
@@ -203,13 +208,13 @@
     }
     const predictedFor = player => {
       const entry = opponents.get(String(player.id));
-      return entry ? `${entry.color === 'W' ? 'White' : 'Black'} vs ${entry.other.name} (#${entry.other.id})` : 'No forecast pairing';
+      return entry ? `${entry.color === 'W' ? 'White' : 'Black'} vs ${playerText(entry.other)} (#${entry.other.id})` : 'No forecast pairing';
     };
     const rows = (comparison.boards || []).map(board => {
       const status = board.conflicted ? 'Conflicting evidence' : board.invalidAssignment ? 'Invalid assignment' : !board.reciprocal ? 'Non-reciprocal evidence' : board.opponentMatch == null ? 'Not compared' : board.opponentMatch ? 'Opponent matched' : 'Different opponents';
       const colorText = !board.colorsKnown ? 'Colors unknown' : board.colorMatch == null ? 'Not compared' : board.colorMatch ? 'Colors matched' : 'Colors differ';
       const white = board.whiteId === board.player1.id ? board.player1 : board.whiteId === board.player2.id ? board.player2 : null;
-      return `<tr><td><span class="player-name">${esc(board.player1.name)} <small class="muted">#${esc(board.player1.id)}</small></span><span class="player-sub">vs ${esc(board.player2.name)} (#${esc(board.player2.id)})${white ? ` · ${esc(white.name)} White` : ' · colors unknown'}</span></td><td>${esc(predictedFor(board.player1))}<span class="player-sub">${esc(predictedFor(board.player2))}</span></td><td><span class="pill ${board.opponentMatch === true ? '' : 'neutral'}">${esc(status)}</span><span class="player-sub">${esc(colorText)}</span></td></tr>`;
+      return `<tr><td><span class="player-name">${playerName(board.player1)} <small class="muted">#${esc(board.player1.id)}</small></span><span class="player-sub">vs ${playerName(board.player2)} (#${esc(board.player2.id)})${white ? ` · ${playerName(white)} White` : ' · colors unknown'}</span></td><td>${esc(predictedFor(board.player1))}<span class="player-sub">${esc(predictedFor(board.player2))}</span></td><td><span class="pill ${board.opponentMatch === true ? '' : 'neutral'}">${esc(status)}</span><span class="player-sub">${esc(colorText)}</span></td></tr>`;
     }).join('');
     const notes = list(comparison.notes || []);
     return `<section class="separated-panel" aria-label="Observed comparison">
@@ -217,8 +222,8 @@
       <div class="stats-grid">${metric('Observed opponent agreement', comparison.opponentMatches, comparison.opponentCompared, comparison.opponentRate, 'comparable boards')}${metric('Color agreement on matched boards', comparison.colorMatches, comparison.colorCompared, comparison.colorRate, 'matched boards with known colors')}${metric('Player color agreement', comparison.playerColorMatches, comparison.playerColorCompared, comparison.playerColorRate, 'players with comparable colors')}${metric('Recorded bye agreement', comparison.byeMatches, comparison.byeCompared, comparison.byeRate, 'recorded byes')}</div>
       <div class="notice"><strong>Agreement is a historical comparison, not a probability of the next pairing.</strong><p>${number(comparison.observedBoards)} observed boards; ${number(comparison.comparableBoards)} have unambiguous reciprocal evidence. ${number(comparison.conflictingBoards)} conflicting, ${number(comparison.nonReciprocalBoards)} non-reciprocal, ${number(comparison.missingColorBoards)} with unknown colors. Excluded evidence does not enter an agreement denominator.</p></div>
       ${rows ? `<div class="panel separated-panel"><div class="panel-header"><h3>Observed boards and forecast opponents</h3></div><div class="table-scroll"><table><thead><tr><th>Observed pairing</th><th>Forecast at cutoff</th><th>Comparison</th></tr></thead><tbody>${rows}</tbody></table></div></div>` : '<div class="notice separated-panel">No recorded opponent pairings are available for this target round.</div>'}
-      ${comparison.observedByes?.length ? `<div class="panel separated-panel"><div class="panel-body"><h3>Observed byes and non-playing results</h3><ul class="issue-list">${comparison.observedByes.map(bye => `<li>${esc(bye.name)} (#${esc(bye.playerId)}) · ${bye.evidenceStatus === 'availability-unknown' ? 'U · unavailable/unspecified' : esc(bye.result)} · ${points(bye.points)} points · ${bye.match == null ? 'not compared' : bye.match ? 'forecast matched' : 'forecast differs'}</li>`).join('')}</ul></div></div>` : ''}
-      ${notes.length ? `<details class="notice separated-panel"><summary>Comparison methodology and evidence limits</summary><ul>${notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul>${comparison.unobservedPlayers?.length ? `<p>No opponent or bye evidence: ${esc(names(comparison.unobservedPlayers))}.</p>` : ''}</details>` : ''}
+      ${comparison.observedByes?.length ? `<div class="panel separated-panel"><div class="panel-body"><h3>Observed byes and non-playing results</h3><ul class="issue-list">${comparison.observedByes.map(bye => `<li>${playerName({id:bye.playerId,name:bye.name})} (#${esc(bye.playerId)}) · ${bye.evidenceStatus === 'availability-unknown' ? 'U · unavailable/unspecified' : esc(bye.result)} · ${points(bye.points)} points · ${bye.match == null ? 'not compared' : bye.match ? 'forecast matched' : 'forecast differs'}</li>`).join('')}</ul></div></div>` : ''}
+      ${notes.length ? `<details class="notice separated-panel"><summary>Comparison methodology and evidence limits</summary><ul>${notes.map(note => `<li>${playerMessage(note)}</li>`).join('')}</ul>${comparison.unobservedPlayers?.length ? `<p>No opponent or bye evidence: ${esc(names(comparison.unobservedPlayers))}.</p>` : ''}</details>` : ''}
     </section>`;
   }
 
@@ -233,12 +238,12 @@
     const issues = list([...(forecast.issues || []), ...(result.roundStatus?.issues || [])]);
     const warnings = list(forecast.warnings || []);
     const phaseText = context.mode === 'separate' ? `Schedules are paired separately until round ${context.mergeRound}.` : context.mode === 'merged' ? `Schedules are merged from round ${context.mergeRound}.` : 'Single pairing pool.';
-    const player = p => `<span class="player-name">${esc(p.name)}</span><span class="player-sub">#${esc(p.id)} · ${number(p.rating || 0)} · ${points(p.score)} points${p.pairingScore != null && p.pairingScore !== p.score ? ` · pairs on ${points(p.pairingScore)}` : ''}</span>`;
+    const player = p => `<span class="player-name">${playerName(p)}</span><span class="player-sub">#${esc(p.id)} · ${number(p.rating || 0)} · ${points(p.score)} points${p.pairingScore != null && p.pairingScore !== p.score ? ` · pairs on ${points(p.pairingScore)}` : ''}</span>`;
     return `<section class="panel separated-panel"><div class="panel-header"><div><h2>${blocked ? 'Forecast stopped for review' : `Forecast for round ${result.targetRound}`}</h2><p>${esc(phaseText)} ${esc(forecast.engine || '')}</p></div><span class="pill ${blocked ? 'warning' : ''}">${blocked ? 'Blocked' : `${number(forecast.pairings?.length || 0)} boards`}</span></div>
-      ${blocked ? `<div class="panel-body"><div class="notice danger"><strong>${result.throughRound >= totalRounds() ? 'The event has no following round.' : 'The available history does not support a reliable next-round forecast.'}</strong><p>${esc(forecast.blockingReason ? `Reason: ${forecast.blockingReason}.` : 'Review the recorded evidence and selected engine settings.')} No missing game result or color has been invented.</p>${issues.length ? `<div class="source-issue-scroll"><ul>${issues.map(issue => `<li>${esc(issue)}</li>`).join('')}</ul></div>` : ''}</div></div>` : `<div class="table-scroll"><table class="pairings-table"><thead><tr><th>Board</th><th>White</th><th>Black</th>${context.mode === 'separate' ? '<th>Schedule</th>' : ''}</tr></thead><tbody>${(forecast.pairings || []).map(board => `<tr><td>${number(board.board)}</td><td class="player-cell">${player(board.white)}</td><td class="player-cell">${player(board.black)}</td>${context.mode === 'separate' ? `<td>${esc(board.schedule || '')}</td>` : ''}</tr>`).join('')}</tbody></table></div>`}
-      ${(forecast.requestedByes || []).map(bye => `<div class="bye-row"><strong>Requested bye · ${esc(bye.player.name)} (#${esc(bye.player.id)})</strong><span>${points(bye.points)} points${bye.schedule ? ` · ${esc(bye.schedule)}` : ''}</span></div>`).join('')}
-      ${(forecast.byes || (forecast.bye ? [{ player: forecast.bye, points: state.rules?.byePoints }] : [])).map(bye => `<div class="bye-row"><strong>Pairing bye · ${esc(bye.player.name)} (#${esc(bye.player.id)})</strong><span>${points(bye.points)} points${bye.schedule ? ` · ${esc(bye.schedule)}` : ''}</span></div>`).join('')}
-      ${warnings.length ? `<details class="panel-body details-issues"><summary>Forecast qualifications (${warnings.length})</summary><ul class="issue-list">${warnings.map(warning => `<li>${esc(warning)}</li>`).join('')}</ul></details>` : ''}
+      ${blocked ? `<div class="panel-body"><div class="notice danger"><strong>${result.throughRound >= totalRounds() ? 'The event has no following round.' : 'The available history does not support a reliable next-round forecast.'}</strong><p>${esc(forecast.blockingReason ? `Reason: ${forecast.blockingReason}.` : 'Review the recorded evidence and selected engine settings.')} No missing game result or color has been invented.</p>${issues.length ? `<div class="source-issue-scroll"><ul>${issues.map(issue => `<li>${playerMessage(issue)}</li>`).join('')}</ul></div>` : ''}</div></div>` : `<div class="table-scroll"><table class="pairings-table"><thead><tr><th>Board</th><th>White</th><th>Black</th>${context.mode === 'separate' ? '<th>Schedule</th>' : ''}</tr></thead><tbody>${(forecast.pairings || []).map(board => `<tr><td>${number(board.board)}</td><td class="player-cell">${player(board.white)}</td><td class="player-cell">${player(board.black)}</td>${context.mode === 'separate' ? `<td>${esc(board.schedule || '')}</td>` : ''}</tr>`).join('')}</tbody></table></div>`}
+      ${(forecast.requestedByes || []).map(bye => `<div class="bye-row"><strong>Requested bye · ${playerName(bye.player)} (#${esc(bye.player.id)})</strong><span>${points(bye.points)} points${bye.schedule ? ` · ${esc(bye.schedule)}` : ''}</span></div>`).join('')}
+      ${(forecast.byes || (forecast.bye ? [{ player: forecast.bye, points: state.rules?.byePoints }] : [])).map(bye => `<div class="bye-row"><strong>Pairing bye · ${playerName(bye.player)} (#${esc(bye.player.id)})</strong><span>${points(bye.points)} points${bye.schedule ? ` · ${esc(bye.schedule)}` : ''}</span></div>`).join('')}
+      ${warnings.length ? `<details class="panel-body details-issues"><summary>Forecast qualifications (${warnings.length})</summary><ul class="issue-list">${warnings.map(warning => `<li>${playerMessage(warning)}</li>`).join('')}</ul></details>` : ''}
       <div class="panel-footer">${esc(forecast.scope || 'Prediction depends on the director’s actual procedure and event settings.')} ${esc(forecast.ruleEdition || '')}</div>
     </section>`;
   }
@@ -256,7 +261,7 @@
       ${unverifiedAcceleration ? '<div class="notice source-notice"><strong>Workbook acceleration is unverified.</strong><p>The source workbook does not confirm whether acceleration was used. This replay does not infer it from the observed pairings. The selected procedure and initial color are assumptions; agreement can change when the actual director settings are known.</p></div>' : ''}
       ${state.source === 'official' && state.metadata?.workbookComparison ? `<div class="notice source-notice"><strong>Official evidence is separate from the workbook.</strong><p>${number(state.metadata.workbookComparison.matchedPlayers)} membership IDs matched. Compared with the workbook: ${number(state.metadata.workbookComparison.ratingsChanged)} pre-event ratings differ, ${number(state.metadata.workbookComparison.resultsChanged)} round records differ, ${number(state.metadata.workbookComparison.colorsChanged)} colors are supplied or changed, and ${number(state.metadata.workbookComparison.officialOnlyRecords)} round records are added. Original files and workspace results are unchanged.</p><p>Future bye requests and withdrawal announcements are unknown. Observed byes do not become advance declarations in this replay.</p></div>` : ''}
       ${controls()}
-      ${state.error ? `<div class="notice danger separated-panel" role="alert">${esc(state.error)} Use “Reload original sample” to retry.</div>` : ''}
+      ${state.error ? `<div class="notice danger separated-panel" role="alert">${playerMessage(state.error)} Use “Reload original sample” to retry.</div>` : ''}
       ${state.loading ? '<div class="notice separated-panel" role="status">Loading source evidence and calculating the next round…</div>' : ''}
       ${state.result ? `${provenance()}${predictions()}${state.result.throughRound < totalRounds() ? comparison() : ''}${coverage()}` : !state.loading ? `<div class="notice separated-panel">${state.source === 'upload' ? 'Choose a workbook to begin a separate replay.' : 'Load the original sample to begin.'}</div>` : ''}
     </div>`;

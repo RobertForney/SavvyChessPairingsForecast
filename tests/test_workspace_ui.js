@@ -48,9 +48,9 @@ async function harness() {
   };
   vm.createContext(context);
   // Append an observer in the same lexical scope; the production code is intact.
-  vm.runInContext(`${source}\n;globalThis.workspaceTest = { state, fetchResponse, api, cacheWorkspace, loadWorkspace, generate };`, context);
+  vm.runInContext(`${source}\n;globalThis.workspaceTest = { state, fetchResponse, api, cacheWorkspace, loadWorkspace, generate, ensureConfidence, acceptState, refreshForecast };`, context);
   await settle();
-  return { app: context.workspaceTest, calls, events, reads, queue, storage, session, main, control, reconnect, secret, cachedName };
+  return { app: context.workspaceTest, window:context.window, calls, events, reads, queue, storage, session, main, control, reconnect, secret, cachedName };
 }
 
 (async () => {
@@ -101,7 +101,7 @@ async function harness() {
   assert.equal(saved.data.forecast.inputHash, 'latest-generated-input', 'generating must cache the newest forecast, not the previous response');
   assert.equal(saved.data.rules.firstRoundColor, 'B');
   assert.equal(saved.data.tournament.name, 'Current event');
-  assert.deepEqual(Object.keys(saved.data).sort(), ['directorStatus', 'engines', 'followStatus', 'forecast', 'rules', 'sources', 'tournament']);
+  assert.deepEqual(Object.keys(saved.data).sort(), ['directorStatus', 'engines', 'followStatus', 'forecast', 'ruleCatalog', 'rules', 'sources', 'tournament']);
   for (const credential of [h.secret, 'accidental-state-secret', 'must-not-persist']) assert.ok(!serialized.includes(credential), 'credentials must not enter the persistent workspace snapshot');
   assert.equal(h.session.get(ACCESS_KEY), h.secret, 'the key remains in tab session storage');
 
@@ -119,5 +119,84 @@ async function harness() {
   assert.equal(h.reads.length, readsBeforeReconnect, 'reconnect 401 must not restore cached private data');
   assert.equal(app.state.offline, false, 'access-key entry must be usable after an offline reconnect');
   assert.equal(h.main.onclick, null, 'the old read-only click handler must not block the access form');
-  console.log('Workspace UI: backend errors, worker outages, read-only mutations, Bearer auth, fresh cache and 401 checks passed.');
+  h.window.SavvyRuleControls = { renderConfidence: () => '<section>Scenario stability</section>' };
+  app.state.tournament = { name:'Sensitivity Open', rounds:4, completedRounds:0, players:[{id:'a',name:'A',rating:1800,results:[]},{id:'b',name:'B',rating:1700,results:[]}] };
+  app.state.view = 'forecast';
+  app.state.forecast = {status:'ok',round:1,inputHash:'sensitivity-1',rulesHash:'rules-1',pairings:[],issues:[],warnings:[]};
+  h.queue.push(response(200,{confidence:{method:'scenario-stability',status:'quantified'},inputHash:'sensitivity-1',rulesHash:'rules-1'}));
+  app.ensureConfidence(); await settle(); await settle();
+  assert.equal(app.state.forecast.confidence.method, 'scenario-stability', 'fresh forecasts automatically receive a background assessment');
+  assert.equal(app.state.analysisPending, false);
+  const analyzedCalls = h.calls.length;
+  app.ensureConfidence(); await settle();
+  assert.equal(h.calls.length, analyzedCalls, 'rendering the same forecast must not repeatedly analyze it');
+  delete app.state.forecast.confidence;
+  app.state.forecast.inputHash = 'sensitivity-2';
+  let resolveAnalysis;
+  h.queue.push(new Promise(resolve => { resolveAnalysis = resolve; }));
+  app.ensureConfidence(); await settle();
+  assert.equal(app.state.analysisPending, true);
+  app.state.stale = true;
+  resolveAnalysis(response(200,{confidence:{status:'quantified'},inputHash:'sensitivity-2',rulesHash:'rules-1'}));
+  await settle(); await settle();
+  assert.equal(app.state.forecast.confidence, undefined, 'an assessment arriving after an unsaved rule change must not be displayed');
+  const snapshot=version=>({workspaceHash:`saved-${version}`,tournament:{name:'Live',rounds:4,completedRounds:0,players:[{id:'a',name:'A',rating:1800,results:[]},{id:'b',name:'B',rating:1700,results:[]}],tracking:{focusPlayerId:version==='one'?'a':'b'}},forecast:{status:'ok',round:1,inputHash:`input-${version}`,rulesHash:'rules',pairings:[],issues:[],warnings:[]}});
+  const assessed=version=>response(200,{inputHash:`input-${version}`,rulesHash:'rules',confidence:{status:'partial',targetRound:1,marker:version}});
+  app.state.view='players';
+  let releaseOld;
+  h.queue.push(new Promise(resolve=>{releaseOld=resolve;}));
+  app.acceptState(snapshot('one'));app.acceptState(snapshot('two'));app.acceptState(snapshot('three'));
+  await settle();
+  let analyses=h.calls.filter(call=>call.url==='/api/confidence');
+  assert.equal(JSON.parse(analyses.at(-1).options.body).expectedWorkspaceHash,'saved-one','dispatch body captures its own committed snapshot before yielding');
+  h.queue.push(assessed('three'));releaseOld(assessed('one'));
+  for(let i=0;i<8;i++)await settle();
+  analyses=h.calls.filter(call=>call.url==='/api/confidence');
+  assert.equal(JSON.parse(analyses.at(-1).options.body).expectedWorkspaceHash,'saved-three');
+  assert.equal(analyses.filter(call=>JSON.parse(call.options.body).expectedWorkspaceHash==='saved-two').length,0,'intermediate saves coalesce to the newest state');
+  assert.equal(app.state.forecast.confidence.marker,'three','obsolete responses never replace the newest projection, including outside Follow');
+
+  const beforeFailure=h.calls.length;
+  h.queue.push(response(400,{error:'Missing assigned colors'}));app.acceptState(snapshot('failed'));
+  for(let i=0;i<5;i++)await settle();
+  assert.match(app.state.confidenceError,/Missing assigned colors/);app.ensureConfidence();await settle();
+  assert.equal(h.calls.length,beforeFailure+1,'a deterministic failure is shown without a retry loop');
+  h.queue.push(assessed('failed'));app.refreshForecast();for(let i=0;i<5;i++)await settle();
+  assert.equal(app.state.forecast.confidence.marker,'failed','explicit retry uses the shared refresh coordinator');
+
+  const beforeBusy=h.calls.length;app.state.roundResultsBusy=true;app.acceptState(snapshot('after-save'));await settle();
+  assert.equal(h.calls.length,beforeBusy,'result-save transactions finish before analysis begins');
+  h.queue.push(assessed('after-save'));app.state.roundResultsBusy=false;app.ensureConfidence();for(let i=0;i<5;i++)await settle();
+  assert.equal(app.state.forecast.confidence.marker,'after-save');
+  h.window.SavvyLiveRounds={renderForecast:()=>'<section>Ranked round-six opponent routes</section>'};
+  app.state.view='forecast';
+  const partial=snapshot('r6');partial.tournament.completedRounds=4;partial.tournament.rounds=6;
+  partial.tournament.players[0].results=[{round:5,opponentId:'b',color:'W',result:'W'}];
+  partial.tournament.players[1].results=[{round:5,opponentId:'a',color:'B',result:'L'}];
+  partial.forecast.status='blocked';partial.forecast.round=5;
+  h.queue.push(response(400,{error:'Fixture stops background analysis'}));app.acceptState(partial);
+  assert.match(h.main.innerHTML,/Round 6 forecast/);assert.match(h.main.innerHTML,/Ranked round-six opponent routes/);
+  assert.doesNotMatch(h.main.innerHTML,/awaiting a usable forecast/,'Forecast view uses the future projection instead of the blocked current-round candidate');
+  for(let i=0;i<5;i++)await settle();
+  const newRound=snapshot('r7');newRound.tournament.rounds=7;newRound.tournament.completedRounds=5;
+  newRound.tournament.players[0].results=[{round:6,opponentId:'b',color:'W',result:'UNPLAYED'}];
+  newRound.tournament.players[1].results=[{round:6,opponentId:'a',color:'B',result:'UNPLAYED'}];
+  newRound.roundSummary={completedRounds:5,latestPublishedRound:6,targetRound:7,finalRoundPublished:false,sectionComplete:false};
+  h.queue.push(response(400,{error:'Fixture stops round-seven analysis'}));app.acceptState(newRound);
+  assert.match(h.main.innerHTML,/Round 7 forecast/);
+  for(let i=0;i<5;i++)await settle();
+  assert.equal(JSON.parse(h.calls.at(-1).options.body).targetRound,7,'the automatic analysis explicitly requests the visible target round');
+  assert.equal(app.state.roundSummary.targetRound,7);
+  assert.equal(JSON.parse(h.storage.get(SNAPSHOT_KEY)).data.roundSummary.targetRound,7,'the accepted round summary survives a cached reload');
+  const finalRound=JSON.parse(JSON.stringify(newRound));finalRound.workspaceHash='saved-final';finalRound.tournament.players.forEach(player=>{player.results[0].round=7;});
+  finalRound.roundSummary={completedRounds:5,latestPublishedRound:7,targetRound:null,finalRoundPublished:true,sectionComplete:false};
+  finalRound.forecast.confidence={targetRound:7,marker:'OLD ASSESSMENT'};
+  const beforeFinal=h.calls.length;app.acceptState(finalRound);for(let i=0;i<5;i++)await settle();
+  assert.match(h.main.innerHTML,/Final round in progress/);assert.doesNotMatch(h.main.innerHTML,/Round 8 forecast|OLD ASSESSMENT|Section complete/);
+  assert.equal(h.calls.length,beforeFinal,'a published final round does not request an impossible next-round forecast');
+  assert.equal(app.state.forecast.confidence,undefined,'an old derived assessment is cleared at the final published round');
+  finalRound.tournament.completedRounds=7;finalRound.roundSummary.completedRounds=7;finalRound.roundSummary.sectionComplete=true;
+  app.acceptState(finalRound);assert.match(h.main.innerHTML,/Section complete/);
+
+  console.log('Workspace UI passed: transport/cache, automatic refresh outside Follow, captured snapshots, coalesced saves, stale response rejection, failure recovery and result-save coordination.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

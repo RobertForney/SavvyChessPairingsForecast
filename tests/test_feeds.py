@@ -91,7 +91,8 @@ class FeedTests(unittest.TestCase):
         proposal = preview_feed(current, incoming("Rank,Name,USCF ID\n9,Ada A. One,12345678\n3,Ben Two,87654321\n"))
         self.assertEqual(proposal["summary"]["addedPlayers"], 0)
         self.assertEqual(proposal["summary"]["identityMatches"][0]["method"], "usChessId")
-        self.assertEqual(proposal["summary"]["identityMatches"][0]["playerId"], "p1")
+        previous_id = next(player["id"] for player in current["players"] if player.get("usChessId") == "12345678")
+        self.assertEqual(proposal["summary"]["identityMatches"][0]["playerId"], previous_id)
 
     def test_changed_or_ambiguous_membership_identity_is_rejected(self):
         current = preview_feed(workspace(), incoming("Name,USCF ID\nAda One,12345678\n"))["tournament"]

@@ -22,6 +22,7 @@ DEFAULT_RULES = {
     "usColorEqualizationLimit": 200, "usEqualizationPriority": False,
     "allowLastRoundExceptions": False, "teamPolicy": "off",
 }
+PROFILE_DEFAULTS = {"us-chess": {}, "fide-dutch": {"pairingOrder": "pairing-number", "candidateCount": 1}, "fide-constraints": {}}
 POINTS = {"W": 1, "D": .5, "L": 0, "BYE": 1, "HBYE": .5,
           "ZERO": 0, "FORFEIT_WIN": 1, "FORFEIT_LOSS": 0, "UNPLAYED": 0,
           "ADJOURNED": .5}
@@ -33,7 +34,8 @@ COMPLEMENTS = {"W": "L", "D": "D", "L": "W",
 def normalize_rules(raw=None):
     if raw is not None and not isinstance(raw, dict):
         raise ValueError("Pairing rules must be an object.")
-    rules = {**DEFAULT_RULES, **(raw or {})}
+    profile = (raw or {}).get("profile", DEFAULT_RULES["profile"])
+    rules = {**DEFAULT_RULES, **PROFILE_DEFAULTS.get(profile, {}), **(raw or {})}
     if raw and "colorPolicy" not in raw and any(k in raw for k in ("strictColors", "maxColorImbalance", "maxConsecutiveColors")):
         rules["colorPolicy"] = "strict"
     if raw and "teamPolicy" not in raw and raw.get("avoidSameTeam"):
@@ -164,7 +166,9 @@ def audit_history(tournament, rules):
             tied_ratings.setdefault(pairing_rating(p), []).append(p)
         if any(len(group) > 1 and any(p.get("pairingNumber", p.get("seed")) is None for p in group) for group in tied_ratings.values()):
             warnings.append("Equal pairing ratings lack a complete definitive starting order. Stable player IDs break ties in this forecast; the director's original lot/seed order may differ (US Chess 28A).")
-    if rules.get("pairingOrder") == "pairing-number" and any(p.get("pairingNumber", p.get("seed")) is None for p in players):
+    # The native Dutch adapter validates the full TPN roster itself, including
+    # its documented numeric-ID and reviewed round-one ordering paths.
+    if rules["profile"] != "fide-dutch" and rules.get("pairingOrder") == "pairing-number" and any(p.get("pairingNumber", p.get("seed")) is None for p in players):
         issues.append("Pairing-number order requires a definitive pairingNumber or seed for every player.")
     _, forced, _ = restrictions(tournament)
     available = {p["id"] for p in players if p.get("active", True)

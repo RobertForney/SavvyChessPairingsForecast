@@ -1,11 +1,18 @@
 'use strict';
 
+function recordedScore(player) { const facts=window.SavvyPlayerFacts?.facts(player,state.tournament); return facts ? facts.points : score(player); }
+
+function recordedPoints(player) { const facts=window.SavvyPlayerFacts?.facts(player,state.tournament); return facts ? `${facts.points==null?'?':points(facts.points)}${facts.pointsComplete===false?'*':''}` : points(score(player)); }
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const clone = value => JSON.parse(JSON.stringify(value));
-const defaults = { profile: 'us-chess', avoidRematches: true, strictColors: true, maxColorImbalance: 2, maxConsecutiveColors: 2, avoidSameTeam: false, firstRoundColor: 'W', byePoints: 1, allowRepeatBye: false, searchMillis: 1500, maxNodes: 100000, candidateCount: 3, pairingOrder: 'rating', colorPolicy: 'us-chess', usColorMethod: 'look-ahead', usTranspositionStyle: 'shift', usColorAlternationLimit: 80, usColorEqualizationLimit: 200, usEqualizationPriority: false, allowLastRoundExceptions: false, teamPolicy: 'off' };
-const state = { tournament: null, rules: { ...defaults }, forecast: null, sources: [], engines: {}, followStatus: null, directorStatus: null, view: 'follow', candidate: 0, stale: false, busy: false, importPreview: null, playerSearch: '', offline: false, cachedAt: null, authRequired: false };
+const defaults = { profile: 'us-chess', avoidRematches: true, strictColors: true, maxColorImbalance: 2, maxConsecutiveColors: 2, avoidSameTeam: false, firstRoundColor: 'W', byePoints: 1, allowRepeatBye: false, searchMillis: 1200, maxNodes: 100000, candidateCount: 3, pairingOrder: 'rating', colorPolicy: 'us-chess', usColorMethod: 'look-ahead', usTranspositionStyle: 'shift', usColorAlternationLimit: 80, usColorEqualizationLimit: 200, usEqualizationPriority: false, allowLastRoundExceptions: false, teamPolicy: 'off' };
+const state = { tournament: null, rules: { ...defaults }, forecast: null, sources: [], engines: {}, followStatus: null, directorStatus: null, ruleCatalog: null, accelerationDraft:null, analysisPending:false, confidenceKey:null, confidenceError:'', view: 'follow', candidate: 0, stale: false, busy: false, importPreview: null, playerSearch: '', offline: false, cachedAt: null, authRequired: false };
+const playerHtml=(player,tournament=state.tournament,options={})=>window.SavvyPlayerFacts?.html(player,tournament,options)||escapeHtml(player?.name||player?.playerId||player?.id||player);
+const playerText=(player,tournament=state.tournament,options={})=>window.SavvyPlayerFacts?.plain(player,tournament,options)||(player?.name||player?.playerId||player?.id||String(player));
+const playerMessage=(value,tournament=state.tournament)=>window.SavvyPlayerFacts?.message(value,tournament)||escapeHtml(value);
 const main = $('#main');
 const SNAPSHOT_KEY = 'savvy.workspace.snapshot.v1';
 const ACCESS_KEY = 'savvy.workspace.access-key';
@@ -122,25 +129,91 @@ async function runAction(action, message) {
 }
 
 function cacheWorkspace() {
-  const data = { tournament: state.tournament, rules: state.rules, forecast: state.forecast, sources: state.sources, engines: state.engines, followStatus: state.followStatus, directorStatus: state.directorStatus };
+  const data = { tournament: state.tournament, rules: state.rules, forecast: state.forecast, sources: state.sources, engines: state.engines, followStatus: state.followStatus, directorStatus: state.directorStatus, ruleCatalog: state.ruleCatalog, workspaceHash: state.workspaceHash, playerFacts: state.playerFacts, roundSummary: state.roundSummary };
   try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ version: 1, savedAt: new Date().toISOString(), data })); } catch { /* Storage limits must not block online work. */ }
+}
+
+function uiRoundSummary() {
+  const t=state.tournament||{};
+  if(window.SavvyLiveRounds?.roundSummary)return window.SavvyLiveRounds.roundSummary(t,state.roundSummary);
+  const completedRounds=Number(t.completedRounds||0),latestPublishedRound=Math.max(completedRounds,...(t.players||[]).flatMap(p=>(p.results||[]).map(r=>Number(r.round)||0)));
+  const total=Number(t.rounds||50),sectionComplete=completedRounds>=total,finalRoundPublished=latestPublishedRound>=total;
+  return {completedRounds,latestPublishedRound,targetRound:sectionComplete||finalRoundPublished?null:Math.max(completedRounds+1,latestPublishedRound+1),finalRoundPublished,sectionComplete};
 }
 
 function acceptState(data, cached = false, cachedAt = null) {
   if (!data.tournament) throw new Error('The server did not return tournament data.');
   state.tournament = data.tournament;
+  state.workspaceHash = data.workspaceHash || null;
+  state.playerFacts = data.playerFacts;
+  state.roundSummary = data.roundSummary || null;
   state.rules = { ...defaults, ...(data.rules || state.rules) };
   state.forecast = data.forecast || null;
+  if(uiRoundSummary().targetRound==null&&state.forecast)delete state.forecast.confidence;
   state.sources = data.sources || state.sources;
   state.engines = data.engines || state.engines;
   state.followStatus = data.followStatus || null;
   state.directorStatus = data.directorStatus || null;
+  state.ruleCatalog = data.ruleCatalog || state.ruleCatalog;
+  state.confidenceKey = null;
+  state.confidenceError = '';
+  state.accelerationDraft = null;
   state.candidate = 0;
   state.stale = false;
   state.playerSearch = '';
   state.offline = cached;
   state.cachedAt = cachedAt;
   if (!cached) cacheWorkspace();
+  render();
+}
+
+function acceptConfidence(data) {
+  if (state.stale || state.offline || !state.forecast) throw new Error('Generate or reload the current forecast before viewing this analysis.');
+  for (const key of ['inputHash', 'rulesHash']) {
+    if (data[key] != null && data[key] !== state.forecast[key]) throw new Error('This confidence analysis belongs to an older forecast. Analyze the current forecast again.');
+  }
+  if(data.confidence?.targetRound!=null&&Number(data.confidence.targetRound)!==uiRoundSummary().targetRound)throw new Error('This analysis belongs to an older round. Refresh the current forecast.');
+  state.forecast.confidence = data.confidence || null;
+  state.confidenceError = '';
+  cacheWorkspace();
+  render();
+}
+
+function confidenceKey() {
+  return JSON.stringify([state.workspaceHash || state.tournament,state.rules,state.tournament?.forecastSettings,state.tournament?.tracking?.focusPlayerId,state.forecast?.inputHash,state.forecast?.rulesHash,uiRoundSummary().targetRound]);
+}
+
+function ensureConfidence() {
+  if (state.roundResultsBusy || uiRoundSummary().targetRound==null) return;
+  if (state.analysisPending || state.stale || state.offline || !state.forecast || state.tournament?.managed?.enabled || (state.tournament?.players?.length || 0) < 2) return;
+  const key = confidenceKey();
+  if (state.confidenceKey === key) return;
+  state.confidenceKey = key;
+  state.analysisPending = true;
+  state.confidenceError = '';
+  const body = {forecastSettings:clone(state.tournament.forecastSettings || {}),targetRound:uiRoundSummary().targetRound,expectedWorkspaceHash:state.workspaceHash || undefined,inputHash:state.forecast?.inputHash,rulesHash:state.forecast?.rulesHash};
+  const confidenceButton = $('[data-action="analyze-confidence"], [data-follow-action="analyze-confidence"]');
+  if (confidenceButton) { confidenceButton.disabled = true; confidenceButton.textContent = 'Analyzing confidence…'; }
+  Promise.resolve().then(async () => {
+    const data = await api('/api/confidence', {method:'POST',body});
+    if (key === confidenceKey() && !state.stale && !state.offline) acceptConfidence(data);
+  }).catch(async error => {
+    if (key !== confidenceKey()) return;
+    state.confidenceError = error.message;
+    if (error.status === 409) {
+      try {
+        const latest = await api('/api/state');
+        if (key === confidenceKey() && latest.workspaceHash && latest.workspaceHash !== state.workspaceHash) acceptState(latest);
+      } catch (refreshError) { if (key === confidenceKey()) state.confidenceError = refreshError.message; }
+    }
+  }).finally(() => { state.analysisPending = false; if (state.tournament) render(); });
+}
+
+function refreshForecast() {
+  if (state.analysisPending || state.offline || state.stale) return;
+  state.confidenceKey = null;
+  state.confidenceError = '';
+  if (state.forecast) delete state.forecast.confidence;
   render();
 }
 
@@ -173,7 +246,7 @@ function playerPairingMeta(player) {
   const actual = score(player);
   const virtual = pairingScore(player);
   const number = player.pairingNumber ?? player.seed;
-  return `<span class="player-sub">#${escapeHtml(player.id)}${number != null ? ` · seed ${escapeHtml(number)}` : ''} &nbsp; ${escapeHtml(pairingRating(player) || 'Unrated')} &nbsp; <span class="score-chip">${points(actual)} pts</span>${virtual !== actual ? `<span class="pairing-score">Pairs on ${points(virtual)}</span>` : ''}</span>`;
+  return `<span class="player-sub">#${escapeHtml(player.id)}${number != null ? ` · seed ${escapeHtml(number)}` : ''} &nbsp; ${escapeHtml(pairingRating(player) || 'Unrated')} &nbsp; <span class="score-chip">${points(actual)} pts before forecast round</span>${virtual !== actual ? `<span class="pairing-score">Pairs on ${points(virtual)}</span>` : ''}</span>`;
 }
 
 function engineScope() {
@@ -211,7 +284,8 @@ function availabilityLabel(player) {
 }
 
 function allIssues() {
-  return [...new Set([...(state.tournament?.warnings || []), ...(state.forecast?.issues || [])])];
+  const issues=[...new Set([...(state.tournament?.warnings || []), ...(state.forecast?.issues || [])])];
+  return window.SavvyRuleControls?.summarizeIssues?.(state.tournament,issues)||issues;
 }
 
 function sourceNotice() {
@@ -232,6 +306,8 @@ function exportPairingsButton() {
 
 function render() {
   if (!state.tournament) return;
+  window.SavvyPlayerFacts?.beginRender();
+  const focusedId = state.view === 'follow' ? document.activeElement?.id : null;
   $('#event-label').textContent = state.tournament.name || 'Untitled tournament';
   $$('nav a[data-view]').forEach(link => {
     link.classList.toggle('active', link.dataset.view === state.view);
@@ -241,6 +317,7 @@ function render() {
   const views = { director: () => window.SavvyDirector?.render() || heading('RUN A TOURNAMENT', 'Your local event', 'Create an event, issue pairings and record results.'), follow: () => window.SavvyFollow?.render() || heading('FOLLOW A TOURNAMENT', 'Your tournament', 'Add an event and its published standings.'), forecast: renderForecast, players: renderPlayers, import: renderImport, rulebook: renderRulebook,
     simulation: () => window.SavvySimulation?.render() || heading('TOURNAMENT SIMULATION', 'Opening simulation', 'Loading the original workbook replay.') };
   main.innerHTML = (views[state.view] || renderForecast)();
+  if(state.tournament.players?.length)main.innerHTML+='<p class="player-facts-legend">Player badges show known recorded points, including saved results in an unfinished round. * marks an incomplete or provisional score. Due W/B is a preference from recorded played colors; — means no preference and ? means unknown. Pending assigned colors are excluded. Scenario points and assigned colors are labeled separately.</p>';
   bindView();
   window.SavvyFollow?.onViewChange?.(state.view);
   window.SavvyDirector?.onViewChange?.(state.view);
@@ -250,13 +327,17 @@ function render() {
   }
   if (state.view === 'follow') {
     window.SavvyFollow?.bind();
+    window.SavvyLiveRounds?.bind();
     window.SavvyFollow?.ensureLoaded();
   }
+  if (state.view === 'players') window.SavvyPairingEdits?.bind();
   if (state.view === 'simulation') {
     window.SavvySimulation?.bind();
     window.SavvySimulation?.ensureLoaded();
   }
   applyReadOnly();
+  if (focusedId && !document.activeElement?.id) document.getElementById?.(focusedId)?.focus?.({preventScroll:true});
+  ensureConfidence();
 }
 
 function renderForecast() {
@@ -264,6 +345,12 @@ function renderForecast() {
   if (!state.tournament.players?.length) return `${heading('LIVE PAIRING FORECAST', 'Waiting for the field', 'Start following an event before its roster or opponents are published.')}<section class="panel"><div class="panel-body"><p>Add standings when they become available. No players or opponents are invented.</p><a class="primary" href="#follow">Set up your tournament</a></div></section>`;
   const tournament = state.tournament;
   const forecast = state.forecast;
+  const summary=uiRoundSummary();
+  const published=summary.latestPublishedRound>summary.completedRounds;
+  if(window.SavvyLiveRounds&&(published||summary.sectionComplete)){
+    if(summary.targetRound==null)return `${heading('PUBLISHED ROUNDS',summary.sectionComplete?'Section complete':'Final round in progress',`${escapeHtml(tournament.section||'Tournament')} · ${escapeHtml(tournament.name)}`,'<a class="secondary" href="#follow">Published rounds &amp; results</a>')}${window.SavvyLiveRounds.renderForecast({disabled:state.busy})}`;
+    return `${heading('ONE ROUND AHEAD',`Round ${summary.targetRound} forecast`,`${escapeHtml(tournament.section||'Tournament')} · ${escapeHtml(tournament.name)}`,'<a class="secondary" href="#follow">Published rounds &amp; results</a>')}${window.SavvyLiveRounds.renderForecast({disabled:state.busy})}<div class="forecast-grid separated-panel"><div class="content-stack"><details class="panel live-secondary-panel"><summary>Detailed scenario assessment</summary>${renderConfidencePanel()}</details>${engineScope()}</div><aside class="content-stack">${renderRules()}</aside></div>`;
+  }
   const players = tournament.players || [];
   const active = players.filter(player => eligibleForRound(player));
   const round = forecast?.round || Number(tournament.completedRounds || 0) + 1;
@@ -275,6 +362,7 @@ function renderForecast() {
   const isDemo = tournament.provenance?.format === 'demo' || /synthetic|demo/i.test(tournament.provenance?.source || '');
   return `${heading('ONE ROUND AHEAD', 'Next-round forecast', `${escapeHtml(tournament.section || 'Tournament')} · ${escapeHtml(tournament.name || 'Untitled tournament')}`, `${exportPairingsButton()}<button class="primary" data-action="generate">Generate forecast <span aria-hidden="true">↗</span></button>`)}
     ${renderMyForecast()}
+    ${renderConfidencePanel()}
     ${forecast?.assumptions?.length ? `<div class="notice source-notice"><strong>Forecast assumptions still to confirm</strong><ul>${forecast.assumptions.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : ''}
     ${isDemo ? '<div class="notice success source-notice"><strong>Complete synthetic demo</strong><p>This separate example demonstrates the forecasting workflow. These are not results from your workbook. <button class="text-button" data-action="reset">Restore workbook</button></p></div>' : ''}
     <div class="stats-grid">
@@ -299,8 +387,8 @@ function renderMyForecast() {
   const tracking = state.tournament.tracking;
   if (!tracking) return '';
   const me = state.tournament.players.find(player => player.id === tracking.focusPlayerId);
-  if (!me) return '<div class="notice source-notice"><strong>Your predicted opponents</strong><p><a href="#follow">Select yourself in Follow tournament</a> when the roster is available.</p></div>';
-  if (state.stale || state.forecast?.status !== 'ok') return `<div class="notice source-notice"><strong>${escapeHtml(me.name)} · awaiting a usable forecast</strong><p>Review missing results and assumptions, then generate the next round. <a href="#follow">Check your event and standings source</a>.</p></div>`;
+  if (!me) return '<div class="notice source-notice"><strong>Your predicted opponents</strong><p><a href="#follow">Choose your name in Forecast for at the top of Follow tournament</a> when the roster is available.</p></div>';
+  if (state.stale || state.forecast?.status !== 'ok') return `<div class="notice source-notice"><strong>${playerHtml(me)} · awaiting a usable forecast</strong><p>Review missing results and assumptions, then generate the next round. <a href="#follow">Check your event and standings source</a>.</p></div>`;
   const candidates = state.forecast.candidates?.length ? state.forecast.candidates : [state.forecast];
   const seen = new Set();
   const opponents = candidates.map(candidate => {
@@ -311,9 +399,9 @@ function renderMyForecast() {
     const key = `${other.id}:${color}`;
     if (seen.has(key)) return '';
     seen.add(key);
-    return `<li><strong>${escapeHtml(other.name)}</strong> · ${escapeHtml(pairingRating(other) || 'Unrated')} · ${points(other.score)} points · ${state.forecast.orientationUnconfirmed ? `${color} under the selected color hypothesis` : `you play ${color}`}</li>`;
+    return `<li><strong>${playerHtml(other)}</strong> · ${escapeHtml(pairingRating(other) || 'Unrated')} · scenario points: ${points(other.score)} · ${state.forecast.orientationUnconfirmed ? `${color} under the selected color hypothesis` : `you play ${color}`}</li>`;
   }).filter(Boolean);
-  return `<section class="panel source-notice"><div class="panel-header"><h2>${escapeHtml(me.name)} · possible next opponents</h2><a class="text-button" href="#follow">Your event</a></div><div class="panel-body">${opponents.length ? `<ul class="issue-list">${opponents.join('')}</ul>` : '<p>No opponent is assigned in these candidates. Review your bye and availability.</p>'}<p class="muted small">These candidates follow the selected rules and current results. Their order is not a probability; undisclosed director choices or later results can change your pairing.</p></div></section>`;
+  return `<section class="panel source-notice"><div class="panel-header"><h2>${playerHtml(me)} · possible next opponents</h2><a class="text-button" href="#follow">Your event</a></div><div class="panel-body">${opponents.length ? `<ul class="issue-list">${opponents.join('')}</ul>` : '<p>No opponent is assigned in these candidates. Review your bye and availability.</p>'}<p class="muted small">These candidates follow the selected rules and current results. Their order is not a probability; undisclosed director choices or later results can change your pairing.</p></div></section>`;
 }
 
 function renderPairings() {
@@ -337,14 +425,44 @@ function renderPairings() {
   const current = candidates[state.candidate] || candidates[0];
   const allocatedByes = current.byes || (current.bye ? [{player:current.bye, points:state.rules.byePoints}] : []);
   const tabs = candidates.length > 1 ? `<div class="candidate-tabs" role="group" aria-label="Forecast candidates">${candidates.map((candidate, index) => `<button class="candidate-tab ${index === state.candidate ? 'active' : ''}" data-candidate="${index}" aria-pressed="${index === state.candidate}">${index === 0 ? 'Best candidate' : `Alternative ${index}`}</button>`).join('')}</div>` : '';
-  const rows = (current.pairings || []).map((pair, index) => `<tr><td>${pair.board || index + 1}</td><td class="player-cell"><span class="player-name"><span class="piece white-piece" aria-hidden="true">♙</span>${escapeHtml(pair.white.name)}</span>${playerPairingMeta(pair.white)}</td><td class="versus">vs</td><td class="player-cell"><span class="player-name"><span class="piece black-piece" aria-hidden="true">♟</span>${escapeHtml(pair.black.name)}</span>${playerPairingMeta(pair.black)}</td><td><div class="pair-reason">${(pair.explanations || []).map(escapeHtml).join('<br>') || 'Selected by pairing procedure'}</div></td></tr>`).join('');
-  return `${tabs}<div class="table-scroll"><table class="pairings-table"><thead><tr><th>Board</th><th>White</th><th aria-label="versus"></th><th>Black</th><th>Pairing rationale</th></tr></thead><tbody>${rows}</tbody></table></div>${allocatedByes.map(bye => `<div class="bye-row"><span><strong>Pairing bye</strong> &nbsp; ${escapeHtml(bye.player.name)} <span class="muted">#${escapeHtml(bye.player.id)}</span>${bye.schedule ? ` · ${escapeHtml(bye.schedule)}` : ''}</span><span>${escapeHtml(bye.points)} points</span></div>`).join('')}${(forecast.requestedByes || []).map(bye => `<div class="bye-row"><span><strong>Requested bye</strong> &nbsp; ${escapeHtml(bye.player.name)} <span class="muted">#${escapeHtml(bye.player.id)}</span></span><span>${escapeHtml(bye.points)} point${Number(bye.points) === 1 ? '' : 's'}</span></div>`).join('')}${forecast.warnings?.length ? `<div class="panel-body"><details class="details-issues"><summary>${forecast.warnings.length} forecast note${forecast.warnings.length === 1 ? '' : 's'}</summary><ul class="issue-list">${forecast.warnings.map(warning => `<li>${escapeHtml(warning)}</li>`).join('')}</ul></details></div>` : ''}`;
+  const rows = (current.pairings || []).map((pair, index) => `<tr><td>${pair.board || index + 1}</td><td class="player-cell"><span class="player-name"><span class="piece white-piece" aria-hidden="true">♙</span>${playerHtml(pair.white)}</span>${playerPairingMeta(pair.white)}</td><td class="versus">vs</td><td class="player-cell"><span class="player-name"><span class="piece black-piece" aria-hidden="true">♟</span>${playerHtml(pair.black)}</span>${playerPairingMeta(pair.black)}</td><td><div class="pair-reason">${(pair.explanations || []).map(note=>playerMessage(note)).join('<br>') || 'Selected by pairing procedure'}</div></td></tr>`).join('');
+  return `${tabs}<div class="table-scroll"><table class="pairings-table"><thead><tr><th>Board</th><th>White</th><th aria-label="versus"></th><th>Black</th><th>Pairing rationale</th></tr></thead><tbody>${rows}</tbody></table></div>${allocatedByes.map(bye => `<div class="bye-row"><span><strong>Pairing bye</strong> &nbsp; ${playerHtml(bye.player)} <span class="muted">#${escapeHtml(bye.player.id)}</span>${bye.schedule ? ` · ${escapeHtml(bye.schedule)}` : ''}</span><span>${escapeHtml(bye.points)} points</span></div>`).join('')}${(forecast.requestedByes || []).map(bye => `<div class="bye-row"><span><strong>Requested bye</strong> &nbsp; ${playerHtml(bye.player)} <span class="muted">#${escapeHtml(bye.player.id)}</span></span><span>${escapeHtml(bye.points)} point${Number(bye.points) === 1 ? '' : 's'}</span></div>`).join('')}${forecast.warnings?.length ? `<div class="panel-body"><details class="details-issues"><summary>${forecast.warnings.length} forecast note${forecast.warnings.length === 1 ? '' : 's'}</summary><ul class="issue-list">${forecast.warnings.map(warning => `<li>${playerMessage(warning)}</li>`).join('')}</ul></details></div>` : ''}`;
 }
 
 function checked(key) { return state.rules[key] ? 'checked' : ''; }
 function selected(key, value) { return String(state.rules[key]) === String(value) ? 'selected' : ''; }
+function forecastSettingsForControls() {
+  const settings = clone(state.tournament.forecastSettings || {}), tracking = state.tournament.tracking || {};
+  settings.ruleKnowledge = {...settings.ruleKnowledge};
+  if (!Object.hasOwn(settings.ruleKnowledge,'profile') && ['us-chess','fide-dutch'].includes(tracking.profile)) settings.ruleKnowledge.profile = tracking.profile === state.rules.profile ? 'known' : 'assumed';
+  if (!Object.hasOwn(settings.ruleKnowledge,'firstRoundColor') && ['W','B'].includes(tracking.firstRoundColor)) settings.ruleKnowledge.firstRoundColor = tracking.firstRoundColor === state.rules.firstRoundColor ? 'known' : 'assumed';
+  return settings;
+}
+function primaryAcceleration() {
+  if (state.accelerationDraft != null) return state.accelerationDraft;
+  if (bakuAcceleration()) return 'baku';
+  return state.tournament.players.some(player => player.virtualPoints?.some(value => Number(value.points))) ? 'manual' : 'none';
+}
+function renderEventHypotheses() {
+  const settings = state.tournament.forecastSettings || {}, acceleration = primaryAcceleration();
+  const confirmed = ['none','baku','manual'].includes(state.tournament.tracking?.acceleration);
+  const knowledge = settings.eventKnowledge?.acceleration || (confirmed ? 'known' : 'assumed');
+  const alternatives = settings.eventAlternatives?.acceleration || [];
+  return `<details class="details-advanced event-hypotheses"><summary>Acceleration model and uncertainty</summary><div class="field"><label for="forecast-acceleration">Acceleration used for this forecast</label><select id="forecast-acceleration" name="forecastAcceleration"><option value="none"${acceleration==='none'?' selected':''}>Ordinary, unaccelerated</option><option value="baku"${acceleration==='baku'?' selected':''}${state.rules.profile!=='fide-dutch'?' disabled':''}>Native FIDE Baku</option><option value="manual"${acceleration==='manual'?' selected':''}>Entered manual virtual points</option></select><p class="field-help">This is a forecast hypothesis. Announced event settings remain recorded separately in Follow. Enter manual schedules in Players & results; the app does not guess them.</p></div><div class="field"><label for="forecast-acceleration-knowledge">Acceleration knowledge</label><select id="forecast-acceleration-knowledge" name="eventKnowledge.acceleration"><option value="assumed"${knowledge==='assumed'?' selected':''}>Assumed, not confirmed</option><option value="known"${knowledge==='known'?' selected':''}>Known, confirmed for this event</option></select></div><div class="field"><label for="forecast-acceleration-alternatives">Other plausible acceleration models</label><select id="forecast-acceleration-alternatives" name="eventAlternatives.acceleration" multiple size="2"><option value="none"${alternatives.includes('none')?' selected':''}>Ordinary, unaccelerated</option><option value="baku"${alternatives.includes('baku')?' selected':''}>Native FIDE Baku</option></select><p class="field-help">Blank uses the default supported alternatives. Baku scenarios require Dutch, a known event length, complete original pairing numbers and no nonzero manual points.</p></div></details>`;
+}
+function renderConfidencePanel() {
+  if (!window.SavvyRuleControls) return '';
+  const target=uiRoundSummary().targetRound;
+  if(target==null)return '';
+  const current=state.forecast?.confidence,assessment=current&&(current.targetRound==null||Number(current.targetRound)===target)?current:null;
+  const forecast=state.forecast?{...state.forecast,confidence:assessment}:null;
+  return `<div id="forecast-confidence">${window.SavvyRuleControls.renderConfidence({assessment,forecast,focusPlayerId:state.tournament.tracking?.focusPlayerId,tournament:state.tournament,stale:state.stale,offline:state.offline})}${state.confidenceError ? `<p class="notice danger">${playerMessage(state.confidenceError)}</p>` : ''}<div class="action-row confidence-actions"><button class="secondary" data-action="analyze-confidence"${state.stale || state.offline || state.busy || state.analysisPending ? ' disabled' : ''}>${state.analysisPending ? 'Analyzing confidence…' : 'Analyze confidence'}</button><span class="field-help">Checks plausible rule choices, equal-priority alternatives and unresolved results without changing the event.</span></div></div>`;
+}
 function renderRules() {
   const rules = state.rules;
+  if (window.SavvyRuleControls && state.ruleCatalog && rules.profile !== 'fide-constraints') {
+    return `<section class="panel rules-panel" aria-labelledby="rules-title"><div class="panel-header"><div><h2 id="rules-title">Pairing controls</h2><p>Known settings and plausible alternatives</p></div></div><form id="rule-form" class="rule-form">${window.SavvyRuleControls.render({catalog:state.ruleCatalog,profile:rules.profile,rules,forecastSettings:forecastSettingsForControls(),prefix:'forecast',includeProfile:true})}${renderEventHypotheses()}<button class="primary" type="submit">Save settings & generate forecast</button></form></section>`;
+  }
   const exact = rules.profile === 'fide-dutch';
   const us = rules.profile === 'us-chess';
   const strict = rules.colorPolicy === 'strict' || !us;
@@ -389,7 +507,7 @@ function playerRows() {
   const term = state.playerSearch.toLowerCase();
   const players = (state.tournament.players || []).filter(player => `${player.name} ${player.id} ${player.team || ''}`.toLowerCase().includes(term));
   if (!players.length) return '<tr><td colspan="7" class="muted">No players match your search.</td></tr>';
-  return players.map(player => `<tr><td class="muted">${escapeHtml(player.id)}${player.pairingNumber != null ? `<span class="player-sub">Seed ${escapeHtml(player.pairingNumber)}</span>` : ''}</td><td><span class="player-name">${escapeHtml(player.name)}</span>${player.team ? `<span class="player-sub">${escapeHtml(player.team)}</span>` : ''}</td><td>${escapeHtml(pairingRating(player) || '—')}${player.pairingRating != null ? `<span class="player-sub">Source: ${escapeHtml(player.rating || 'Unrated')}</span>` : ''}</td><td><span class="score-chip">${points(score(player))}</span>${pairingScore(player) !== score(player) ? `<span class="pairing-score">Pairs on ${points(pairingScore(player))}</span>` : ''}${typeof player.reportedScore === 'number' && player.reportedScore !== score(player) ? `<span class="player-sub">Source: ${points(player.reportedScore)}</span>` : ''}</td><td><div class="round-tokens">${(player.results || []).slice().sort((a,b) => a.round - b.round).map(resultToken).join('') || '<span class="muted small">No results recorded</span>'}</div></td><td><span class="pill ${!eligibleForRound(player) ? 'neutral' : ''}">${availabilityLabel(player)}</span></td><td><button class="icon-button small" data-edit-player="${escapeHtml(player.id)}" aria-label="Edit ${escapeHtml(player.name)}">Edit</button></td></tr>`).join('');
+  return players.map(player => `<tr><td class="muted">${escapeHtml(player.id)}${player.pairingNumber != null ? `<span class="player-sub">Seed ${escapeHtml(player.pairingNumber)}</span>` : ''}</td><td><span class="player-name">${playerHtml(player)}</span>${player.team ? `<span class="player-sub">${escapeHtml(player.team)}</span>` : ''}</td><td>${escapeHtml(pairingRating(player) || '—')}${player.pairingRating != null ? `<span class="player-sub">Source: ${escapeHtml(player.rating || 'Unrated')}</span>` : ''}</td><td><span class="score-chip">${recordedPoints(player)}</span>${pairingScore(player) !== score(player) ? `<span class="pairing-score">Pairing input ${points(pairingScore(player))}</span>` : ''}${typeof player.reportedScore === 'number' && player.reportedScore !== recordedScore(player) ? `<span class="player-sub">Source: ${points(player.reportedScore)}</span>` : ''}</td><td><div class="round-tokens">${(player.results || []).slice().sort((a,b) => a.round - b.round).map(resultToken).join('') || '<span class="muted small">No results recorded</span>'}</div></td><td><span class="pill ${!eligibleForRound(player) ? 'neutral' : ''}">${availabilityLabel(player)}</span></td><td><button class="icon-button small" data-edit-player="${escapeHtml(player.id)}" aria-label="Edit ${escapeHtml(playerText(player))}">Edit</button></td></tr>`).join('');
 }
 
 function restrictionsText(pairs, forced = false) {
@@ -411,6 +529,7 @@ function renderPlayers() {
   const tournament = state.tournament;
   return `${heading('THE SOURCE OF EVERY PAIRING', 'Players & results', 'Review the actual history. Missing colors and results stay visible.', '<button class="secondary" data-action="json-editor">Edit tournament JSON</button><a class="secondary" href="/api/export?format=json" download>↓ Export data</a>')}${sourceNotice()}
     <section class="panel"><div class="panel-header"><div><h2>Tournament details</h2><p>Set the recorded round boundary explicitly when correcting source data.</p></div></div><form id="metadata-form" class="panel-body"><div class="player-meta"><div class="field"><label for="tournament-name">Tournament name</label><input id="tournament-name" name="name" value="${escapeHtml(tournament.name)}" required></div><div class="field"><label for="tournament-rounds">Total rounds</label><input id="tournament-rounds" name="rounds" type="number" min="1" max="50" value="${tournament.tracking?.roundsKnown === false ? '' : escapeHtml(tournament.rounds)}" placeholder="Not known yet"></div><div class="field"><label for="completed-rounds">Recorded rounds</label><input id="completed-rounds" name="completedRounds" type="number" min="0" max="50" value="${escapeHtml(tournament.completedRounds || 0)}" required></div></div><div class="field extra-top-space"><label for="automatic-acceleration">Automatic acceleration</label><select id="automatic-acceleration" name="automaticAcceleration"><option value="" ${!bakuAcceleration(tournament) ? 'selected' : ''}>None · explicit manual virtual points still apply</option><option value="baku" ${bakuAcceleration(tournament) ? 'selected' : ''}>FIDE Baku · native Dutch engine</option></select><p class="field-help">Choose the announced event method. Baku requires the FIDE Dutch procedure; saving this choice does not switch profiles. Do not combine Baku with nonzero manual virtual points. Clearing Baku preserves all per-player virtual-point records.</p></div><div class="action-row"><button class="secondary small" type="submit" data-action="save-metadata">Save details</button><span class="muted small">Scores are calculated from recorded results, not copied totals.</span></div></form></section>
+    ${window.SavvyPairingEdits?.render() || ''}
     <section class="panel separated-panel"><details class="director-settings"><summary>Director restrictions for the next round</summary><form id="director-form" class="panel-body"><div class="field-row"><div class="field"><label for="prohibited-pairs">Prohibited pairings</label><textarea id="prohibited-pairs" name="prohibitedPairs" rows="3" placeholder="1, 2">${escapeHtml(restrictionsText(tournament.prohibitedPairs))}</textarea><p class="field-help">One pair of player IDs per line. Membership IDs and seed numbers may differ from the IDs shown in the register.</p></div><div class="field"><label for="forced-pairs">Locked pairings</label><textarea id="forced-pairs" name="forcedPairs" rows="3" placeholder="1, 3&#10;W:2, B:4">${escapeHtml(restrictionsText(tournament.forcedPairs, true))}</textarea><p class="field-help">Use “1, 3” for an opponent lock or “W:2, B:4” to lock colors too. Unsupported external-engine restrictions are reported explicitly.</p></div></div><button type="submit" class="secondary small" data-action="save-restrictions">Save restrictions</button></form></details></section>
     <section class="panel separated-panel"><div class="toolbar"><div><h2>Player register <span class="muted small">(${tournament.players.length})</span></h2></div><label class="hidden" for="player-search">Search players</label><input type="search" id="player-search" class="search-input" placeholder="Search name, number, or team…" value="${escapeHtml(state.playerSearch)}" aria-label="Search players"></div><div class="table-scroll"><table class="players-table"><thead><tr><th>ID / seed</th><th>Player</th><th>Pairing rating</th><th>Score</th><th>Recorded rounds</th><th>Status</th><th><span class="hidden">Actions</span></th></tr></thead><tbody id="player-rows">${playerRows()}</tbody></table></div><div class="panel-footer"><span>W / D / L = result · W / B before an opponent number = color</span><span>? = missing source information</span></div></section>`;
 }
@@ -427,7 +546,7 @@ function renderImport() {
 function renderImportPreview() {
   const imported = state.importPreview?.tournament;
   if (!imported) return '';
-  return `<section class="panel import-preview"><div class="panel-header"><div><h2>Review import: ${escapeHtml(imported.name || 'Untitled tournament')}</h2><p>${escapeHtml(imported.provenance?.source || '')}</p></div><span class="pill warning">NOT APPLIED</span></div><div class="panel-body"><div class="preview-stats"><div class="preview-stat"><strong>${imported.players?.length || 0}</strong><span>Players</span></div><div class="preview-stat"><strong>${escapeHtml(imported.completedRounds || 0)}</strong><span>Recorded rounds</span></div><div class="preview-stat"><strong>${imported.warnings?.length || 0}</strong><span>Source warnings</span></div></div>${imported.warnings?.length ? `<div class="notice"><strong>Review these source issues</strong><ul>${imported.warnings.map(warning => `<li>${escapeHtml(warning)}</li>`).join('')}</ul></div>` : '<p class="muted small">No source warnings were returned. Review the sample records below before applying.</p>'}<div class="table-scroll"><table><thead><tr><th>No.</th><th>Player</th><th>Rating</th><th>Results</th></tr></thead><tbody>${(imported.players || []).slice(0,8).map(player => `<tr><td>${escapeHtml(player.id)}</td><td>${escapeHtml(player.name)}</td><td>${escapeHtml(player.rating || '—')}</td><td>${(player.results || []).length} recorded</td></tr>`).join('')}</tbody></table></div><p class="source-attribution">Showing up to eight players. Applying replaces the active workspace; the original workbook remains available using Restore original workbook.</p><div class="action-row"><button class="primary" data-action="apply-import">Apply imported tournament</button><button class="secondary" data-action="discard-import">Discard preview</button></div></div></section>`;
+  return `<section class="panel import-preview"><div class="panel-header"><div><h2>Review import: ${escapeHtml(imported.name || 'Untitled tournament')}</h2><p>${escapeHtml(imported.provenance?.source || '')}</p></div><span class="pill warning">NOT APPLIED</span></div><div class="panel-body"><div class="preview-stats"><div class="preview-stat"><strong>${imported.players?.length || 0}</strong><span>Players</span></div><div class="preview-stat"><strong>${escapeHtml(imported.completedRounds || 0)}</strong><span>Recorded rounds</span></div><div class="preview-stat"><strong>${imported.warnings?.length || 0}</strong><span>Source warnings</span></div></div>${imported.warnings?.length ? `<div class="notice"><strong>Review these source issues</strong><ul>${imported.warnings.map(warning => `<li>${playerMessage(warning,imported)}</li>`).join('')}</ul></div>` : '<p class="muted small">No source warnings were returned. Review the sample records below before applying.</p>'}<div class="table-scroll"><table><thead><tr><th>No.</th><th>Player</th><th>Rating</th><th>Results</th></tr></thead><tbody>${(imported.players || []).slice(0,8).map(player => `<tr><td>${escapeHtml(player.id)}</td><td>${playerHtml(player,imported)}</td><td>${escapeHtml(player.rating || '—')}</td><td>${(player.results || []).length} recorded</td></tr>`).join('')}</tbody></table></div><p class="source-attribution">Showing up to eight players. Applying replaces the active workspace; the original workbook remains available using Restore original workbook.</p><div class="action-row"><button class="primary" data-action="apply-import">Apply imported tournament</button><button class="secondary" data-action="discard-import">Discard preview</button></div></div></section>`;
 }
 
 function renderRulebook() {
@@ -438,6 +557,20 @@ function renderRulebook() {
 }
 
 function readRules(form) {
+  if (window.SavvyRuleControls && state.ruleCatalog && form.querySelector('[data-rule-control]')) {
+    const read = window.SavvyRuleControls.read(form, {catalog:state.ruleCatalog,rules:state.rules,forecastSettings:forecastSettingsForControls()});
+    const values = new FormData(form);
+    if (form.querySelector('[name="forecastAcceleration"]')) {
+      state.accelerationDraft = values.get('forecastAcceleration') || primaryAcceleration();
+      read.forecastSettings.eventKnowledge = {...read.forecastSettings.eventKnowledge,acceleration:values.get('eventKnowledge.acceleration') || 'assumed'};
+      read.forecastSettings.eventAlternatives = {...read.forecastSettings.eventAlternatives};
+      const alternatives = values.getAll('eventAlternatives.acceleration');
+      if (alternatives.length) read.forecastSettings.eventAlternatives.acceleration = alternatives;
+      else delete read.forecastSettings.eventAlternatives.acceleration;
+    }
+    state.tournament.forecastSettings = read.forecastSettings;
+    return read.rules;
+  }
   const values = new FormData(form);
   const rules = { ...state.rules };
   const editable = key => { const field = form.elements.namedItem(key); return field && !field.matches(':disabled'); };
@@ -453,13 +586,17 @@ async function generate() {
   if (form && !form.reportValidity()) return;
   if (form) state.rules = readRules(form);
   await runAction(async () => {
-    state.forecast = await api('/api/forecast', { method: 'POST', body: { rules: state.rules } });
+    state.forecast = await api('/api/forecast', { method: 'POST', body: { rules: state.rules, forecastSettings: state.tournament.forecastSettings, acceleration:state.accelerationDraft ?? undefined } });
     state.rules = { ...state.rules, ...(state.forecast.rules || {}) };
-    if (state.rules.profile === 'fide-dutch' || state.tournament.tracking) {
+    if (state.rules.profile === 'fide-dutch' || state.tournament.tracking || state.accelerationDraft != null) {
       const refreshed = await api('/api/state');
       state.engines = refreshed.engines || state.engines;
       state.tournament = refreshed.tournament || state.tournament;
+      state.workspaceHash = refreshed.workspaceHash || null;
+      state.playerFacts = refreshed.playerFacts;
+      state.roundSummary = refreshed.roundSummary || null;
       state.followStatus = refreshed.followStatus || null;
+      state.accelerationDraft = null;
     }
     state.candidate = 0;
     state.stale = false;
@@ -491,12 +628,20 @@ function bindView() {
     if (!actionElement) return;
     const action = actionElement.dataset.action;
     if (action === 'generate') generate();
+    if (action === 'analyze-confidence') {
+      if (state.stale) toast('Save the settings and generate a forecast before analyzing confidence.',true);
+      else refreshForecast();
+    }
+    if(action==='enable-pending-forecast'){
+      if(state.stale||window.SavvyLiveRounds?.hasUnsavedChanges?.())toast('Save or discard your edits before changing forecast assumptions.',true);
+      else runAction(async()=>acceptState(await api('/api/follow/settings',{method:'PUT',body:{forecastSettings:{...(state.tournament.forecastSettings||{}),includeMissingResults:true}}})));
+    }
     if (action === 'focus-rules') {
       const form = $('#rule-form');
       const customBudget = state.forecast?.blockingReason === 'search-limit' && state.rules.profile !== 'fide-dutch';
-      if (customBudget && form) $('.search-settings', form).open = true;
+      if (customBudget && form && $('.search-settings', form)) $('.search-settings', form).open = true;
       form?.scrollIntoView({ behavior:'smooth', block:'center' });
-      $(customBudget ? '#search-ms' : '#profile')?.focus({ preventScroll:true });
+      $(customBudget ? '[name="searchMillis"]' : '[name="profile"]')?.focus({ preventScroll:true });
     }
     if (action === 'demo') runAction(async () => acceptState(await api('/api/demo', { method: 'POST' })), 'Opened the complete synthetic demo.');
     if (action === 'reset') runAction(async () => { state.importPreview = null; acceptState(await api('/api/reset', { method: 'POST' })); }, 'Restored the original workbook.');
@@ -509,6 +654,9 @@ function bindView() {
   ruleForm?.addEventListener('change', event => {
     state.rules = readRules(ruleForm);
     state.stale = true;
+    if (state.forecast) delete state.forecast.confidence;
+    const confidencePanel = $('#forecast-confidence');
+    if (confidencePanel) confidencePanel.outerHTML = renderConfidencePanel();
     if (['profile','colorPolicy'].includes(event.target.name)) {
       const fieldId = event.target.id;
       render();
@@ -581,7 +729,7 @@ function openPlayerEditor(id) {
   const virtualPoints = (player.virtualPoints || []).filter(entry => Number(entry.round) === upcomingRound).reduce((sum, entry) => sum + Number(entry.points || 0), 0);
   const resultOptions = [['UNPLAYED','Unknown / unplayed'],['W','Win'],['D','Draw'],['L','Loss'],['ADJOURNED','Adjourned · ½ for pairing'],['BYE','Full-point bye'],['HBYE','Half-point bye'],['ZERO','Zero-point bye'],['FORFEIT_WIN','Forfeit win'],['FORFEIT_LOSS','Forfeit loss']];
   dialog.innerHTML = `<form id="player-editor-form">
-    <div class="dialog-header"><h2 id="player-editor-title">${escapeHtml(player.name)}</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close player editor">×</button></div>
+    <div class="dialog-header"><h2 id="player-editor-title">${playerHtml(player)}</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close player editor">×</button></div>
     <div class="dialog-body"><div class="player-meta">
       <div class="field"><label for="edit-name">Player name</label><input id="edit-name" name="name" value="${escapeHtml(player.name)}" required></div>
       <div class="field"><label for="edit-rating">Source rating</label><input id="edit-rating" name="rating" type="number" min="0" max="4000" value="${escapeHtml(player.rating || 0)}" required></div>
@@ -595,13 +743,13 @@ function openPlayerEditor(id) {
       <div class="field"><label for="edit-entry-round">First participating round</label><input id="edit-entry-round" name="entryRound" type="number" min="1" max="${Number(state.tournament.rounds) + 1}" value="${escapeHtml(player.entryRound ?? 1)}"></div>
       <div class="field"><label for="edit-withdrawal-round">Last participating round</label><input id="edit-withdrawal-round" name="withdrawnAfterRound" type="number" min="0" max="${escapeHtml(state.tournament.rounds)}" value="${escapeHtml(player.withdrawnAfterRound ?? '')}" placeholder="Through end of event"><p class="field-help">Blank means the player remains in the event.</p></div>
     </div><label class="toggle-inline"><input type="checkbox" name="active" ${player.active !== false ? 'checked' : ''}>Enabled for pairing when within the participation rounds</label>
-    <div class="player-special-cases extra-top-space"><div class="field"><label for="edit-reentry">Reentry of an earlier entry</label><select id="edit-reentry" name="reentryOf"><option value="">Not a reentry</option>${state.tournament.players.filter(item => item.id !== player.id).map(item => `<option value="${escapeHtml(item.id)}" ${String(player.reentryOf || '') === String(item.id) ? 'selected' : ''}>#${escapeHtml(item.id)} ${escapeHtml(item.name)}${item.active === false ? ' · inactive' : ''}</option>`).join('')}</select><p class="field-help">Choose the entry retained by the director and mark abandoned entries inactive separately. Earlier-entry colors are not inherited. Earlier encounters still matter for opponents who did not reenter. Scores are reviewed explicitly; the app does not automatically pick the best entry. US Chess reentries are not supported as FIDE Dutch entries.</p></div><div class="field"><label class="toggle-inline"><input type="checkbox" name="prizeContender" ${player.prizeContender ? 'checked' : ''}>Director-confirmed prize contender</label><p class="field-help">${prizeExceptionApplies ? 'The selected US Chess strict-policy final-round exception may use this qualification after ordinary pairings fail.' : 'US Chess qualification only. It cannot relax colors unless the final round, strict color policy and explicit last-round exception are all selected.'} Class-prize eligibility is not guessed from the overall score; this does not replace FIDE’s topscorer definition.</p></div></div>
+    <div class="player-special-cases extra-top-space"><div class="field"><label for="edit-reentry">Reentry of an earlier entry</label><select id="edit-reentry" name="reentryOf"><option value="">Not a reentry</option>${state.tournament.players.filter(item => item.id !== player.id).map(item => `<option value="${escapeHtml(item.id)}" ${String(player.reentryOf || '') === String(item.id) ? 'selected' : ''}>#${escapeHtml(item.id)} ${escapeHtml(playerText(item))}${item.active === false ? ' · inactive' : ''}</option>`).join('')}</select><p class="field-help">Choose the entry retained by the director and mark abandoned entries inactive separately. Earlier-entry colors are not inherited. Earlier encounters still matter for opponents who did not reenter. Scores are reviewed explicitly; the app does not automatically pick the best entry. US Chess reentries are not supported as FIDE Dutch entries.</p></div><div class="field"><label class="toggle-inline"><input type="checkbox" name="prizeContender" ${player.prizeContender ? 'checked' : ''}>Director-confirmed prize contender</label><p class="field-help">${prizeExceptionApplies ? 'The selected US Chess strict-policy final-round exception may use this qualification after ordinary pairings fail.' : 'US Chess qualification only. It cannot relax colors unless the final round, strict color policy and explicit last-round exception are all selected.'} Class-prize eligibility is not guessed from the overall score; this does not replace FIDE’s topscorer definition.</p></div></div>
     ${hasUpcomingRound ? `<div class="field extra-top-space"><label for="next-bye">Requested bye in round ${upcomingRound}</label><select id="next-bye" name="next-bye"><option value="" ${!requestedBye ? 'selected' : ''}>No requested bye</option>${[0,.5,1].map(value => `<option value="${value}" ${requestedBye && Number(requestedBye.points) === value ? 'selected' : ''}>${points(value)} point${value === 1 ? '' : 's'}</option>`).join('')}</select><p class="field-help">Excludes this player from next-round pairings. Other scheduled byes remain unchanged.</p></div>` : '<p class="editor-note">All scheduled rounds are complete. No next-round bye can be requested.</p>'}
     <div class="round-history-heading">RECORDED ROUND HISTORY · PLAYER #${escapeHtml(player.id)}</div>${rounds ? '<div class="result-edit-row"><span></span><span class="field-label">Result</span><span class="field-label">Opponent</span><span class="field-label">Color</span></div>' : '<p class="muted small">No history yet. Increase the recorded-round count in tournament details to add results.</p>'}${Array.from({ length: rounds }, (_, index) => {
     const round = index + 1;
     const result = player.results?.find(item => Number(item.round) === round) || {};
     const regularResult = ['W','D','L','ADJOURNED'].includes(result.result);
-    return `<div class="result-edit-row" data-result-round="${round}" data-regular-result="${regularResult}"><span class="round-label">R${round}</span><div class="field"><select name="result-${round}" aria-label="Round ${round} result" data-result-code>${resultOptions.map(([value,label]) => `<option value="${value}" ${(result.result || 'UNPLAYED') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="field"><select name="opponent-${round}" aria-label="Round ${round} opponent"><option value="">Unknown / no opponent</option>${state.tournament.players.filter(item => item.id !== player.id).map(item => `<option value="${escapeHtml(item.id)}" ${String(result.opponentId) === String(item.id) ? 'selected' : ''}>#${escapeHtml(item.id)} ${escapeHtml(item.name)}</option>`).join('')}</select></div><div class="field"><select name="color-${round}" aria-label="Round ${round} color"><option value="" ${!result.color ? 'selected' : ''}>?</option><option value="W" ${result.color === 'W' ? 'selected' : ''}>White</option><option value="B" ${result.color === 'B' ? 'selected' : ''}>Black</option></select></div><label class="toggle-inline result-played-toggle"><input type="checkbox" name="played-${round}" ${regularResult && result.played !== false ? 'checked' : ''} ${regularResult ? '' : 'disabled'}>Game played <span class="muted">(counts toward color history)</span></label></div>`;
+    return `<div class="result-edit-row" data-result-round="${round}" data-regular-result="${regularResult}"><span class="round-label">R${round}</span><div class="field"><select name="result-${round}" aria-label="Round ${round} result" data-result-code>${resultOptions.map(([value,label]) => `<option value="${value}" ${(result.result || 'UNPLAYED') === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="field"><select name="opponent-${round}" aria-label="Round ${round} opponent"><option value="">Unknown / no opponent</option>${state.tournament.players.filter(item => item.id !== player.id).map(item => `<option value="${escapeHtml(item.id)}" ${String(result.opponentId) === String(item.id) ? 'selected' : ''}>#${escapeHtml(item.id)} ${escapeHtml(playerText(item))}</option>`).join('')}</select></div><div class="field"><select name="color-${round}" aria-label="Round ${round} color"><option value="" ${!result.color ? 'selected' : ''}>?</option><option value="W" ${result.color === 'W' ? 'selected' : ''}>White</option><option value="B" ${result.color === 'B' ? 'selected' : ''}>Black</option></select></div><label class="toggle-inline result-played-toggle"><input type="checkbox" name="played-${round}" ${regularResult && result.played !== false ? 'checked' : ''} ${regularResult ? '' : 'disabled'}>Game played <span class="muted">(counts toward color history)</span></label></div>`;
   }).join('')}<p class="editor-note">Changed game results also update the named opponent’s reciprocal result. A result with missing opponent or color remains incomplete. Byes and forfeits do not count as played color history. The original source file is preserved.</p></div><div class="dialog-actions"><button type="button" class="secondary" data-close-dialog>Cancel</button><button type="submit" class="primary" id="save-player">Save player & results</button></div></form>`;
   $$('[data-close-dialog]', dialog).forEach(button => button.onclick = () => dialog.close());
   $$('[data-result-code]', dialog).forEach(select => select.addEventListener('change', () => {
@@ -643,6 +791,10 @@ function openPlayerEditor(id) {
       const code = form.get(`result-${round}`);
       const bye = ['BYE','HBYE','ZERO'].includes(code);
       const next = { ...(old || {}), round, result: code, opponentId: bye ? null : form.get(`opponent-${round}`) || null, color: bye ? null : form.get(`color-${round}`) || null, played: ['W','D','L','ADJOURNED'].includes(code) && form.has(`played-${round}`) };
+      if (old && (old.opponentId || null) !== next.opponentId) {
+        toast(`Round ${round}: use Update published pairings & results on this page to change opponents or replace a bye. That review prevents old outcomes from moving to a different game.`, true);
+        return;
+      }
       if (old && next.result !== old.result) delete next.points;
       const changed = !old ? code !== 'UNPLAYED' || next.opponentId || next.color : next.result !== old.result || next.opponentId !== (old.opponentId || null) || next.color !== (old.color || null) || next.played !== (old.played ?? ['W','D','L','ADJOURNED'].includes(old.result));
       if (!changed) continue;
@@ -747,8 +899,18 @@ async function loadWorkspace() {
   }
 }
 
+function openPublishedPairingEditor(round) {
+  if (!window.SavvyPairingEdits?.openRound?.(round)) return;
+  state.view = 'players'; history.replaceState(null, '', '#players'); render();
+  const panel = $('#pairing-edit-workspace');
+  panel?.scrollIntoView?.({block:'start',behavior:'smooth'});
+}
+
+window.SavvyPlayerFacts?.configure({getAppState:()=>state});
+window.SavvyLiveRounds?.configure({request:api,getAppState:()=>state,acceptState,renderApp:render,toast,openPairingEditor:openPublishedPairingEditor,onBusyChange:value=>{state.roundResultsBusy=value;}});
 window.SavvySimulation?.configure({ request: api, getAppState: () => state, renderApp: render, toast, download });
-window.SavvyFollow?.configure({ request: api, getAppState: () => state, acceptState, renderApp: render, toast });
+window.SavvyFollow?.configure({ request: api, getAppState: () => state, acceptState, acceptConfidence, refreshForecast, renderApp: render, toast });
 window.SavvyDirector?.configure({ request: api, getAppState: () => state, acceptState, renderApp: render, toast, download });
+window.SavvyPairingEdits?.configure({ request: api, getAppState: () => state, acceptState, renderApp: render, toast });
 document.addEventListener('savvy:reconnect', loadWorkspace);
 loadWorkspace();

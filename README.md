@@ -4,13 +4,15 @@ A tournament companion for browser, Apple and Android. Follow an event and forec
 
 ## Run
 
-The application and US Chess engine require **Python 3.10 or later**. No Python packages, API keys, JavaScript build or external account are required. FIDE Dutch uses a separately installed, pinned native engine.
+Use a **maintained Python 3 release**. Python 3.10 is the language-feature minimum, but is no longer maintained; validate the latest stable release with the test suite for a new development environment. On this Windows workspace, `py -3.13` explicitly selects the installed, tested Python instead of an older Anaconda `python` on PATH. No Python packages, API keys, JavaScript build or external account are required. FIDE Dutch uses a separately installed, pinned native engine.
 
 ```powershell
 python -m app.server
 ```
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use `--port 8001` if that port is occupied. Stop with Ctrl+C. The server listens only on loopback.
+
+For **Python-first multi-section administration**, use [the director run command](docs/python-director-run.md). It keeps each section's roster, drafts, issued rounds and results independent, drafts eligible sections together, and permits adding sections to an existing or completed run. Its run file is separate from the browser's single-section workspace.
 
 Choose **Run tournament** to create a casual local event, register players manually or from a CSV roster, review a pairing draft, issue fixed pairings, enter board results and close each round. Completed results drive the next pairing. The mode includes requested byes, between-round withdrawals/late entries, points standings, audited corrections, CSV/printable sheets and JSON backup/restore. It does not submit tournaments or rating reports. See [the local-event workflow](docs/run-tournament.md).
 
@@ -20,11 +22,23 @@ The local event workflow was exercised through three real native Dutch rounds in
 
 Start in **Follow tournament** with the event name. Section, your identity, standings URL, round count, procedure, starting order and initial color can remain unknown. Add a roster when it appears, select yourself, and confirm settings as the tournament begins. New installations start with an empty event; existing saved tournaments are preserved.
 
-**Check published standings** prepares a reviewable update from a public HTTPS results table or supported export. Apply it to advance the recorded history while keeping your identity and confirmed setup. Changing standings rank does not change player identity or starting numbers. Optional checks every two minutes run only while Follow is open and prepare previews without applying them. Files and pasted tables are alternatives for sites that require exports or authentication. See [the player workflow](docs/player-workflow.md) and [supported live standings](docs/live-standings.md).
+Choose your name in **Forecast for** at the top of Follow. Forecasts refresh automatically after saved results, source updates, player selection or settings changes. **Follow live results automatically** checks the saved public URL every two minutes while Follow is open, applying routine new assignments and results on unchanged boards. Recorded-outcome, assignment and setup corrections remain for review; unsaved edits pause live application. Changing standings rank does not change player identity or starting numbers. Files and pasted tables remain alternatives. See [the player workflow](docs/player-workflow.md) and [supported live standings](docs/live-standings.md).
+
+ChessRoster reports and King Registration event/entry-list URLs now have dedicated public-page importers. Select registration-only data before forecasting round one, then import published pairings/results separately. **Players & results → Correct published pairings & results** reviews actual director changes, resets outcomes when opponents change, and records corrections before another forecast. The [URL onboarding evaluation](docs/tournament-url-evaluation.md) records the live 51-player test, frozen comparisons and remaining uncertainties.
+
+For an event already in progress, [forecast the following round while games finish](docs/live-round-forecast.md). **Follow tournament** shows the imported **Published round pairings & results** first, with a tab for each round, **Enter results** beside the games and the next-round forecast below. Enter confirmed outcomes, review and save; other games and byes stay intact, and the forecast refreshes. Source updates bring the published games into view. Pending outcomes remain hypothetical.
+
+**Ranked opponent possibilities** are available before the current round finishes, on both Follow and Forecast. Each opponent includes example combinations of remaining outcomes and the rule/participation assumptions that produced the pairing. Saved results stay fixed. A sole missing participation record is modeled through explicit conditional absence/bye/withdrawal choices; structural gaps remain visible. Support describes assessed scenarios rather than official-pairing probabilities.
+
+The separate [Austin Open 2000+ evaluation](docs/austin-open-registration-evaluation.md) records an unsupported client-rendered source and the effect of registration ratings differing from the event's assigned pairing ratings. Its failed URL-only import and manually assisted forecasts are reported separately.
 
 **Simulation** is a secondary testing tool for replaying recorded evidence. The original XLSX and a dated official US Chess snapshot remain available there. No later games or final standings generate an earlier pairing. See [replay methodology](docs/simulation.md) and [sample validation](docs/official-data.md).
 
 The responsive interface can be installed as a **PWA** on iPhone, iPad, Mac and Android. Phone access requires a reachable HTTPS deployment and the pairing backend. Cached views are explicitly read only; fresh forecasts require a connection. This build does not include native app-store binaries. See [platform support, installation and deployment](docs/platforms.md).
+
+**Pairing controls** show each procedure's ordered priorities and its supported discretionary settings. Mark choices as known or assumed and select plausible alternatives. **Analyze confidence** compares those hypotheses, equal-priority returned alternatives and supported unresolved-game scenarios for both US Chess and FIDE Dutch. Its percentages measure forecast stability within the analyzed scenarios, with coverage and missing evidence shown separately; they are not calibrated probabilities of the official pairing. See [settings and priorities](docs/rule-settings.md) and [confidence methodology](docs/forecast-confidence.md).
+
+Fresh forecasts receive a bounded background confidence assessment. In **Follow → Learn from published pairings**, compare the first three reviewed rounds against supported settings, including ordinary versus eligible native FIDE Baku acceleration. The comparison retains ties and reports matched/comparable evidence. **Use this hypothesis** applies a reviewed setup to future forecasts while preserving announced facts and historical results. Inferred settings remain unconfirmed. See [learning settings from observed pairings](docs/rule-inference.md) and [browser verification](docs/confidence-validation.md).
 
 To enable the FIDE Dutch profile, install the official BBP Pairings 6.0.0 dependency once:
 
@@ -87,6 +101,8 @@ node --check web/app.js
 node tests/test_simulation_ui.js
 node tests/test_workspace_ui.js
 node tests/test_follow_ui.js
+node tests/test_live_rounds_ui.js
+node tests/test_opponent_forecast_ui.js
 node tests/test_director_ui.js
 node --test tests/test_service_worker.js
 ```

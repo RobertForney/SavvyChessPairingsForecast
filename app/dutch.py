@@ -14,6 +14,7 @@ import tempfile
 import time
 from copy import deepcopy
 from pathlib import Path
+from .execution import remaining_timeout
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = Path(__file__).with_name("engine-manifest.json")
@@ -295,7 +296,7 @@ def forecast_dutch(tournament, rules):
                 source.write_text(trf, encoding="utf-8", newline="\n")
                 command = [str(ROOT / pinned["executable"]), "--dutch", str(source), "-p", str(target)]
                 completed = subprocess.run(command, cwd=directory, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                                           timeout=max(5, rules.get("searchMillis", 1200) / 1000 + 2),
+                                           timeout=remaining_timeout(max(5, rules.get("searchMillis", 1200) / 1000 + 2)),
                                            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0, shell=False)
                 diagnostic = (completed.stderr or completed.stdout).strip()[:3000]
                 if completed.returncode:

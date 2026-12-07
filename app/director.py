@@ -94,7 +94,8 @@ def _no_active(tournament):
 def _event_rules(body, previous=None):
     if not isinstance(body.get("rules", {}), dict):
         raise ValueError("Pairing rules must be an object.")
-    raw = {**(previous or DEFAULT_RULES), **body.get("rules", {})}
+    selected_profile = body.get("profile", body.get("rules", {}).get("profile", (previous or {}).get("profile", "fide-dutch")))
+    raw = {**(previous or normalize_rules({"profile": selected_profile})), **body.get("rules", {})}
     raw["profile"] = body.get("profile", raw.get("profile", "fide-dutch"))
     if raw["profile"] not in PROFILES:
         raise ValueError("Managed rounds support US Chess Swiss or FIDE Dutch Swiss; exploratory custom matching cannot be issued as a standard Swiss round.")

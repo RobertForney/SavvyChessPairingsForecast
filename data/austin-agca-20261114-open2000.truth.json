@@ -1,0 +1,67 @@
+{
+  "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+  "round": 1,
+  "section": "Open 2000+",
+  "capturedAt": "2026-11-26T02:02:07.487877+00:00",
+  "sourceSnapshotPath": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\published-r1-after-freeze.json",
+  "sourceSnapshotSha256": "f19dc70c0df664a1151f393eaf38049666d8b17a3c67da8f44022832068b3be4",
+  "normalizedAt": "2026-11-26T02:04:22.315792+00:00",
+  "identityMapping": "Exact NFKC/casefold/whitespace-normalized names from frozen registration, supplemented only by public final-standings name/USCF-ID fields. Kai Zhou Lan and Kai Lan share ID30658202. No opponent-fit alias and no final score/rank/tiebreak evidence used.",
+  "identityEvidence": [
+    {
+      "name": "Kai Zhou Lan",
+      "usChessId": "30658202"
+    },
+    {
+      "name": "Shahin Cazares Masoumi",
+      "usChessId": "16669663"
+    },
+    {
+      "name": "Yixin Wang",
+      "usChessId": "31926688"
+    },
+    {
+      "name": "Alan Ni",
+      "usChessId": "30701271"
+    },
+    {
+      "name": "Santhosh Ayyappan",
+      "usChessId": "16959235"
+    },
+    {
+      "name": "Muhammad Abdu Kadher Sulaimon",
+      "usChessId": "32149890"
+    }
+  ],
+  "evidenceNote": "Actual first-round assignments and displayed ratings inspected after all four predictions were frozen. Raw result cells are excluded from these normalized assignments and from every prediction/diagnostic input.",
+  "games": [
+    {
+      "board": 1,
+      "whiteId": "30701271",
+      "whiteName": "Alan Ni",
+      "whiteRating": 1948,
+      "blackId": "16959235",
+      "blackName": "Santhosh Ayyappan",
+      "blackRating": 2271
+    },
+    {
+      "board": 2,
+      "whiteId": "30658202",
+      "whiteName": "Kai Zhou Lan",
+      "whiteRating": 2082,
+      "blackId": "31926688",
+      "blackName": "Yixin Wang",
+      "blackRating": 1933
+    },
+    {
+      "board": 3,
+      "whiteId": "32149890",
+      "whiteName": "Muhammad Abdur Rahman Kadher Sulaimon",
+      "whiteRating": 1871,
+      "blackId": "16669663",
+      "blackName": "Shahin Cazares Masoumi",
+      "blackRating": 1994
+    }
+  ],
+  "byes": []
+}

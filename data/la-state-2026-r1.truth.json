@@ -1,0 +1,283 @@
+{
+  "sourceUrl": "https://www.chessroster.com/tournaments/ojVrDd5j2R9x/reports",
+  "capturedAt": "2026-11-26T00:43:49.323040+00:00",
+  "round": 1,
+  "sources": [
+    {
+      "schedule": "Open 3-Day",
+      "captureFile": "la-state-2026-r1.actual-3day.csv",
+      "originalDownloadSha256": "9f4f046d45188b51f30fc90599e9251299f92615dbfad80103c375cddda64683"
+    },
+    {
+      "schedule": "Open 4-Day",
+      "captureFile": "la-state-2026-r1.actual-4day.csv",
+      "originalDownloadSha256": "2068e187ed1e40cfe8b38d3fd563853f0f7e2a838ad1ac44cb3389287808196b"
+    }
+  ],
+  "games": [
+    {
+      "schedule": "Open 3-Day",
+      "board": 1,
+      "whiteId": "12845401",
+      "blackId": "32093700",
+      "whiteName": "FM Matta, Nicholas F",
+      "blackName": "Samant, Ishan",
+      "whitePairingNumber": 1,
+      "blackPairingNumber": 10
+    },
+    {
+      "schedule": "Open 3-Day",
+      "board": 2,
+      "whiteId": "32684996",
+      "blackId": "13743486",
+      "whiteName": "Cryer, Anthony",
+      "blackName": "Webster, Dex",
+      "whitePairingNumber": 11,
+      "blackPairingNumber": 2
+    },
+    {
+      "schedule": "Open 3-Day",
+      "board": 3,
+      "whiteId": "14069988",
+      "blackId": "30884711",
+      "whiteName": "Forney, Robert",
+      "blackName": "Ren, Hannah",
+      "whitePairingNumber": 3,
+      "blackPairingNumber": 12
+    },
+    {
+      "schedule": "Open 3-Day",
+      "board": 4,
+      "whiteId": "31891143",
+      "blackId": "31396931",
+      "whiteName": "Murru, Vihas",
+      "blackName": "Dela Bajan, Vaughn Daemian",
+      "whitePairingNumber": 13,
+      "blackPairingNumber": 4
+    },
+    {
+      "schedule": "Open 3-Day",
+      "board": 5,
+      "whiteId": "12840610",
+      "blackId": "12533911",
+      "whiteName": "Tagorda, Ramon",
+      "blackName": "Apper, Lorna Zoe",
+      "whitePairingNumber": 6,
+      "blackPairingNumber": 15
+    },
+    {
+      "schedule": "Open 3-Day",
+      "board": 6,
+      "whiteId": "32824009",
+      "blackId": "12568990",
+      "whiteName": "Braband, Jude",
+      "blackName": "Bennett, Roland D",
+      "whitePairingNumber": 16,
+      "blackPairingNumber": 7
+    },
+    {
+      "schedule": "Open 3-Day",
+      "board": 7,
+      "whiteId": "31912622",
+      "blackId": "17055557",
+      "whiteName": "Natal, Gregory",
+      "blackName": "Kabachnik, Kevin",
+      "whitePairingNumber": 8,
+      "blackPairingNumber": 17
+    },
+    {
+      "schedule": "Open 3-Day",
+      "board": 8,
+      "whiteId": "32824058",
+      "blackId": "10379504",
+      "whiteName": "Braband, Bryce Carter",
+      "blackName": "Minvielle, Steven L",
+      "whitePairingNumber": 18,
+      "blackPairingNumber": 9
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 1,
+      "whiteId": "32528885",
+      "blackId": "15137535",
+      "whiteName": "Reyes, Oshrie Jhames",
+      "blackName": "Wilder, Marcel Eugene",
+      "whitePairingNumber": 1,
+      "blackPairingNumber": 18
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 2,
+      "whiteId": "32528936",
+      "blackId": "12497048",
+      "whiteName": "Reyes, Prince Jhamie",
+      "blackName": "Caveney, Adam S",
+      "whitePairingNumber": 17,
+      "blackPairingNumber": 2
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 3,
+      "whiteId": "11489052",
+      "blackId": "15446333",
+      "whiteName": "Phillips, Rene W",
+      "blackName": "Ner, John Kenneth T",
+      "whitePairingNumber": 3,
+      "blackPairingNumber": 19
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 4,
+      "whiteId": "32699022",
+      "blackId": "12876351",
+      "whiteName": "Rodriguez, Abdiel David",
+      "blackName": "Baxter, Paul Anthony",
+      "whitePairingNumber": 20,
+      "blackPairingNumber": 4
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 5,
+      "whiteId": "30190077",
+      "blackId": "32420868",
+      "whiteName": "Martin, Malik",
+      "blackName": "Cloud, Kevin",
+      "whitePairingNumber": 5,
+      "blackPairingNumber": 21
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 6,
+      "whiteId": "32556798",
+      "blackId": "16088776",
+      "whiteName": "Lutz, Nicholas",
+      "blackName": "Stewart, Aubrey Elijah",
+      "whitePairingNumber": 22,
+      "blackPairingNumber": 6
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 7,
+      "whiteId": "11489061",
+      "blackId": "32349288",
+      "whiteName": "Costanza, Mitchell",
+      "blackName": "Ziemba, Radoslaw",
+      "whitePairingNumber": 7,
+      "blackPairingNumber": 23
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 8,
+      "whiteId": "30945472",
+      "blackId": "12694454",
+      "whiteName": "Breaux, Jacob",
+      "blackName": "Hargrove, James Eryk",
+      "whitePairingNumber": 24,
+      "blackPairingNumber": 8
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 9,
+      "whiteId": "10212430",
+      "blackId": "30692424",
+      "whiteName": "Beavers, Carl T",
+      "blackName": "Wells, Torian Latravis",
+      "whitePairingNumber": 9,
+      "blackPairingNumber": 25
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 10,
+      "whiteId": "32190448",
+      "blackId": "12412040",
+      "whiteName": "Marks, Jonathon",
+      "blackName": "Brack, Frank Edward",
+      "whitePairingNumber": 26,
+      "blackPairingNumber": 10
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 11,
+      "whiteId": "11352758",
+      "blackId": "12595721",
+      "whiteName": "Riley, Nathaniel",
+      "blackName": "Casby, Joseph",
+      "whitePairingNumber": 11,
+      "blackPairingNumber": 27
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 12,
+      "whiteId": "32530917",
+      "blackId": "16727150",
+      "whiteName": "Brooks, Sara",
+      "blackName": "Rowe-Watters, Chauncey",
+      "whitePairingNumber": 28,
+      "blackPairingNumber": 12
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 13,
+      "whiteId": "16531240",
+      "blackId": "32420924",
+      "whiteName": "Janusa, Austin",
+      "blackName": "Cloud, Mason",
+      "whitePairingNumber": 13,
+      "blackPairingNumber": 29
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 14,
+      "whiteId": "33182772",
+      "blackId": "14659094",
+      "whiteName": "Anderson, Michael",
+      "blackName": "Serice, Jackson",
+      "whitePairingNumber": 30,
+      "blackPairingNumber": 14
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 15,
+      "whiteId": "31906704",
+      "blackId": "33245318",
+      "whiteName": "Butler, Bryan",
+      "blackName": "Fuselier, Ian",
+      "whitePairingNumber": 15,
+      "blackPairingNumber": 32
+    },
+    {
+      "schedule": "Open 4-Day",
+      "board": 16,
+      "whiteId": "31717987",
+      "blackId": "30770821",
+      "whiteName": "Reeves, Hector",
+      "blackName": "Yuan, Roy",
+      "whitePairingNumber": 33,
+      "blackPairingNumber": 16
+    }
+  ],
+  "byes": [
+    {
+      "schedule": "Open 3-Day",
+      "playerId": "12546378",
+      "name": "Etienne, Jace A",
+      "points": 0.5,
+      "sourceLabel": "H â€” Half-bye (Â½)"
+    },
+    {
+      "schedule": "Open 3-Day",
+      "playerId": "12049250",
+      "name": "Slaton Jr, Hershel",
+      "points": 0.5,
+      "sourceLabel": "H â€” Half-bye (Â½)"
+    },
+    {
+      "schedule": "Open 4-Day",
+      "playerId": "33234618",
+      "name": "FAID Jr., GAMAL BELAL",
+      "points": 0.5,
+      "sourceLabel": "H â€” Half-bye (Â½)"
+    }
+  ],
+  "identityMapping": "Exact NFKC/casefold/whitespace normalized names in official registration export, no opponent-based aliases."
+}

@@ -1,14 +1,19 @@
 "use strict";
 
 const CACHE_PREFIX = "savvy-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
+const CACHE_NAME = `${CACHE_PREFIX}v15`;
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/app.js",
+  "/rule-controls.js",
   "/pwa.js",
   "/simulation.js",
   "/follow.js",
+  "/live-rounds.js",
+  "/opponent-forecast.js",
+  "/player-facts.js",
+  "/pairing-edits.js",
   "/director.js",
   "/styles.css",
   "/offline.html",

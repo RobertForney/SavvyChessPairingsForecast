@@ -1,0 +1,380 @@
+{
+  "condition": "official-mapped",
+  "colorHypothesis": "B",
+  "fullFrozenArtifactSha256": "215362699f81a2b5e7129e0908fb9d50d6f3e7c619e9a51910fc280e58eba63f",
+  "inputFileSha256": "fd33967b78cb4a3df49b100323fd1c72b9f96cd1d9550b41bd80f8315617b70d",
+  "registrationOnly": true,
+  "rules": {
+    "allowLastRoundExceptions": false,
+    "allowRepeatBye": false,
+    "avoidRematches": true,
+    "avoidSameTeam": false,
+    "byePoints": 1,
+    "candidateCount": 3,
+    "colorPolicy": "us-chess",
+    "firstRoundColor": "B",
+    "maxColorImbalance": 2,
+    "maxConsecutiveColors": 2,
+    "maxNodes": 100000,
+    "pairingOrder": "rating",
+    "profile": "us-chess",
+    "searchMillis": 1200,
+    "strictColors": true,
+    "teamPolicy": "off",
+    "usColorAlternationLimit": 80,
+    "usColorEqualizationLimit": 200,
+    "usColorMethod": "look-ahead",
+    "usEqualizationPriority": false,
+    "usTranspositionStyle": "shift"
+  },
+  "forecast": {
+    "status": "ok",
+    "round": 1,
+    "engine": "Schedule forecast · Savvy US Chess procedural forecast",
+    "engineVersion": "us-swiss-procedural-3",
+    "ruleEdition": "US Chess 2026-01-01",
+    "generatedAt": "2026-11-26T00:34:00.554865+00:00",
+    "inputHash": "3ca5eb4d11450ccea394e9c2977c491d0035a07cc85f44b090b60a5edceff6e3",
+    "rulesHash": "8623b4291ba1b308b9a4f3f5e2a13262224e5ebf6dfbc35676ee771e45272db5",
+    "warnings": [
+      "Each announced schedule is forecast as an independent pairing pool according to the declared pool policy.",
+      "Open 3-Day: schedule-local initial pairing numbers are derived from the reviewed starting order; confirm the director's actual local order and initial colors.",
+      "Open 4-Day: schedule-local initial pairing numbers are derived from the reviewed starting order; confirm the director's actual local order and initial colors.",
+      "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+      "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+      "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+      "Select yourself after the roster arrives to see your predicted opponents."
+    ],
+    "assumptions": [
+      "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+      "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+      "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+      "Select yourself after the roster arrives to see your predicted opponents."
+    ],
+    "stats": {
+      "activePlayers": 48,
+      "elapsedMs": 3,
+      "exhaustive": true,
+      "nodes": 6,
+      "phases": 2,
+      "scoreGroups": 2
+    },
+    "pairings": [
+      {
+        "schedule": "Open 3-Day",
+        "board": 1,
+        "white": {
+          "id": "32093700",
+          "name": "Samant, Ishan"
+        },
+        "black": {
+          "id": "12845401",
+          "name": "FM Matta, Nicholas F"
+        }
+      },
+      {
+        "schedule": "Open 3-Day",
+        "board": 2,
+        "white": {
+          "id": "13743486",
+          "name": "Webster, Dex"
+        },
+        "black": {
+          "id": "32684996",
+          "name": "Cryer, Anthony"
+        }
+      },
+      {
+        "schedule": "Open 3-Day",
+        "board": 3,
+        "white": {
+          "id": "30884711",
+          "name": "Ren, Hannah"
+        },
+        "black": {
+          "id": "14069988",
+          "name": "Forney, Robert"
+        }
+      },
+      {
+        "schedule": "Open 3-Day",
+        "board": 4,
+        "white": {
+          "id": "31396931",
+          "name": "Dela Bajan, Vaughn Daemian"
+        },
+        "black": {
+          "id": "31891143",
+          "name": "Murru, Vihas"
+        }
+      },
+      {
+        "schedule": "Open 3-Day",
+        "board": 5,
+        "white": {
+          "id": "12533911",
+          "name": "Apper, Lorna Zoe"
+        },
+        "black": {
+          "id": "12840610",
+          "name": "Tagorda, Ramon"
+        }
+      },
+      {
+        "schedule": "Open 3-Day",
+        "board": 6,
+        "white": {
+          "id": "12568990",
+          "name": "Bennett, Roland D"
+        },
+        "black": {
+          "id": "32824009",
+          "name": "Braband, Jude"
+        }
+      },
+      {
+        "schedule": "Open 3-Day",
+        "board": 7,
+        "white": {
+          "id": "17055557",
+          "name": "Kabachnik, Kevin"
+        },
+        "black": {
+          "id": "31912622",
+          "name": "Natal, Gregory"
+        }
+      },
+      {
+        "schedule": "Open 3-Day",
+        "board": 8,
+        "white": {
+          "id": "10379504",
+          "name": "Minvielle, Steven L"
+        },
+        "black": {
+          "id": "32824058",
+          "name": "Braband, Bryce Carter"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 9,
+        "white": {
+          "id": "32528936",
+          "name": "Reyes, Prince Jhamie"
+        },
+        "black": {
+          "id": "32528885",
+          "name": "Reyes, Oshrie Jhames"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 10,
+        "white": {
+          "id": "12497048",
+          "name": "Caveney, Adam S"
+        },
+        "black": {
+          "id": "15137535",
+          "name": "Wilder, Marcel Eugene"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 11,
+        "white": {
+          "id": "15446333",
+          "name": "Ner, John Kenneth T"
+        },
+        "black": {
+          "id": "11489052",
+          "name": "Phillips, Rene W"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 12,
+        "white": {
+          "id": "12876351",
+          "name": "Baxter, Paul Anthony"
+        },
+        "black": {
+          "id": "32699022",
+          "name": "Rodriguez, Abdiel David"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 13,
+        "white": {
+          "id": "32420868",
+          "name": "Cloud, Kevin"
+        },
+        "black": {
+          "id": "30190077",
+          "name": "Martin, Malik"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 14,
+        "white": {
+          "id": "16088776",
+          "name": "Stewart, Aubrey Elijah"
+        },
+        "black": {
+          "id": "32556798",
+          "name": "Lutz, Nicholas"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 15,
+        "white": {
+          "id": "32349288",
+          "name": "Ziemba, Radoslaw"
+        },
+        "black": {
+          "id": "11489061",
+          "name": "Costanza, Mitchell"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 16,
+        "white": {
+          "id": "12694454",
+          "name": "Hargrove, James Eryk"
+        },
+        "black": {
+          "id": "30945472",
+          "name": "Breaux, Jacob"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 17,
+        "white": {
+          "id": "30692424",
+          "name": "Wells, Torian Latravis"
+        },
+        "black": {
+          "id": "10212430",
+          "name": "Beavers, Carl T"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 18,
+        "white": {
+          "id": "12412040",
+          "name": "Brack, Frank Edward"
+        },
+        "black": {
+          "id": "32190448",
+          "name": "Marks, Jonathon"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 19,
+        "white": {
+          "id": "12595721",
+          "name": "Casby, Joseph"
+        },
+        "black": {
+          "id": "11352758",
+          "name": "Riley, Nathaniel"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 20,
+        "white": {
+          "id": "16727150",
+          "name": "Rowe-Watters, Chauncey"
+        },
+        "black": {
+          "id": "32530917",
+          "name": "Brooks, Sara"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 21,
+        "white": {
+          "id": "32420924",
+          "name": "Cloud, Mason"
+        },
+        "black": {
+          "id": "16531240",
+          "name": "Janusa, Austin"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 22,
+        "white": {
+          "id": "14659094",
+          "name": "Serice, Jackson"
+        },
+        "black": {
+          "id": "33182772",
+          "name": "Anderson, Michael"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 23,
+        "white": {
+          "id": "31717987",
+          "name": "Reeves, Hector"
+        },
+        "black": {
+          "id": "31906704",
+          "name": "Butler, Bryan"
+        }
+      },
+      {
+        "schedule": "Open 4-Day",
+        "board": 24,
+        "white": {
+          "id": "30770821",
+          "name": "Yuan, Roy"
+        },
+        "black": {
+          "id": "33245318",
+          "name": "Fuselier, Ian"
+        }
+      }
+    ],
+    "requestedByes": [
+      {
+        "schedule": "Open 3-Day",
+        "player": {
+          "id": "12546378",
+          "name": "Etienne, Jace A"
+        },
+        "points": 0.5
+      },
+      {
+        "schedule": "Open 3-Day",
+        "player": {
+          "id": "12049250",
+          "name": "Slaton Jr, Hershel"
+        },
+        "points": 0.5
+      },
+      {
+        "schedule": "Open 4-Day",
+        "player": {
+          "id": "33234618",
+          "name": "FAID Jr., GAMAL BELAL"
+        },
+        "points": 0.5
+      }
+    ],
+    "byes": []
+  }
+}

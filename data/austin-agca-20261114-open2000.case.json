@@ -1,0 +1,2048 @@
+{
+  "eventUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+  "section": "Open 2000+",
+  "evaluationDate": "2026-11-25",
+  "timezone": "America/Chicago",
+  "applicationCodeChanged": false,
+  "ratingPolicyOverlay": {
+    "authority": "User clarification",
+    "pairingRatingColumn": "PUBLISHED",
+    "informationalColumns": ["LIVE"],
+    "liveInfluencesPairings": false,
+    "liveIsPairingOrConfidenceAlternative": false,
+    "validOperationalBaselineArtifacts": [
+      "published-primary-color-W.json",
+      "published-primary-color-B.json"
+    ],
+    "excludedHistoricalExperiments": [
+      {
+        "artifact": "live-alternate-color-W.json",
+        "reason": "Live ratings are informational only and are not valid operational pairing inputs."
+      },
+      {
+        "artifact": "live-alternate-color-B.json",
+        "reason": "Live ratings are informational only and are not valid operational pairing inputs."
+      }
+    ],
+    "historicalArtifactsUnchanged": true,
+    "operationalPublishedResult": {
+      "actualGames": 3,
+      "matchedOpponentGamesForEitherColorHypothesis": 0
+    },
+    "unresolvedPublishedVsPairingSheetDifferences": [
+      {"usChessId": "30658202", "name": "Kai Lan", "publishedRegistration": 2065, "pairingSheetDisplayedRating": 2082},
+      {"usChessId": "30701271", "name": "Alan Ni", "publishedRegistration": 1867, "pairingSheetDisplayedRating": 1948},
+      {"usChessId": "31926688", "name": "Yixin Wang", "publishedRegistration": 1871, "pairingSheetDisplayedRating": 1933}
+    ],
+    "sourceReview": "Resolve the applicable published list/version and source discrepancies; do not substitute informational Live ratings."
+  },
+  "urlOnlyImport": {
+    "url": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+    "reportType": "registration",
+    "attempts": [
+      {
+        "section": null,
+        "status": "failed",
+        "errorType": "ImportError",
+        "error": "This page does not expose a supported standings table. JavaScript-only ratings pages need a publisher CSV/TRF/JSON export or a saved rendered table; no game history was inferred."
+      },
+      {
+        "section": "Open 2000+",
+        "status": "failed",
+        "errorType": "ImportError",
+        "error": "This page does not expose a supported standings table. JavaScript-only ratings pages need a publisher CSV/TRF/JSON export or a saved rendered table; no game history was inferred."
+      }
+    ],
+    "capture": {
+      "path": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\downloaded-event.html",
+      "resolvedUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+      "contentType": "text/html",
+      "bytes": 27916,
+      "sha256": "e90160d131daaecf9d9e25c43e439a6ad1446fe37173e9fb5f2b0cffea766298"
+    }
+  },
+  "rawHtmlAudit": {
+    "bodyElements": [
+      [
+        "body",
+        {}
+      ],
+      [
+        "app-root",
+        {}
+      ]
+    ],
+    "visibleBodyText": [],
+    "staticTables": 0,
+    "scripts": [
+      {
+        "attrs": {},
+        "inlineBytes": 4951,
+        "hasEventRosterWords": false
+      },
+      {
+        "attrs": {
+          "src": "polyfills-5CFQRCPP.js",
+          "type": "module"
+        },
+        "inlineBytes": 0,
+        "hasEventRosterWords": false
+      },
+      {
+        "attrs": {
+          "src": "main-4OX2SDRU.js",
+          "type": "module"
+        },
+        "inlineBytes": 0,
+        "hasEventRosterWords": false
+      }
+    ],
+    "structuredDataScripts": [],
+    "parseAttempts": [
+      {
+        "section": null,
+        "status": "failed",
+        "error": "This page does not expose a supported standings table. JavaScript-only ratings pages need a publisher CSV/TRF/JSON export or a saved rendered table; no game history was inferred."
+      },
+      {
+        "section": "Open 2000+",
+        "status": "failed",
+        "error": "This page does not expose a supported standings table. JavaScript-only ratings pages need a publisher CSV/TRF/JSON export or a saved rendered table; no game history was inferred."
+      },
+      {
+        "section": "Open2000+",
+        "status": "failed",
+        "error": "This page does not expose a supported standings table. JavaScript-only ratings pages need a publisher CSV/TRF/JSON export or a saved rendered table; no game history was inferred."
+      }
+    ]
+  },
+  "renderedTableAudit": {
+    "url": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+    "fixtureSha256": "e109b815349354ec7bfc1fca657064872890fc7c5a66c075a948bf5aaf091c47",
+    "tests": [
+      {
+        "kind": "HTML",
+        "requestedSection": "Open2000+",
+        "status": "parsed",
+        "players": 6,
+        "section": "Open2000+",
+        "names": [
+          "Santhosh Ayyappan",
+          "Kai Lan",
+          "Shahin Cazares Masoumi",
+          "Muhammad Abdur Rahman Kadher Sulaimon",
+          "Alan Ni",
+          "Yixin Wang"
+        ],
+        "members": [
+          "16959235",
+          "30658202",
+          "16669663",
+          "32149890",
+          "30701271",
+          "31926688"
+        ],
+        "ratings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": 50,
+        "completedRounds": 0,
+        "scheduledByes": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "warnings": [
+          "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+          "This standings source supplies no round history. Totals do not establish opponents, results or played colors.",
+          "No recognizable rating column was published; player ratings remain unknown rather than assigned ratings."
+        ],
+        "feed": {
+          "identityScope": "snapshot-rows",
+          "roundsKnown": false,
+          "historyColumns": [],
+          "excludedHistoryColumns": [],
+          "excludedScoreColumn": false,
+          "registration": true,
+          "unknownRatingCount": 6,
+          "scheduleVariants": [],
+          "sourceTableLabel": null,
+          "requestedSection": "Open2000+"
+        }
+      },
+      {
+        "kind": "rows",
+        "requestedSection": "Open2000+",
+        "status": "parsed",
+        "players": 6,
+        "section": "Open2000+",
+        "names": [
+          "Santhosh Ayyappan",
+          "Kai Lan",
+          "Shahin Cazares Masoumi",
+          "Muhammad Abdur Rahman Kadher Sulaimon",
+          "Alan Ni",
+          "Yixin Wang"
+        ],
+        "members": [
+          "16959235",
+          "30658202",
+          "16669663",
+          "32149890",
+          "30701271",
+          "31926688"
+        ],
+        "ratings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": 50,
+        "completedRounds": 0,
+        "scheduledByes": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "warnings": [
+          "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+          "This standings source supplies no round history. Totals do not establish opponents, results or played colors.",
+          "No recognizable rating column was published; player ratings remain unknown rather than assigned ratings."
+        ],
+        "feed": {
+          "identityScope": "snapshot-rows",
+          "roundsKnown": false,
+          "historyColumns": [],
+          "excludedHistoryColumns": [],
+          "excludedScoreColumn": false,
+          "registration": true,
+          "unknownRatingCount": 6,
+          "scheduleVariants": []
+        }
+      },
+      {
+        "kind": "HTML",
+        "requestedSection": "Open 2000+",
+        "status": "parsed",
+        "players": 6,
+        "section": "Open 2000+",
+        "names": [
+          "Santhosh Ayyappan",
+          "Kai Lan",
+          "Shahin Cazares Masoumi",
+          "Muhammad Abdur Rahman Kadher Sulaimon",
+          "Alan Ni",
+          "Yixin Wang"
+        ],
+        "members": [
+          "16959235",
+          "30658202",
+          "16669663",
+          "32149890",
+          "30701271",
+          "31926688"
+        ],
+        "ratings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": 50,
+        "completedRounds": 0,
+        "scheduledByes": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "warnings": [
+          "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+          "This standings source supplies no round history. Totals do not establish opponents, results or played colors.",
+          "No recognizable rating column was published; player ratings remain unknown rather than assigned ratings."
+        ],
+        "feed": {
+          "identityScope": "snapshot-rows",
+          "roundsKnown": false,
+          "historyColumns": [],
+          "excludedHistoryColumns": [],
+          "excludedScoreColumn": false,
+          "registration": true,
+          "unknownRatingCount": 6,
+          "scheduleVariants": [],
+          "sourceTableLabel": null,
+          "requestedSection": "Open 2000+"
+        }
+      },
+      {
+        "kind": "rows",
+        "requestedSection": "Open 2000+",
+        "status": "parsed",
+        "players": 6,
+        "section": "Open 2000+",
+        "names": [
+          "Santhosh Ayyappan",
+          "Kai Lan",
+          "Shahin Cazares Masoumi",
+          "Muhammad Abdur Rahman Kadher Sulaimon",
+          "Alan Ni",
+          "Yixin Wang"
+        ],
+        "members": [
+          "16959235",
+          "30658202",
+          "16669663",
+          "32149890",
+          "30701271",
+          "31926688"
+        ],
+        "ratings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rounds": 50,
+        "completedRounds": 0,
+        "scheduledByes": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "warnings": [
+          "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+          "This standings source supplies no round history. Totals do not establish opponents, results or played colors.",
+          "No recognizable rating column was published; player ratings remain unknown rather than assigned ratings."
+        ],
+        "feed": {
+          "identityScope": "snapshot-rows",
+          "roundsKnown": false,
+          "historyColumns": [],
+          "excludedHistoryColumns": [],
+          "excludedScoreColumn": false,
+          "registration": true,
+          "unknownRatingCount": 6,
+          "scheduleVariants": []
+        }
+      }
+    ],
+    "interpretation": {
+      "automaticUrlImport": "Failed: HTTP HTML is an empty client-rendered shell, not the rendered fixture.",
+      "renderedFixtureParser": "Backend parser test only; not proof of URL import or end-to-end UI success.",
+      "imported": [
+        "Six joined names from responsive Name column",
+        "Six explicit USCF IDs",
+        "Snapshot row numbers, not starting seeds"
+      ],
+      "notImported": [
+        "PUBLISHED ratings",
+        "LIVE ratings",
+        "Rating basis/type",
+        "Known total rounds",
+        "Requested byes",
+        "Confirmed original pairing numbers",
+        "Played game history"
+      ],
+      "sectionCaveat": "Fixture was already filtered in the browser. Its table has no Section column. Passing either spelling only labels those six rows; it does not establish an alias or filter the original URL.",
+      "ratingCaveat": "Published and Live columns differ. Choosing a pairing rating basis needs explicit source rules or a labelled assumption; do not default to Live.",
+      "eligibilityCaveat": "Keep all six registered participants; a section name containing 2000+ does not authorize deleting lower-rated entrants."
+    }
+  },
+  "registrationSnapshot": {
+    "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+    "rows": [
+      [
+        "#",
+        "FIRST NAME",
+        "LAST NAME",
+        "Name",
+        "USCF ID",
+        "PUBLISHED",
+        "LIVE"
+      ],
+      [
+        "1",
+        "Santhosh",
+        "Ayyappan",
+        "Santhosh Ayyappan",
+        "16959235",
+        "2271",
+        "2276"
+      ],
+      [
+        "2",
+        "Kai",
+        "Lan",
+        "Kai Lan",
+        "30658202",
+        "2065",
+        "2072"
+      ],
+      [
+        "3",
+        "Shahin Cazares",
+        "Masoumi",
+        "Shahin Cazares Masoumi",
+        "16669663",
+        "1994",
+        "2007"
+      ],
+      [
+        "4",
+        "Muhammad Abdur Rahman",
+        "Kadher Sulaimon",
+        "Muhammad Abdur Rahman Kadher Sulaimon",
+        "32149890",
+        "1871",
+        "1966"
+      ],
+      [
+        "5",
+        "Alan",
+        "Ni",
+        "Alan Ni",
+        "30701271",
+        "1867",
+        "1948"
+      ],
+      [
+        "6",
+        "Yixin",
+        "Wang",
+        "Yixin Wang",
+        "31926688",
+        "1871",
+        "1929"
+      ]
+    ]
+  },
+  "sectionSelection": {
+    "method": "Public Participants section filter, Open 2000+",
+    "rosterPlayers": 6,
+    "eventRegisteredPlayers": 45,
+    "eventSections": 5,
+    "urlChangedWhenSectionSelected": false,
+    "ratingsAreNotAnEligibilityFilter": true
+  },
+  "freezeManifest": {
+    "announcedSetup": {
+      "procedure": "US Chess",
+      "rounds": 4,
+      "section": "Open 2000+",
+      "timeControl": "G/60 d5"
+    },
+    "assumptions": [
+      "All six selected-section registrants are eligible and available for round one, including ratings below 2000; section membership is not re-filtered.",
+      "No individual requested byes were supplied. Event bye availability is not treated as a request.",
+      "Ordinary unaccelerated pairings are the current hypothesis; acceleration remains unconfirmed.",
+      "Initial color and original starting order remain unconfirmed. Registration row # is not treated as a starting pairing number.",
+      "Equal published ratings use the unchanged engine's stable-identity tie order; that is not evidence of the director's lot order.",
+      "Published ratings are the primary source column; live ratings are a prespecified separate alternative.",
+      "Current registration pages may reflect later edits; capture hashes identify inputs used, not their pre-round publication time."
+    ],
+    "benchmarkScript": "D:\\GitHub\\SavvyChessPairingsForecast\\scripts\\benchmark_round_one.py",
+    "benchmarkScriptSha256": "982352daa3c8807ea3a97c4f8d3a29783635b279b88133e24988c4985f54d9f6",
+    "forbiddenEvidenceNotUsed": [
+      "Actual R1 pairings/results",
+      "Later-round pairings/ratings/standings",
+      "Original Louisiana workbook"
+    ],
+    "frozenAt": "2026-11-26T02:00:10.734861+00:00",
+    "predictions": [
+      {
+        "artifactFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\published-primary-color-W.json",
+        "artifactSha256": "2d719632218ba69df41af898ec53a5d0ea8dc34cec27c0144965e753aa2bf7aa",
+        "boards": [
+          {
+            "black": "Yixin Wang",
+            "blackRating": 1871,
+            "board": 1,
+            "white": "Santhosh Ayyappan",
+            "whiteRating": 2271
+          },
+          {
+            "black": "Kai Lan",
+            "blackRating": 2065,
+            "board": 2,
+            "white": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "whiteRating": 1871
+          },
+          {
+            "black": "Alan Ni",
+            "blackRating": 1867,
+            "board": 3,
+            "white": "Shahin Cazares Masoumi",
+            "whiteRating": 1994
+          }
+        ],
+        "bye": null,
+        "colorHypothesis": "W",
+        "colorRole": "primary",
+        "games": 3,
+        "inputFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\published-primary-input.json",
+        "inputFileSha256": "e058b746efb5029d7e298c5f5c37248decebcca474f6d732cdeb32f899915c25",
+        "inputHash": "597844f8aafd689ec07f8330023eaa62f8944c5d2dca5b944eab060dc9784ae7",
+        "issues": [],
+        "players": 6,
+        "ratingColumn": "PUBLISHED",
+        "ratingRole": "primary",
+        "rulesHash": "51145be1dc84aecaac3b8d7de932861ebb86d8d8937df717849212be0c074977",
+        "status": "ok",
+        "warnings": [
+          "Equal pairing ratings lack a complete definitive starting order. Stable player IDs break ties in this forecast; the director's original lot/seed order may differ (US Chess 28A).",
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ]
+      },
+      {
+        "artifactFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\published-primary-color-B.json",
+        "artifactSha256": "8d72fff610f7b082f144b8c3030007579c3175db1ca2d61f41e04bf3a89c6ecf",
+        "boards": [
+          {
+            "black": "Santhosh Ayyappan",
+            "blackRating": 2271,
+            "board": 1,
+            "white": "Yixin Wang",
+            "whiteRating": 1871
+          },
+          {
+            "black": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "blackRating": 1871,
+            "board": 2,
+            "white": "Kai Lan",
+            "whiteRating": 2065
+          },
+          {
+            "black": "Shahin Cazares Masoumi",
+            "blackRating": 1994,
+            "board": 3,
+            "white": "Alan Ni",
+            "whiteRating": 1867
+          }
+        ],
+        "bye": null,
+        "colorHypothesis": "B",
+        "colorRole": "prespecified alternate",
+        "games": 3,
+        "inputFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\published-primary-input.json",
+        "inputFileSha256": "e058b746efb5029d7e298c5f5c37248decebcca474f6d732cdeb32f899915c25",
+        "inputHash": "5c72d6dca5ae4c97f035647e015764ab731be5d2087f9edb574bad975f093bfe",
+        "issues": [],
+        "players": 6,
+        "ratingColumn": "PUBLISHED",
+        "ratingRole": "primary",
+        "rulesHash": "8623b4291ba1b308b9a4f3f5e2a13262224e5ebf6dfbc35676ee771e45272db5",
+        "status": "ok",
+        "warnings": [
+          "Equal pairing ratings lack a complete definitive starting order. Stable player IDs break ties in this forecast; the director's original lot/seed order may differ (US Chess 28A).",
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ]
+      },
+      {
+        "artifactFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\live-alternate-color-W.json",
+        "artifactSha256": "3c4f36aad600cd074b89bc560deef4610e6a0100de17a6869b66834d1f47f862",
+        "boards": [
+          {
+            "black": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "blackRating": 1966,
+            "board": 1,
+            "white": "Santhosh Ayyappan",
+            "whiteRating": 2276
+          },
+          {
+            "black": "Kai Lan",
+            "blackRating": 2072,
+            "board": 2,
+            "white": "Alan Ni",
+            "whiteRating": 1948
+          },
+          {
+            "black": "Yixin Wang",
+            "blackRating": 1929,
+            "board": 3,
+            "white": "Shahin Cazares Masoumi",
+            "whiteRating": 2007
+          }
+        ],
+        "bye": null,
+        "colorHypothesis": "W",
+        "colorRole": "primary",
+        "games": 3,
+        "inputFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\live-alternate-input.json",
+        "inputFileSha256": "133ac89195b9d457e788688b9dd10b28e49477e954197d638152fa7d259b8c24",
+        "inputHash": "f26800bb9410782413c93e390e985fa640a4e76600ee02b7c94aae7cd3e53c86",
+        "issues": [],
+        "players": 6,
+        "ratingColumn": "LIVE",
+        "ratingRole": "prespecified alternate",
+        "rulesHash": "51145be1dc84aecaac3b8d7de932861ebb86d8d8937df717849212be0c074977",
+        "status": "ok",
+        "warnings": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ]
+      },
+      {
+        "artifactFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\live-alternate-color-B.json",
+        "artifactSha256": "ac5cf7cb555d815ecb1d07d5cc26643858f0c4acf4a35fdc49980a47b7e0d9b3",
+        "boards": [
+          {
+            "black": "Santhosh Ayyappan",
+            "blackRating": 2276,
+            "board": 1,
+            "white": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "whiteRating": 1966
+          },
+          {
+            "black": "Alan Ni",
+            "blackRating": 1948,
+            "board": 2,
+            "white": "Kai Lan",
+            "whiteRating": 2072
+          },
+          {
+            "black": "Shahin Cazares Masoumi",
+            "blackRating": 2007,
+            "board": 3,
+            "white": "Yixin Wang",
+            "whiteRating": 1929
+          }
+        ],
+        "bye": null,
+        "colorHypothesis": "B",
+        "colorRole": "prespecified alternate",
+        "games": 3,
+        "inputFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\live-alternate-input.json",
+        "inputFileSha256": "133ac89195b9d457e788688b9dd10b28e49477e954197d638152fa7d259b8c24",
+        "inputHash": "5c44bca8a0a5ab1a2d60f46fb58ec1257cada6c3fd6c6d03e648bba7c9beb477",
+        "issues": [],
+        "players": 6,
+        "ratingColumn": "LIVE",
+        "ratingRole": "prespecified alternate",
+        "rulesHash": "8623b4291ba1b308b9a4f3f5e2a13262224e5ebf6dfbc35676ee771e45272db5",
+        "status": "ok",
+        "warnings": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ]
+      }
+    ],
+    "prespecifiedAlternatives": {
+      "firstRoundColor": [
+        "B"
+      ],
+      "ratingColumn": [
+        "LIVE"
+      ]
+    },
+    "prespecifiedPrimary": {
+      "firstRoundColor": "W",
+      "ratingColumn": "PUBLISHED"
+    },
+    "purpose": "Registration-only round-one forecast frozen before viewing actual round-one pairings/results",
+    "sourceFile": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\rendered-registration.json",
+    "sourceFileSha256": "297318628eaf0df2237aa3d10861d5c8bd7e2de3a94135ab82288ac55b2b0f74",
+    "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14"
+  },
+  "frozenPrimaryForecasts": {
+    "live-alternate-color-B.json": {
+      "originalArtifactSha256": "ac5cf7cb555d815ecb1d07d5cc26643858f0c4acf4a35fdc49980a47b7e0d9b3",
+      "inputFileSha256": "133ac89195b9d457e788688b9dd10b28e49477e954197d638152fa7d259b8c24",
+      "tournament": {
+        "completedRounds": 0,
+        "forcedPairs": [],
+        "name": "AGCA November Open 2026",
+        "players": [
+          {
+            "active": true,
+            "id": "16959235",
+            "name": "Santhosh Ayyappan",
+            "rating": 2276,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16959235",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30658202",
+            "name": "Kai Lan",
+            "rating": 2072,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30658202",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "16669663",
+            "name": "Shahin Cazares Masoumi",
+            "rating": 2007,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16669663",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "32149890",
+            "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "rating": 1966,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "32149890",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30701271",
+            "name": "Alan Ni",
+            "rating": 1948,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30701271",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "31926688",
+            "name": "Yixin Wang",
+            "rating": 1929,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "31926688",
+            "virtualPoints": []
+          }
+        ],
+        "prohibitedPairs": [],
+        "provenance": {
+          "format": "Live tournament",
+          "source": "Player-created event"
+        },
+        "rounds": 4,
+        "section": "Open 2000+",
+        "sourceSettings": {
+          "schedulePolicy": "single"
+        },
+        "tracking": {
+          "acceleration": "unknown",
+          "createdAt": "2026-11-26T02:00:10.706940+00:00",
+          "enabled": true,
+          "firstRoundColor": null,
+          "mergeRound": null,
+          "playerQuery": "",
+          "profile": "us-chess",
+          "roundsKnown": true,
+          "schedulePolicy": "single",
+          "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+          "startingOrderKnown": false
+        },
+        "warnings": []
+      },
+      "rules": {
+        "allowLastRoundExceptions": false,
+        "allowRepeatBye": false,
+        "avoidRematches": true,
+        "avoidSameTeam": false,
+        "byePoints": 1,
+        "candidateCount": 3,
+        "colorPolicy": "us-chess",
+        "firstRoundColor": "B",
+        "maxColorImbalance": 2,
+        "maxConsecutiveColors": 2,
+        "maxNodes": 100000,
+        "pairingOrder": "rating",
+        "profile": "us-chess",
+        "searchMillis": 1200,
+        "strictColors": true,
+        "teamPolicy": "off",
+        "usColorAlternationLimit": 80,
+        "usColorEqualizationLimit": 200,
+        "usColorMethod": "look-ahead",
+        "usEqualizationPriority": false,
+        "usTranspositionStyle": "shift"
+      },
+      "primaryForecast": {
+        "round": 1,
+        "status": "ok",
+        "engine": "Savvy US Chess procedural forecast",
+        "engineVersion": "us-swiss-procedural-3",
+        "ruleEdition": "US Chess 2026-01-01",
+        "generatedAt": "2026-11-26T02:00:10.721304+00:00",
+        "inputHash": "5c44bca8a0a5ab1a2d60f46fb58ec1257cada6c3fd6c6d03e648bba7c9beb477",
+        "rulesHash": "8623b4291ba1b308b9a4f3f5e2a13262224e5ebf6dfbc35676ee771e45272db5",
+        "issues": [],
+        "warnings": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "assumptions": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "stats": {
+          "activePlayers": 6,
+          "candidateQuotaReached": false,
+          "elapsedMs": 1,
+          "exhaustive": true,
+          "nodes": 3,
+          "scoreGroups": 1,
+          "searchSpace": "US procedural score-bracket candidates"
+        },
+        "pairings": [
+          {
+            "board": 1,
+            "white": {
+              "id": "32149890",
+              "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+              "rating": 1966
+            },
+            "black": {
+              "id": "16959235",
+              "name": "Santhosh Ayyappan",
+              "rating": 2276
+            }
+          },
+          {
+            "board": 2,
+            "white": {
+              "id": "30658202",
+              "name": "Kai Lan",
+              "rating": 2072
+            },
+            "black": {
+              "id": "30701271",
+              "name": "Alan Ni",
+              "rating": 1948
+            }
+          },
+          {
+            "board": 3,
+            "white": {
+              "id": "31926688",
+              "name": "Yixin Wang",
+              "rating": 1929
+            },
+            "black": {
+              "id": "16669663",
+              "name": "Shahin Cazares Masoumi",
+              "rating": 2007
+            }
+          }
+        ]
+      }
+    },
+    "live-alternate-color-W.json": {
+      "originalArtifactSha256": "3c4f36aad600cd074b89bc560deef4610e6a0100de17a6869b66834d1f47f862",
+      "inputFileSha256": "133ac89195b9d457e788688b9dd10b28e49477e954197d638152fa7d259b8c24",
+      "tournament": {
+        "completedRounds": 0,
+        "forcedPairs": [],
+        "name": "AGCA November Open 2026",
+        "players": [
+          {
+            "active": true,
+            "id": "16959235",
+            "name": "Santhosh Ayyappan",
+            "rating": 2276,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16959235",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30658202",
+            "name": "Kai Lan",
+            "rating": 2072,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30658202",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "16669663",
+            "name": "Shahin Cazares Masoumi",
+            "rating": 2007,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16669663",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "32149890",
+            "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "rating": 1966,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "32149890",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30701271",
+            "name": "Alan Ni",
+            "rating": 1948,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30701271",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "31926688",
+            "name": "Yixin Wang",
+            "rating": 1929,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "31926688",
+            "virtualPoints": []
+          }
+        ],
+        "prohibitedPairs": [],
+        "provenance": {
+          "format": "Live tournament",
+          "source": "Player-created event"
+        },
+        "rounds": 4,
+        "section": "Open 2000+",
+        "sourceSettings": {
+          "schedulePolicy": "single"
+        },
+        "tracking": {
+          "acceleration": "unknown",
+          "createdAt": "2026-11-26T02:00:10.581133+00:00",
+          "enabled": true,
+          "firstRoundColor": null,
+          "mergeRound": null,
+          "playerQuery": "",
+          "profile": "us-chess",
+          "roundsKnown": true,
+          "schedulePolicy": "single",
+          "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+          "startingOrderKnown": false
+        },
+        "warnings": []
+      },
+      "rules": {
+        "allowLastRoundExceptions": false,
+        "allowRepeatBye": false,
+        "avoidRematches": true,
+        "avoidSameTeam": false,
+        "byePoints": 1,
+        "candidateCount": 3,
+        "colorPolicy": "us-chess",
+        "firstRoundColor": "W",
+        "maxColorImbalance": 2,
+        "maxConsecutiveColors": 2,
+        "maxNodes": 100000,
+        "pairingOrder": "rating",
+        "profile": "us-chess",
+        "searchMillis": 1200,
+        "strictColors": true,
+        "teamPolicy": "off",
+        "usColorAlternationLimit": 80,
+        "usColorEqualizationLimit": 200,
+        "usColorMethod": "look-ahead",
+        "usEqualizationPriority": false,
+        "usTranspositionStyle": "shift"
+      },
+      "primaryForecast": {
+        "round": 1,
+        "status": "ok",
+        "engine": "Savvy US Chess procedural forecast",
+        "engineVersion": "us-swiss-procedural-3",
+        "ruleEdition": "US Chess 2026-01-01",
+        "generatedAt": "2026-11-26T02:00:10.595828+00:00",
+        "inputHash": "f26800bb9410782413c93e390e985fa640a4e76600ee02b7c94aae7cd3e53c86",
+        "rulesHash": "51145be1dc84aecaac3b8d7de932861ebb86d8d8937df717849212be0c074977",
+        "issues": [],
+        "warnings": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "assumptions": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "stats": {
+          "activePlayers": 6,
+          "candidateQuotaReached": false,
+          "elapsedMs": 1,
+          "exhaustive": true,
+          "nodes": 3,
+          "scoreGroups": 1,
+          "searchSpace": "US procedural score-bracket candidates"
+        },
+        "pairings": [
+          {
+            "board": 1,
+            "white": {
+              "id": "16959235",
+              "name": "Santhosh Ayyappan",
+              "rating": 2276
+            },
+            "black": {
+              "id": "32149890",
+              "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+              "rating": 1966
+            }
+          },
+          {
+            "board": 2,
+            "white": {
+              "id": "30701271",
+              "name": "Alan Ni",
+              "rating": 1948
+            },
+            "black": {
+              "id": "30658202",
+              "name": "Kai Lan",
+              "rating": 2072
+            }
+          },
+          {
+            "board": 3,
+            "white": {
+              "id": "16669663",
+              "name": "Shahin Cazares Masoumi",
+              "rating": 2007
+            },
+            "black": {
+              "id": "31926688",
+              "name": "Yixin Wang",
+              "rating": 1929
+            }
+          }
+        ]
+      }
+    },
+    "published-primary-color-B.json": {
+      "originalArtifactSha256": "8d72fff610f7b082f144b8c3030007579c3175db1ca2d61f41e04bf3a89c6ecf",
+      "inputFileSha256": "e058b746efb5029d7e298c5f5c37248decebcca474f6d732cdeb32f899915c25",
+      "tournament": {
+        "completedRounds": 0,
+        "forcedPairs": [],
+        "name": "AGCA November Open 2026",
+        "players": [
+          {
+            "active": true,
+            "id": "16959235",
+            "name": "Santhosh Ayyappan",
+            "rating": 2271,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16959235",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30658202",
+            "name": "Kai Lan",
+            "rating": 2065,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30658202",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "16669663",
+            "name": "Shahin Cazares Masoumi",
+            "rating": 1994,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16669663",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "32149890",
+            "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "rating": 1871,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "32149890",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30701271",
+            "name": "Alan Ni",
+            "rating": 1867,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30701271",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "31926688",
+            "name": "Yixin Wang",
+            "rating": 1871,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "31926688",
+            "virtualPoints": []
+          }
+        ],
+        "prohibitedPairs": [],
+        "provenance": {
+          "format": "Live tournament",
+          "source": "Player-created event"
+        },
+        "rounds": 4,
+        "section": "Open 2000+",
+        "sourceSettings": {
+          "schedulePolicy": "single"
+        },
+        "tracking": {
+          "acceleration": "unknown",
+          "createdAt": "2026-11-26T02:00:10.456729+00:00",
+          "enabled": true,
+          "firstRoundColor": null,
+          "mergeRound": null,
+          "playerQuery": "",
+          "profile": "us-chess",
+          "roundsKnown": true,
+          "schedulePolicy": "single",
+          "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+          "startingOrderKnown": false
+        },
+        "warnings": []
+      },
+      "rules": {
+        "allowLastRoundExceptions": false,
+        "allowRepeatBye": false,
+        "avoidRematches": true,
+        "avoidSameTeam": false,
+        "byePoints": 1,
+        "candidateCount": 3,
+        "colorPolicy": "us-chess",
+        "firstRoundColor": "B",
+        "maxColorImbalance": 2,
+        "maxConsecutiveColors": 2,
+        "maxNodes": 100000,
+        "pairingOrder": "rating",
+        "profile": "us-chess",
+        "searchMillis": 1200,
+        "strictColors": true,
+        "teamPolicy": "off",
+        "usColorAlternationLimit": 80,
+        "usColorEqualizationLimit": 200,
+        "usColorMethod": "look-ahead",
+        "usEqualizationPriority": false,
+        "usTranspositionStyle": "shift"
+      },
+      "primaryForecast": {
+        "round": 1,
+        "status": "ok",
+        "engine": "Savvy US Chess procedural forecast",
+        "engineVersion": "us-swiss-procedural-3",
+        "ruleEdition": "US Chess 2026-01-01",
+        "generatedAt": "2026-11-26T02:00:10.469892+00:00",
+        "inputHash": "5c72d6dca5ae4c97f035647e015764ab731be5d2087f9edb574bad975f093bfe",
+        "rulesHash": "8623b4291ba1b308b9a4f3f5e2a13262224e5ebf6dfbc35676ee771e45272db5",
+        "issues": [],
+        "warnings": [
+          "Equal pairing ratings lack a complete definitive starting order. Stable player IDs break ties in this forecast; the director's original lot/seed order may differ (US Chess 28A).",
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "assumptions": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "stats": {
+          "activePlayers": 6,
+          "candidateQuotaReached": false,
+          "elapsedMs": 2,
+          "exhaustive": true,
+          "nodes": 3,
+          "scoreGroups": 1,
+          "searchSpace": "US procedural score-bracket candidates"
+        },
+        "pairings": [
+          {
+            "board": 1,
+            "white": {
+              "id": "31926688",
+              "name": "Yixin Wang",
+              "rating": 1871
+            },
+            "black": {
+              "id": "16959235",
+              "name": "Santhosh Ayyappan",
+              "rating": 2271
+            }
+          },
+          {
+            "board": 2,
+            "white": {
+              "id": "30658202",
+              "name": "Kai Lan",
+              "rating": 2065
+            },
+            "black": {
+              "id": "32149890",
+              "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+              "rating": 1871
+            }
+          },
+          {
+            "board": 3,
+            "white": {
+              "id": "30701271",
+              "name": "Alan Ni",
+              "rating": 1867
+            },
+            "black": {
+              "id": "16669663",
+              "name": "Shahin Cazares Masoumi",
+              "rating": 1994
+            }
+          }
+        ]
+      }
+    },
+    "published-primary-color-W.json": {
+      "originalArtifactSha256": "2d719632218ba69df41af898ec53a5d0ea8dc34cec27c0144965e753aa2bf7aa",
+      "inputFileSha256": "e058b746efb5029d7e298c5f5c37248decebcca474f6d732cdeb32f899915c25",
+      "tournament": {
+        "completedRounds": 0,
+        "forcedPairs": [],
+        "name": "AGCA November Open 2026",
+        "players": [
+          {
+            "active": true,
+            "id": "16959235",
+            "name": "Santhosh Ayyappan",
+            "rating": 2271,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16959235",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30658202",
+            "name": "Kai Lan",
+            "rating": 2065,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30658202",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "16669663",
+            "name": "Shahin Cazares Masoumi",
+            "rating": 1994,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16669663",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "32149890",
+            "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "rating": 1871,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "32149890",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30701271",
+            "name": "Alan Ni",
+            "rating": 1867,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30701271",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "31926688",
+            "name": "Yixin Wang",
+            "rating": 1871,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "31926688",
+            "virtualPoints": []
+          }
+        ],
+        "prohibitedPairs": [],
+        "provenance": {
+          "format": "Live tournament",
+          "source": "Player-created event"
+        },
+        "rounds": 4,
+        "section": "Open 2000+",
+        "sourceSettings": {
+          "schedulePolicy": "single"
+        },
+        "tracking": {
+          "acceleration": "unknown",
+          "createdAt": "2026-11-26T02:00:10.337883+00:00",
+          "enabled": true,
+          "firstRoundColor": null,
+          "mergeRound": null,
+          "playerQuery": "",
+          "profile": "us-chess",
+          "roundsKnown": true,
+          "schedulePolicy": "single",
+          "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+          "startingOrderKnown": false
+        },
+        "warnings": []
+      },
+      "rules": {
+        "allowLastRoundExceptions": false,
+        "allowRepeatBye": false,
+        "avoidRematches": true,
+        "avoidSameTeam": false,
+        "byePoints": 1,
+        "candidateCount": 3,
+        "colorPolicy": "us-chess",
+        "firstRoundColor": "W",
+        "maxColorImbalance": 2,
+        "maxConsecutiveColors": 2,
+        "maxNodes": 100000,
+        "pairingOrder": "rating",
+        "profile": "us-chess",
+        "searchMillis": 1200,
+        "strictColors": true,
+        "teamPolicy": "off",
+        "usColorAlternationLimit": 80,
+        "usColorEqualizationLimit": 200,
+        "usColorMethod": "look-ahead",
+        "usEqualizationPriority": false,
+        "usTranspositionStyle": "shift"
+      },
+      "primaryForecast": {
+        "round": 1,
+        "status": "ok",
+        "engine": "Savvy US Chess procedural forecast",
+        "engineVersion": "us-swiss-procedural-3",
+        "ruleEdition": "US Chess 2026-01-01",
+        "generatedAt": "2026-11-26T02:00:10.353359+00:00",
+        "inputHash": "597844f8aafd689ec07f8330023eaa62f8944c5d2dca5b944eab060dc9784ae7",
+        "rulesHash": "51145be1dc84aecaac3b8d7de932861ebb86d8d8937df717849212be0c074977",
+        "issues": [],
+        "warnings": [
+          "Equal pairing ratings lack a complete definitive starting order. Stable player IDs break ties in this forecast; the director's original lot/seed order may differ (US Chess 28A).",
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "assumptions": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "stats": {
+          "activePlayers": 6,
+          "candidateQuotaReached": false,
+          "elapsedMs": 1,
+          "exhaustive": true,
+          "nodes": 3,
+          "scoreGroups": 1,
+          "searchSpace": "US procedural score-bracket candidates"
+        },
+        "pairings": [
+          {
+            "board": 1,
+            "white": {
+              "id": "16959235",
+              "name": "Santhosh Ayyappan",
+              "rating": 2271
+            },
+            "black": {
+              "id": "31926688",
+              "name": "Yixin Wang",
+              "rating": 1871
+            }
+          },
+          {
+            "board": 2,
+            "white": {
+              "id": "32149890",
+              "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+              "rating": 1871
+            },
+            "black": {
+              "id": "30658202",
+              "name": "Kai Lan",
+              "rating": 2065
+            }
+          },
+          {
+            "board": 3,
+            "white": {
+              "id": "16669663",
+              "name": "Shahin Cazares Masoumi",
+              "rating": 1994
+            },
+            "black": {
+              "id": "30701271",
+              "name": "Alan Ni",
+              "rating": 1867
+            }
+          }
+        ]
+      }
+    }
+  },
+  "truth": {
+    "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+    "round": 1,
+    "section": "Open 2000+",
+    "capturedAt": "2026-11-26T02:02:07.487877+00:00",
+    "sourceSnapshotPath": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\published-r1-after-freeze.json",
+    "sourceSnapshotSha256": "f19dc70c0df664a1151f393eaf38049666d8b17a3c67da8f44022832068b3be4",
+    "normalizedAt": "2026-11-26T02:04:22.315792+00:00",
+    "identityMapping": "Exact NFKC/casefold/whitespace-normalized names from frozen registration, supplemented only by public final-standings name/USCF-ID fields. Kai Zhou Lan and Kai Lan share ID30658202. No opponent-fit alias and no final score/rank/tiebreak evidence used.",
+    "identityEvidence": [
+      {
+        "name": "Kai Zhou Lan",
+        "usChessId": "30658202"
+      },
+      {
+        "name": "Shahin Cazares Masoumi",
+        "usChessId": "16669663"
+      },
+      {
+        "name": "Yixin Wang",
+        "usChessId": "31926688"
+      },
+      {
+        "name": "Alan Ni",
+        "usChessId": "30701271"
+      },
+      {
+        "name": "Santhosh Ayyappan",
+        "usChessId": "16959235"
+      },
+      {
+        "name": "Muhammad Abdu Kadher Sulaimon",
+        "usChessId": "32149890"
+      }
+    ],
+    "evidenceNote": "Actual first-round assignments and displayed ratings inspected after all four predictions were frozen. Raw result cells are excluded from these normalized assignments and from every prediction/diagnostic input.",
+    "games": [
+      {
+        "board": 1,
+        "whiteId": "30701271",
+        "whiteName": "Alan Ni",
+        "whiteRating": 1948,
+        "blackId": "16959235",
+        "blackName": "Santhosh Ayyappan",
+        "blackRating": 2271
+      },
+      {
+        "board": 2,
+        "whiteId": "30658202",
+        "whiteName": "Kai Zhou Lan",
+        "whiteRating": 2082,
+        "blackId": "31926688",
+        "blackName": "Yixin Wang",
+        "blackRating": 1933
+      },
+      {
+        "board": 3,
+        "whiteId": "32149890",
+        "whiteName": "Muhammad Abdur Rahman Kadher Sulaimon",
+        "whiteRating": 1871,
+        "blackId": "16669663",
+        "blackName": "Shahin Cazares Masoumi",
+        "blackRating": 1994
+      }
+    ],
+    "byes": []
+  },
+  "comparison": {
+    "method": "Frozen primary forecast.pairings only, unordered opponent pairs first, then colors conditional on matching opponents; no candidate selection. All six actual players remain in denominator.",
+    "freezeManifest": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-forecast-freeze-xz7f3qpe\\freeze-manifest.json",
+    "freezeManifestSha256": "5667bc2eee8a5bb8d1f29aa88a6eef3db2bf65a681cd19b182f4192f39f3f4e9",
+    "truthPath": "C:\\Users\\rober\\AppData\\Local\\Temp\\savvy-austin-open-20261125\\r1-truth-normalized.json",
+    "truthSha256": "f5ba2f76288b69f7a8bae4343856efbee4736efcc554decd6246d3fe13a40fd5",
+    "baselineComparisons": [
+      {
+        "file": "published-primary-color-W.json",
+        "ratingColumn": "PUBLISHED",
+        "ratingRole": "primary",
+        "colorHypothesis": "W",
+        "colorRole": "primary",
+        "predictionSha256": "2d719632218ba69df41af898ec53a5d0ea8dc34cec27c0144965e753aa2bf7aa",
+        "status": "ok",
+        "actualGames": 3,
+        "predictedGames": 3,
+        "matchedOpponentGames": 0,
+        "opponentRecallPercent": 0,
+        "matchedOpponentAndColorGames": 0,
+        "colorAgreementOnMatchedGamesPercent": null
+      },
+      {
+        "file": "published-primary-color-B.json",
+        "ratingColumn": "PUBLISHED",
+        "ratingRole": "primary",
+        "colorHypothesis": "B",
+        "colorRole": "prespecified alternate",
+        "predictionSha256": "8d72fff610f7b082f144b8c3030007579c3175db1ca2d61f41e04bf3a89c6ecf",
+        "status": "ok",
+        "actualGames": 3,
+        "predictedGames": 3,
+        "matchedOpponentGames": 0,
+        "opponentRecallPercent": 0,
+        "matchedOpponentAndColorGames": 0,
+        "colorAgreementOnMatchedGamesPercent": null
+      },
+      {
+        "file": "live-alternate-color-W.json",
+        "ratingColumn": "LIVE",
+        "ratingRole": "prespecified alternate",
+        "colorHypothesis": "W",
+        "colorRole": "primary",
+        "predictionSha256": "3c4f36aad600cd074b89bc560deef4610e6a0100de17a6869b66834d1f47f862",
+        "status": "ok",
+        "actualGames": 3,
+        "predictedGames": 3,
+        "matchedOpponentGames": 0,
+        "opponentRecallPercent": 0,
+        "matchedOpponentAndColorGames": 0,
+        "colorAgreementOnMatchedGamesPercent": null
+      },
+      {
+        "file": "live-alternate-color-B.json",
+        "ratingColumn": "LIVE",
+        "ratingRole": "prespecified alternate",
+        "colorHypothesis": "B",
+        "colorRole": "prespecified alternate",
+        "predictionSha256": "ac5cf7cb555d815ecb1d07d5cc26643858f0c4acf4a35fdc49980a47b7e0d9b3",
+        "status": "ok",
+        "actualGames": 3,
+        "predictedGames": 3,
+        "matchedOpponentGames": 0,
+        "opponentRecallPercent": 0,
+        "matchedOpponentAndColorGames": 0,
+        "colorAgreementOnMatchedGamesPercent": null
+      }
+    ],
+    "postComparisonDiagnostics": [
+      {
+        "role": "POST-COMPARISON DIAGNOSTIC ONLY",
+        "file": "posthoc-assigned-ratings-color-W.json",
+        "colorHypothesis": "W",
+        "status": "ok",
+        "matchedOpponentGames": 3,
+        "actualGames": 3,
+        "matchedOpponentAndColorGames": 0,
+        "colorAgreementOnMatchedGamesPercent": 0,
+        "predictionSha256": "32f3eb1b99bd608a9277b788138bab6f096d670786ecca1816323347f771692c"
+      },
+      {
+        "role": "POST-COMPARISON DIAGNOSTIC ONLY",
+        "file": "posthoc-assigned-ratings-color-B.json",
+        "colorHypothesis": "B",
+        "status": "ok",
+        "matchedOpponentGames": 3,
+        "actualGames": 3,
+        "matchedOpponentAndColorGames": 3,
+        "colorAgreementOnMatchedGamesPercent": 100,
+        "predictionSha256": "58477bfa1a5132443bab4498aefc0bad7ce7d5dd225198f167f59c196f48ecbe"
+      }
+    ],
+    "ratingEvidence": [
+      {
+        "id": "16959235",
+        "name": "Santhosh Ayyappan",
+        "publishedRegistrationRating": 2271,
+        "liveRegistrationRating": 2276,
+        "assignedRoundOneRating": 2271,
+        "differsFromBothRegistrationColumns": false
+      },
+      {
+        "id": "30658202",
+        "name": "Kai Lan",
+        "publishedRegistrationRating": 2065,
+        "liveRegistrationRating": 2072,
+        "assignedRoundOneRating": 2082,
+        "differsFromBothRegistrationColumns": true
+      },
+      {
+        "id": "16669663",
+        "name": "Shahin Cazares Masoumi",
+        "publishedRegistrationRating": 1994,
+        "liveRegistrationRating": 2007,
+        "assignedRoundOneRating": 1994,
+        "differsFromBothRegistrationColumns": false
+      },
+      {
+        "id": "32149890",
+        "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+        "publishedRegistrationRating": 1871,
+        "liveRegistrationRating": 1966,
+        "assignedRoundOneRating": 1871,
+        "differsFromBothRegistrationColumns": false
+      },
+      {
+        "id": "30701271",
+        "name": "Alan Ni",
+        "publishedRegistrationRating": 1867,
+        "liveRegistrationRating": 1948,
+        "assignedRoundOneRating": 1948,
+        "differsFromBothRegistrationColumns": false
+      },
+      {
+        "id": "31926688",
+        "name": "Yixin Wang",
+        "publishedRegistrationRating": 1871,
+        "liveRegistrationRating": 1929,
+        "assignedRoundOneRating": 1933,
+        "differsFromBothRegistrationColumns": true
+      }
+    ],
+    "interpretation": "The four registration-only predictions all miss every actual opponent pair. Actual R1 assigned ratings differ from both registration columns for Kai Lan and Yixin Wang, and from published for Alan Ni; the live vector also changes Sulaimon sufficiently to change the split. Re-running the unchanged engine using the revealed assigned vector yields all actual opponents, with Black initial color reproducing all colors. This diagnoses input/rating-choice uncertainty and cannot count as blind forecast accuracy."
+  },
+  "posthocDiagnostics": {
+    "posthoc-assigned-ratings-color-B.json": {
+      "originalArtifactSha256": "58477bfa1a5132443bab4498aefc0bad7ce7d5dd225198f167f59c196f48ecbe",
+      "inputFileSha256": null,
+      "tournament": {
+        "completedRounds": 0,
+        "forcedPairs": [],
+        "name": "AGCA November Open 2026",
+        "players": [
+          {
+            "active": true,
+            "id": "16959235",
+            "name": "Santhosh Ayyappan",
+            "rating": 2271,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16959235",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30658202",
+            "name": "Kai Lan",
+            "rating": 2082,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30658202",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "16669663",
+            "name": "Shahin Cazares Masoumi",
+            "rating": 1994,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16669663",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "32149890",
+            "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "rating": 1871,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "32149890",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30701271",
+            "name": "Alan Ni",
+            "rating": 1948,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30701271",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "31926688",
+            "name": "Yixin Wang",
+            "rating": 1933,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "31926688",
+            "virtualPoints": []
+          }
+        ],
+        "prohibitedPairs": [],
+        "provenance": {
+          "format": "Live tournament",
+          "source": "Player-created event"
+        },
+        "rounds": 4,
+        "section": "Open 2000+",
+        "sourceSettings": {
+          "schedulePolicy": "single"
+        },
+        "tracking": {
+          "acceleration": "unknown",
+          "createdAt": "2026-11-26T02:00:10.337883+00:00",
+          "enabled": true,
+          "firstRoundColor": null,
+          "mergeRound": null,
+          "playerQuery": "",
+          "profile": "us-chess",
+          "roundsKnown": true,
+          "schedulePolicy": "single",
+          "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+          "startingOrderKnown": false
+        },
+        "warnings": []
+      },
+      "rules": {
+        "allowLastRoundExceptions": false,
+        "allowRepeatBye": false,
+        "avoidRematches": true,
+        "avoidSameTeam": false,
+        "byePoints": 1,
+        "candidateCount": 3,
+        "colorPolicy": "us-chess",
+        "firstRoundColor": "B",
+        "maxColorImbalance": 2,
+        "maxConsecutiveColors": 2,
+        "maxNodes": 100000,
+        "pairingOrder": "rating",
+        "profile": "us-chess",
+        "searchMillis": 1200,
+        "strictColors": true,
+        "teamPolicy": "off",
+        "usColorAlternationLimit": 80,
+        "usColorEqualizationLimit": 200,
+        "usColorMethod": "look-ahead",
+        "usEqualizationPriority": false,
+        "usTranspositionStyle": "shift"
+      },
+      "primaryForecast": {
+        "round": 1,
+        "status": "ok",
+        "engine": "Savvy US Chess procedural forecast",
+        "engineVersion": "us-swiss-procedural-3",
+        "ruleEdition": "US Chess 2026-01-01",
+        "generatedAt": "2026-11-26T02:04:22.339171+00:00",
+        "inputHash": "1caab0229311af5905e1d0da8d5540d33744c4bc974c50c4d2515fd17b007b8a",
+        "rulesHash": "8623b4291ba1b308b9a4f3f5e2a13262224e5ebf6dfbc35676ee771e45272db5",
+        "issues": [],
+        "warnings": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "assumptions": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "stats": {
+          "nodes": 3,
+          "elapsedMs": 0,
+          "exhaustive": true,
+          "activePlayers": 6,
+          "scoreGroups": 1,
+          "searchSpace": "US procedural score-bracket candidates",
+          "candidateQuotaReached": false
+        },
+        "pairings": [
+          {
+            "board": 1,
+            "white": {
+              "id": "30701271",
+              "name": "Alan Ni",
+              "rating": 1948
+            },
+            "black": {
+              "id": "16959235",
+              "name": "Santhosh Ayyappan",
+              "rating": 2271
+            }
+          },
+          {
+            "board": 2,
+            "white": {
+              "id": "30658202",
+              "name": "Kai Lan",
+              "rating": 2082
+            },
+            "black": {
+              "id": "31926688",
+              "name": "Yixin Wang",
+              "rating": 1933
+            }
+          },
+          {
+            "board": 3,
+            "white": {
+              "id": "32149890",
+              "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+              "rating": 1871
+            },
+            "black": {
+              "id": "16669663",
+              "name": "Shahin Cazares Masoumi",
+              "rating": 1994
+            }
+          }
+        ]
+      }
+    },
+    "posthoc-assigned-ratings-color-W.json": {
+      "originalArtifactSha256": "32f3eb1b99bd608a9277b788138bab6f096d670786ecca1816323347f771692c",
+      "inputFileSha256": null,
+      "tournament": {
+        "completedRounds": 0,
+        "forcedPairs": [],
+        "name": "AGCA November Open 2026",
+        "players": [
+          {
+            "active": true,
+            "id": "16959235",
+            "name": "Santhosh Ayyappan",
+            "rating": 2271,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16959235",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30658202",
+            "name": "Kai Lan",
+            "rating": 2082,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30658202",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "16669663",
+            "name": "Shahin Cazares Masoumi",
+            "rating": 1994,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "16669663",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "32149890",
+            "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+            "rating": 1871,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "32149890",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "30701271",
+            "name": "Alan Ni",
+            "rating": 1948,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "30701271",
+            "virtualPoints": []
+          },
+          {
+            "active": true,
+            "id": "31926688",
+            "name": "Yixin Wang",
+            "rating": 1933,
+            "results": [],
+            "scheduledByes": [],
+            "usChessId": "31926688",
+            "virtualPoints": []
+          }
+        ],
+        "prohibitedPairs": [],
+        "provenance": {
+          "format": "Live tournament",
+          "source": "Player-created event"
+        },
+        "rounds": 4,
+        "section": "Open 2000+",
+        "sourceSettings": {
+          "schedulePolicy": "single"
+        },
+        "tracking": {
+          "acceleration": "unknown",
+          "createdAt": "2026-11-26T02:00:10.337883+00:00",
+          "enabled": true,
+          "firstRoundColor": null,
+          "mergeRound": null,
+          "playerQuery": "",
+          "profile": "us-chess",
+          "roundsKnown": true,
+          "schedulePolicy": "single",
+          "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+          "startingOrderKnown": false
+        },
+        "warnings": []
+      },
+      "rules": {
+        "allowLastRoundExceptions": false,
+        "allowRepeatBye": false,
+        "avoidRematches": true,
+        "avoidSameTeam": false,
+        "byePoints": 1,
+        "candidateCount": 3,
+        "colorPolicy": "us-chess",
+        "firstRoundColor": "W",
+        "maxColorImbalance": 2,
+        "maxConsecutiveColors": 2,
+        "maxNodes": 100000,
+        "pairingOrder": "rating",
+        "profile": "us-chess",
+        "searchMillis": 1200,
+        "strictColors": true,
+        "teamPolicy": "off",
+        "usColorAlternationLimit": 80,
+        "usColorEqualizationLimit": 200,
+        "usColorMethod": "look-ahead",
+        "usEqualizationPriority": false,
+        "usTranspositionStyle": "shift"
+      },
+      "primaryForecast": {
+        "round": 1,
+        "status": "ok",
+        "engine": "Savvy US Chess procedural forecast",
+        "engineVersion": "us-swiss-procedural-3",
+        "ruleEdition": "US Chess 2026-01-01",
+        "generatedAt": "2026-11-26T02:04:22.332094+00:00",
+        "inputHash": "1caab0229311af5905e1d0da8d5540d33744c4bc974c50c4d2515fd17b007b8a",
+        "rulesHash": "51145be1dc84aecaac3b8d7de932861ebb86d8d8937df717849212be0c074977",
+        "issues": [],
+        "warnings": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "assumptions": [
+          "The original pairing order is unconfirmed. Published standings rank is not the original pairing number.",
+          "The initial color draw is unknown; forecast orientation uses the selected initial-color hypothesis.",
+          "Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.",
+          "Select yourself after the roster arrives to see your predicted opponents."
+        ],
+        "stats": {
+          "nodes": 3,
+          "elapsedMs": 1,
+          "exhaustive": true,
+          "activePlayers": 6,
+          "scoreGroups": 1,
+          "searchSpace": "US procedural score-bracket candidates",
+          "candidateQuotaReached": false
+        },
+        "pairings": [
+          {
+            "board": 1,
+            "white": {
+              "id": "16959235",
+              "name": "Santhosh Ayyappan",
+              "rating": 2271
+            },
+            "black": {
+              "id": "30701271",
+              "name": "Alan Ni",
+              "rating": 1948
+            }
+          },
+          {
+            "board": 2,
+            "white": {
+              "id": "31926688",
+              "name": "Yixin Wang",
+              "rating": 1933
+            },
+            "black": {
+              "id": "30658202",
+              "name": "Kai Lan",
+              "rating": 2082
+            }
+          },
+          {
+            "board": 3,
+            "white": {
+              "id": "16669663",
+              "name": "Shahin Cazares Masoumi",
+              "rating": 1994
+            },
+            "black": {
+              "id": "32149890",
+              "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+              "rating": 1871
+            }
+          }
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Current/post-event registration is not an archived pre-round-one roster.",
+    "Assigned rating policy, original starting order, initial color, acceleration and individual bye requests were not established by registration data.",
+    "Published and Live were predeclared input alternatives. Actual pairing-sheet ratings are used only for a post-comparison diagnostic."
+  ],
+  "benchmarkScriptSha256": "982352daa3c8807ea3a97c4f8d3a29783635b279b88133e24988c4985f54d9f6"
+}

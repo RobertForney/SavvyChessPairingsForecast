@@ -110,25 +110,72 @@ class _Tables(HTMLParser):
 _ALIASES = {
     "name": {"name", "player", "playername", "participant"},
     "id": {"id", "no", "nr", "number", "rank", "pair", "pairno", "pairingno", "startno"},
-    "rating": {"rating", "elo", "rtg", "r", "prerating", "preeventrating"},
+    "rating": {"rating", "elo", "rtg", "rtng", "r", "prerating", "preeventrating"},
     "score": {"score", "pts", "points", "total"},
     "usChessId": {"uschessid", "uscfid", "uscf", "memberid"},
     "fideId": {"fideid", "fide"},
     "pairingNumber": {"pairingnumber", "initialpairingnumber", "startingnumber", "tpn", "seed"},
     "section": {"section", "group", "category", "eventsection"},
+    "schedule": {"schedule", "playschedule", "tournamentschedule"},
+    "scheduledByes": {"requestedbyes", "scheduledbyes", "byerounds", "requestedbyerounds", "byes"},
 }
 
 
-def _columns(row):
+def _columns(row, provider=None):
     headers = [_header(cell["text"]) for cell in row]
     fields = {field: next((i for i, value in enumerate(headers) if value in aliases), None)
               for field, aliases in _ALIASES.items()}
     # An empty "#" header is common, but an unnamed column is not assumed a rank.
     for i, cell in enumerate(row):
         if cell["text"].strip() == "#": fields["id"] = i
+        # ChessRoster explicitly labels federation membership as ID#. In an
+        # unrelated table the same label remains only a snapshot identifier.
+        if provider == "chessroster" and re.sub(r"\s", "", cell["text"]).casefold() == "id#":
+            fields["usChessId"] = i
+            if fields["id"] == i: fields["id"] = None
     rounds = [(int(match.group(1)), i) for i, value in enumerate(headers)
               if (match := re.fullmatch(r"(?:r|rd|round)(\d+)", value))]
     return fields, rounds
+
+
+def _requested_byes(text, provider=None):
+    """Parse requested rounds, with optional explicit point-value groups."""
+    text = str(text).strip()
+    if not text or text.casefold() in {"-", "none", "no"}: return []
+    labels = list(re.finditer(r"(0(?:\.5)?|\.5|1(?:\.0)?|½)\s*(?:pts?|points?)\s*:", text, re.I))
+    groups, start, points = [], 0, .5
+    for label in labels:
+        groups.append((text[start:label.start()], points))
+        points = .5 if label.group(1) == "½" else float(label.group(1))
+        start = label.end()
+    groups.append((text[start:], points))
+    byes = {}
+    for group_index, (rounds, points) in enumerate(groups):
+        rounds = rounds.strip().strip(",;").strip()
+        if not rounds:
+            if labels and group_index:
+                raise ImportError("A requested-bye points label needs at least one round.")
+            continue
+        round_pattern = r"\d+[zZ]?" if provider == "chessroster" else r"\d+"
+        if not re.fullmatch(round_pattern + r"(?:\s*[,;]\s*" + round_pattern + r")*", rounds):
+            raise ImportError(f"Unrecognized requested-bye notation {text!r}; provide round numbers and optional 0pt:, 0.5pt: or 1pt: groups.")
+        for value in re.split(r"\s*[,;]\s*", rounds):
+            zero_suffix = value[-1:].casefold() == "z"
+            rnd = int(value[:-1] if zero_suffix else value)
+            if not 1 <= rnd <= 99 or rnd in byes:
+                raise ImportError("Requested byes need unique rounds between 1 and 99.")
+            byes[rnd] = 0 if zero_suffix else points
+    return [{"round": rnd, "points": value} for rnd, value in sorted(byes.items())]
+
+
+def _schedule_family(values):
+    """Recognize schedule variants of one section, never unrelated sections."""
+    families = []
+    for value in values:
+        match = re.fullmatch(r"(.+?)\s+(\d+)\s*[-–]?\s*day(?:\s+schedule)?", value, re.I)
+        if not match or int(match.group(2)) < 1: return None
+        families.append(match.group(1).strip())
+    return families[0] if families and len({_name(value) for value in families}) == 1 else None
 
 
 def _round(text, rnd):
@@ -168,16 +215,17 @@ def _round(text, rnd):
             "color": color if played else None, "sourceCode": token}
 
 
-def _tabular(rows, filename, title="", section=None, source_url=None):
+def _tabular(rows, filename, title="", section=None, source_url=None, *, registration=False, provider=None):
     header_index = None
     for i, row in enumerate(rows[:15]):
-        fields, rounds = _columns(row)
+        fields, rounds = _columns(row, provider)
         if fields["name"] is not None:
             header_index = i
             break
     if header_index is None:
         raise ImportError("No recognizable player/name header was found in this standings table.")
     section_values = {}
+    schedule_family = None
     if fields["section"] is not None:
         for row in rows[header_index + 1:]:
             if fields["name"] >= len(row) or not row[fields["name"]]["text"].strip(): continue
@@ -186,12 +234,16 @@ def _tabular(rows, filename, title="", section=None, source_url=None):
             if not value:
                 raise ImportError("A named player has no section in the published section column. Review the section before import.")
             section_values[_name(value)] = value
-        if section and _name(section) not in section_values:
+        schedule_family = _schedule_family(list(section_values.values())) if registration else None
+        keep_schedule_variants = schedule_family and (not section or _name(section) == _name(schedule_family))
+        if section and _name(section) not in section_values and not keep_schedule_variants:
             raise ImportError("The selected section was not found. Available sections: " + "; ".join(section_values.values()))
-        if not section and len(section_values) > 1:
+        if not section and len(section_values) > 1 and not keep_schedule_variants:
             raise ImportError("Choose one section before importing. Available sections: " + "; ".join(section_values.values()))
         if not section and section_values:
-            section = next(iter(section_values.values()))
+            section = schedule_family if keep_schedule_variants else next(iter(section_values.values()))
+    else:
+        keep_schedule_variants = False
     players = []
     for index, row in enumerate(rows[header_index + 1:], 1):
         def get(field):
@@ -200,7 +252,7 @@ def _tabular(rows, filename, title="", section=None, source_url=None):
         name = get("name")
         if not name or _header(name) in _ALIASES["name"]: continue
         if len(row) <= fields["name"]: continue
-        if fields["section"] is not None and section and _name(get("section")) != _name(section): continue
+        if fields["section"] is not None and section and not keep_schedule_variants and _name(get("section")) != _name(section): continue
         identifier = get("id") or str(index)
         if not re.fullmatch(r"\S+", identifier):
             # State/flag decorations after a table row number are not identities.
@@ -208,6 +260,14 @@ def _tabular(rows, filename, title="", section=None, source_url=None):
             if first.isdecimal(): identifier = first
             else: raise ImportError("A standings row number has an ambiguous layout.")
         player = {"id": identifier, "name": name, "rating": 0, "results": [], "sourceId": identifier}
+        if get("schedule"):
+            player["schedule"] = get("schedule")
+        elif registration and get("section") and schedule_family:
+            player["schedule"] = get("section")
+        bye_column = fields["scheduledByes"]
+        ambiguous_byes = bye_column is not None and _header(rows[header_index][bye_column]["text"]) == "byes"
+        if bye_column is not None and (registration or not ambiguous_byes):
+            player["scheduledByes"] = _requested_byes(get("scheduledByes"), provider)
         starting_number = get("pairingNumber")
         if starting_number:
             if not starting_number.isdecimal() or int(starting_number) < 1:
@@ -229,37 +289,54 @@ def _tabular(rows, filename, title="", section=None, source_url=None):
                         player["rating"] = 0 if value.group(1) == "----" else int(value.group(1))
         rating = get("rating")
         if rating:
-            if rating not in {"-", "----", "UR", "Unrated"}:
+            if rating.casefold() not in {"-", "----", "ur", "unrated"}:
                 if not rating.isdecimal(): raise ImportError(f"Unrecognized rating {rating!r}; map a numeric pre-event rating column.")
                 player["rating"] = int(rating)
-        score = get("score").replace("½", ".5")
+        score = "" if registration else get("score").replace("½", ".5")
         if score:
             try: player["reportedScore"] = float(score)
             except ValueError as exc: raise ImportError("The points column contains an unrecognized value.") from exc
-        for rnd, column in rounds:
+        for rnd, column in ([] if registration else rounds):
             if column < len(row) and (record := _round(row[column]["text"], rnd)):
                 player["results"].append(record)
         players.append(player)
     if not players:
         raise ImportError("No player rows were found beneath the standings headers.")
     warnings = ["Published row numbers identify this snapshot only; they are not original pairing numbers."]
-    if not rounds:
+    if registration and (rounds or fields["score"] is not None):
+        warnings.append("Registration-only import discarded published score/round-history columns; no existing game result was used to reconstruct pairings.")
+    if not rounds or registration:
         warnings.append("This standings source supplies no round history. Totals do not establish opponents, results or played colors.")
-    return normalize_tournament({"name": title or Path(filename).stem, "section": section or "Open", "rounds": 50,
+    if fields["rating"] is None:
+        warnings.append("No recognizable rating column was published; player ratings remain unknown rather than assigned ratings.")
+    unknown_ratings = sum(not player["rating"] for player in players)
+    if unknown_ratings and fields["rating"] is not None:
+        warnings.append(f"{unknown_ratings} player rating(s) are unknown/unrated and retained as zero; confirm assigned pairing ratings before forecasting.")
+    if fields["scheduledByes"] is not None and ambiguous_byes and not registration:
+        warnings.append("The ambiguous Byes column was not treated as future requests outside a registration report; review its meaning before forecasting.")
+    if keep_schedule_variants:
+        warnings.append("Registration schedule variants were retained as separate player schedules; confirm their pairing/merge policy from announced event details.")
+    return normalize_tournament({"name": title or Path(filename).stem, "section": section or "Open", "rounds": max(50, max((bye["round"] for player in players for bye in player.get("scheduledByes", [])), default=0)),
                                  "players": players, "warnings": warnings,
                                  "feed": {"identityScope": "snapshot-rows", "roundsKnown": False,
-                                          "historyColumns": [rnd for rnd, _ in rounds]}}, filename, "Standings table")
+                                          "historyColumns": [] if registration else [rnd for rnd, _ in rounds],
+                                          "excludedHistoryColumns": [rnd for rnd, _ in rounds] if registration else [],
+                                          "excludedScoreColumn": bool(registration and fields["score"] is not None),
+                                          "registration": bool(registration),
+                                          **({"provider": provider} if provider else {}),
+                                          "unknownRatingCount": unknown_ratings,
+                                          "scheduleVariants": list(section_values.values()) if keep_schedule_variants else []}}, filename, "Registration table" if registration else "Standings table")
 
 
-def parse_feed_rows(rows, filename="standings", section=None):
+def parse_feed_rows(rows, filename="standings", section=None, *, registration=False, provider=None):
     """Map a worksheet or delimited table through the same explicit headers."""
     if not isinstance(rows, list) or any(not isinstance(row, list) for row in rows):
         raise ImportError("Standings rows must be a list of cell lists.")
     cells = [[{"text": str(value) if value is not None else "", "links": []} for value in row] for row in rows]
-    return _tabular(cells, filename, section=section)
+    return _tabular(cells, filename, section=section, registration=registration, provider=provider)
 
 
-def parse_feed_bytes(data, filename="standings.html", section=None, source_url=None):
+def parse_feed_bytes(data, filename="standings.html", section=None, source_url=None, *, registration=False, provider=None):
     """Parse supported exports or one explicitly recognizable static table."""
     if not isinstance(data, bytes) or len(data) > MAX_BYTES:
         raise ImportError("Provide a standings file of at most 8 MB.")
@@ -270,7 +347,7 @@ def parse_feed_bytes(data, filename="standings.html", section=None, source_url=N
         parser.feed(text)
         candidates = []
         for i, table in enumerate(parser.tables, 1):
-            if any(_columns(row)[0]["name"] is not None for row in table["rows"][:15]):
+            if any(_columns(row, provider)[0]["name"] is not None for row in table["rows"][:15]):
                 candidates.append((str(i), table))
         if section:
             matching = [(i, table) for i, table in candidates if section == i or _name(section) == _name(table["label"])]
@@ -283,7 +360,7 @@ def parse_feed_bytes(data, filename="standings.html", section=None, source_url=N
             # explicit Section column remains authoritative when supplied.
             has_section_column = any(_columns(row)[0]["section"] is not None for row in table["rows"][:15])
             selected_section = section if has_section_column else table["label"] or section
-            result = _tabular(table["rows"], filename, parser.title.strip(), selected_section, source_url)
+            result = _tabular(table["rows"], filename, parser.title.strip(), selected_section, source_url, registration=registration, provider=provider)
             result.setdefault("feed", {})["sourceTableLabel"] = table["label"] or None
             result["feed"]["requestedSection"] = section
             if section and table["label"] and _name(section) != _name(table["label"]):
@@ -299,17 +376,116 @@ def parse_feed_bytes(data, filename="standings.html", section=None, source_url=N
         try: dialect = csv.Sniffer().sniff(text[:8192], delimiters=",;\t")
         except csv.Error: dialect = csv.excel_tab if Path(filename).suffix.lower() == ".tsv" else csv.excel
         rows = [[{"text": value, "links": []} for value in row] for row in csv.reader(io.StringIO(text), dialect)]
-        return _tabular(rows, filename, section=section, source_url=source_url)
+        return _tabular(rows, filename, section=section, source_url=source_url, registration=registration, provider=provider)
     return parse_bytes(data, filename)
 
 
-def fetch_feed(url, section=None):
+def fetch_feed(url, section=None, *, report_type=None, round_filter=None):
     """User-initiated fetch; TLS, address pinning and redirect limits stay shared."""
+    if not isinstance(url, str) or len(url) > 3000:
+        raise ImportError("Provide a valid public tournament URL.")
+    if not (report_type is None or isinstance(report_type, str)) or report_type not in {None, "auto", "registration", "pairings", "standings"}:
+        raise ImportError("Choose registration, pairings/results, standings, or the report selected by the URL.")
+    if section is not None and not isinstance(section, (str, int)):
+        raise ImportError("Choose a source section by its name or index.")
+    if round_filter is not None and round_filter != "":
+        if isinstance(round_filter, bool) or not str(round_filter).isdecimal() or not 1 <= int(round_filter) <= 99:
+            raise ImportError("Choose a source round from 1 through 99.")
+        round_filter = int(round_filter)
+    from .kingregistration import is_kingregistration_url, fetch_kingregistration
+    if is_kingregistration_url(url):
+        return fetch_kingregistration(url, section=section, report_type=report_type)
     data, resolved, content_type, cached = fetch_source(url, allow_public=True, max_age=30)
+    from .chessroster import is_chessroster_url, parse_chessroster
+    if is_chessroster_url(resolved):
+        tournament = parse_chessroster(data, section=section, source_url=resolved,
+                                      report_type=report_type, round_filter=round_filter)
+        return {"tournament": tournament, "sourceUrl": resolved, "contentType": content_type, "cached": cached}
     suffix = Path(urlsplit(resolved).path).suffix.lower()
     filename = "standings" + (suffix if suffix in {".xlsx", ".json", ".csv", ".tsv", ".trf", ".txt", ".html", ".htm"} else ".html" if "html" in content_type else ".json" if "json" in content_type else ".txt")
-    tournament = parse_feed_bytes(data, filename, section=section, source_url=resolved)
+    if round_filter:
+        raise ImportError("Round selection is currently available for supported ChessRoster reports. Use a round-specific export for other publishers.")
+    tournament = parse_feed_bytes(data, filename, section=section, source_url=resolved,
+                                  registration=report_type == "registration")
     return {"tournament": tournament, "sourceUrl": resolved, "contentType": content_type, "cached": cached}
+
+
+def _learn_announced_setup(merged, source, summary):
+    """Learn provider facts and scoped hypotheses without replacing choices."""
+    feed = source.get("feed", {})
+    if feed.get("provider") not in {"kingregistration", "chessroster"}:
+        return
+    announced, assumed = feed.get("announcedSetup", {}), feed.get("assumedSetup", {})
+    if not isinstance(announced, dict) or not isinstance(assumed, dict):
+        raise ValueError("Source setup facts and hypotheses must be objects.")
+    from .follow import update_follow
+    tracking = merged.get("tracking", {})
+    proposed, certainty = {}, {}
+    if not merged.get("players"):
+        if not str(merged.get("name", "")).strip() or merged.get("name") == "Your tournament":
+            if source.get("name"): proposed["name"] = source["name"]
+        if not str(merged.get("section", "")).strip() and source.get("section"):
+            proposed["section"] = source["section"]
+        certainty.update({key: "announced" for key in proposed})
+    for field in ("rounds", "profile", "schedulePolicy", "mergeRound"):
+        if field not in announced: continue
+        published = announced[field]
+        if field == "rounds":
+            reviewed = merged.get("rounds") if tracking.get("roundsKnown") else None
+        elif field == "profile":
+            reviewed = tracking.get("profile", "unknown")
+            if reviewed == "unknown":
+                reviewed = None
+                if tracking.get("assumedProfile") not in {None, published}:
+                    summary["setupDifferences"].append({"field": "assumedProfile", "reviewed": tracking["assumedProfile"], "published": published, "scope": "event", "certainty": "announced"})
+        else:
+            settings = merged.get("sourceSettings", {})
+            reviewed = settings.get(field, tracking.get(field))
+            if reviewed == "unknown" or settings.get("schedulePolicyUntilRound") is not None:
+                reviewed = None
+        if reviewed is None:
+            proposed[field], certainty[field] = published, "announced"
+        elif reviewed != published:
+            summary["setupDifferences"].append({"field": field, "reviewed": reviewed, "published": published, "scope": "event", "source": feed["provider"]})
+    for field in ("profile", "schedulePolicy"):
+        if field not in assumed or field in announced: continue
+        value = assumed[field]
+        if field == "profile":
+            if value not in {"us-chess", "fide-dutch"}:
+                raise ValueError("A procedure hypothesis must be US Chess or FIDE Dutch.")
+            reviewed = tracking.get("profile", "unknown")
+            if reviewed == "unknown": reviewed = tracking.get("assumedProfile")
+            if reviewed is None:
+                merged.setdefault("tracking", {})["assumedProfile"] = value
+                summary["learnedSetup"].append({"field": field, "value": value, "source": feed["provider"], "certainty": "assumed"})
+                summary["warnings"].append("The pairing procedure is a source-adapter hypothesis, not a confirmed publisher announcement.")
+        else:
+            if value not in {"single", "separate", "merge"}:
+                raise ValueError("A schedule hypothesis must be single, separate or merge.")
+            reviewed = merged.get("sourceSettings", {}).get(field, tracking.get(field))
+            if reviewed in {None, "unknown"}:
+                proposed[field], certainty[field] = value, "assumed"
+                summary["warnings"].append("Registration schedules supplied a scoped pairing-pool hypothesis; confirm the director's actual policy.")
+        if reviewed not in {None, "unknown", value}:
+            summary["setupDifferences"].append({"field": field, "reviewed": reviewed, "published": value, "scope": "event", "certainty": "assumed", "source": feed["provider"]})
+    policy = proposed.get("schedulePolicy", merged.get("sourceSettings", {}).get("schedulePolicy"))
+    if "mergeRound" in proposed and policy != "merge":
+        summary["setupDifferences"].append({"field": "mergeRound", "reviewed": None, "published": proposed.pop("mergeRound"), "scope": "event"})
+        certainty.pop("mergeRound", None)
+    if proposed:
+        updated = update_follow(merged, proposed)
+        merged.clear()
+        merged.update(updated)
+        if "schedulePolicy" in proposed:
+            if certainty["schedulePolicy"] == "announced":
+                merged.setdefault("sourceSettings", {}).pop("schedulePolicyUntilRound", None)
+            else:
+                until = source.get("sourceSettings", {}).get("schedulePolicyUntilRound")
+                if until is not None:
+                    if isinstance(until, bool) or not isinstance(until, int) or not 1 <= until <= merged["rounds"]:
+                        raise ValueError("A source schedule hypothesis needs a valid final applicable round.")
+                    merged.setdefault("sourceSettings", {})["schedulePolicyUntilRound"] = until
+        summary["learnedSetup"].extend({"field": field, "value": value, "source": feed["provider"], "certainty": certainty[field]} for field, value in proposed.items())
 
 
 def preview_feed(current, incoming, source_url=None):
@@ -328,7 +504,13 @@ def preview_feed(current, incoming, source_url=None):
             if player.get(field): entries[str(player[field])].append(player)
     summary = {"addedPlayers": 0, "updatedPlayers": 0, "addedResults": 0, "updatedResults": 0,
                "unchangedResults": 0, "preservedRecords": 0, "identityMatches": [], "corrections": [], "conflicts": [],
-               "missingColors": [], "missingHistory": [], "setupDifferences": [], "warnings": list(source.get("warnings", [])), "previousCompletedRounds": int(current.get("completedRounds", 0))}
+               "missingColors": [], "missingHistory": [], "setupDifferences": [], "learnedSetup": [],
+               "requestedByes": {"added": 0, "conflicts": 0},
+               "sourceDetails": {key: deepcopy(source.get("feed", {})[key]) for key in
+                                 ("provider", "registration", "reportKind", "reportType", "sourceUrls", "dataQuality", "snapshotAt", "poolPolicyScope", "eventUrl", "entryListUrl", "announcedSetup", "assumedSetup")
+                                 if key in source.get("feed", {})},
+               "warnings": list(source.get("warnings", [])), "previousCompletedRounds": int(current.get("completedRounds", 0))}
+    _learn_announced_setup(merged, source, summary)
     mapping, claimed, seen_members = {}, set(), set()
     for original in source["players"]:
         matches = []
@@ -354,9 +536,20 @@ def preview_feed(current, incoming, source_url=None):
                 if any(player.get(field) and original.get(field) and str(player[field]) != str(original[field]) for field in members):
                     raise ValueError(f"The membership ID changed for {original['name']}; review identity before applying standings.")
             else:
-                number = 1
-                while "p" + str(number) in by_id: number += 1
-                identifier = "p" + str(number)
+                # Federation identities keep a fresh roster independent of its
+                # displayed row order. Existing reviewed internal IDs never move.
+                candidates = []
+                if original.get("usChessId"):
+                    member_id = str(original["usChessId"])
+                    candidates = [member_id, "uscf:" + member_id]
+                elif original.get("fideId"):
+                    candidates = ["fide:" + str(original["fideId"])]
+                identifier = next((candidate for candidate in candidates if candidate not in by_id), None)
+                if identifier is None:
+                    number = 1
+                    stem = candidates[-1] + ":" if candidates else "p"
+                    while stem + str(number) in by_id: number += 1
+                    identifier = stem + str(number)
                 player = {"id": identifier, "name": original["name"], "rating": original.get("rating", 0),
                           "ratingKnown": bool(original.get("rating", 0)), "active": True, "results": []}
                 for field in members:
@@ -384,6 +577,21 @@ def preview_feed(current, incoming, source_url=None):
             elif player[field] != original[field]:
                 summary["setupDifferences"].append({"playerId": player["id"], "name": player["name"], "field": field,
                                                     "reviewed": player[field], "published": original[field]})
+        # Future requests are setup, not played-round outcomes. A partial
+        # registration refresh can add evidence, but cannot revoke a reviewed
+        # request or silently change its awarded points.
+        reviewed_byes = {bye["round"]: deepcopy(bye) for bye in player.get("scheduledByes", [])}
+        for bye in original.get("scheduledByes", []):
+            previous = reviewed_byes.get(bye["round"])
+            if previous is None:
+                reviewed_byes[bye["round"]] = deepcopy(bye)
+                summary["requestedByes"]["added"] += 1
+            elif previous["points"] != bye["points"]:
+                summary["requestedByes"]["conflicts"] += 1
+                summary["setupDifferences"].append({"playerId": player["id"], "name": player["name"],
+                    "field": "scheduledByes", "round": bye["round"], "reviewed": previous, "published": bye})
+        if reviewed_byes:
+            player["scheduledByes"] = [reviewed_byes[rnd] for rnd in sorted(reviewed_byes)]
         round_numbers = [r["round"] for r in original.get("results", [])]
         if len(round_numbers) != len(set(round_numbers)):
             raise ValueError(f"The source supplies duplicate records for {original['name']} in one round. Resolve that conflict before refreshing.")
@@ -495,4 +703,84 @@ def preview_feed(current, incoming, source_url=None):
     merged.setdefault("provenance", {})["lastStandingsRefresh"] = {"source": source_url or source.get("provenance", {}).get("source", "Reviewed standings"),
                 "checkedAt": datetime.now(timezone.utc).isoformat(), "incomingHash": snapshot_hash(source), "reviewRequired": True,
                 "warningMessages": current_feed_warnings}
-    return {"tournament": validate_tournament(merged), "summary": summary, "baseHash": snapshot_hash(current), "requiresReview": True}
+    preview = {"tournament": validate_tournament(merged), "summary": summary, "baseHash": snapshot_hash(current), "requiresReview": True}
+    from .projection import round_summary
+    summary["previousRoundSummary"] = round_summary(current)
+    summary["roundSummary"] = round_summary(preview["tournament"])
+    preview["autoApplyReasons"] = automatic_update_reasons(current, preview)
+    preview["autoApplySafe"] = not preview["autoApplyReasons"]
+    return preview
+
+
+def automatic_update_reasons(current, preview):
+    """Allow complete new rounds and finalizations on unchanged published boards."""
+    proposed, summary = preview["tournament"], preview["summary"]
+    reasons = []
+    if preview.get("baseHash") != snapshot_hash(current):
+        reasons.append("The preview belongs to an older workspace.")
+    if any(summary.get(key) for key in ("conflicts", "setupDifferences", "learnedSetup", "missingColors", "missingHistory")):
+        reasons.append("Published history or setup needs review.")
+    for field in ("name", "section", "rounds", "sourceSettings", "acceleration", "scoring", "forcedPairs", "prohibitedPairs", "forecastSettings"):
+        if current.get(field) != proposed.get(field):
+            reasons.append("Tournament setup changed.")
+    for field in ("profile", "assumedProfile", "roundsKnown", "firstRoundColor", "startingOrderKnown", "acceleration", "schedulePolicy", "mergeRound"):
+        if current.get("tracking", {}).get(field) != proposed.get("tracking", {}).get(field):
+            reasons.append("Announced or assumed pairing setup changed.")
+    if summary.get("requestedByes", {}).get("conflicts") or summary.get("preservedPlayers"):
+        reasons.append("The source has bye conflicts or incomplete roster coverage.")
+    old = {str(p["id"]): p for p in current.get("players", [])}
+    new = {str(p["id"]): p for p in proposed.get("players", [])}
+    if not old or set(old) != set(new):
+        reasons.append("Review changes to the published roster before following it automatically.")
+    records = {identifier: {} for identifier in new}
+    for identifier, player in new.items():
+        for row in player.get("results", []):
+            records[identifier].setdefault(row["round"], []).append(row)
+    meaning = lambda row: tuple(row.get(key, row.get("result") in PLAYED_RESULTS if key == "played" else POINTS.get(row.get("result"), 0) if key == "points" else None)
+                                for key in ("opponentId", "color", "assignedColor", "played", "result", "points"))
+    for identifier, previous in old.items():
+        following = new.get(identifier)
+        if following is None:
+            continue
+        ignored = {"results", "sourceReportedScore", "sourceReportedRound"}
+        if {k:v for k,v in previous.items() if k not in ignored} != {k:v for k,v in following.items() if k not in ignored}:
+            reasons.append("Player identity, rating, availability or bye requests changed.")
+        for row in previous.get("results", []):
+            matches = records[identifier].get(row["round"], [])
+            if len(matches) != 1:
+                reasons.append("An existing round record is missing or ambiguous.")
+                continue
+            update = matches[0]
+            if meaning(row) == meaning(update):
+                continue
+            if row["result"] != "UNPLAYED":
+                reasons.append("A previously recorded outcome changed.")
+            elif (not row.get("opponentId") or row.get("opponentId") != update.get("opponentId")
+                  or row.get("color") not in {"W", "B"} or row.get("color") != update.get("color")):
+                reasons.append("A published opponent or color changed or is unknown.")
+    complements = {"W":"L", "L":"W", "D":"D", "ADJOURNED":"ADJOURNED", "UNPLAYED":"UNPLAYED",
+                   "FORFEIT_WIN":"FORFEIT_LOSS", "FORFEIT_LOSS":"FORFEIT_WIN"}
+    rounds = {rnd for history in records.values() for rnd in history}
+    for identifier, player in new.items():
+        for rnd in rounds:
+            if not player.get("active", True) or not player.get("entryRound", 1) <= rnd <= player.get("withdrawnAfterRound", proposed["rounds"]):
+                continue
+            rows = records[identifier].get(rnd, [])
+            if len(rows) != 1:
+                reasons.append("Published round coverage is incomplete or ambiguous.")
+                continue
+            row = rows[0]
+            opponent = str(row.get("opponentId") or "")
+            if not opponent:
+                if row["result"] == "UNPLAYED":
+                    reasons.append("A published assignment is missing.")
+                continue
+            reverse = records.get(opponent, {}).get(rnd, [])
+            if (len(reverse) != 1 or str(reverse[0].get("opponentId")) != identifier
+                or not (complements.get(row["result"]) == reverse[0]["result"]
+                        or row["result"] == reverse[0]["result"] == "FORFEIT_LOSS")):
+                reasons.append("Published game records are not reciprocal.")
+            elif row["result"] in PLAYED_RESULTS or row["result"] == "UNPLAYED":
+                if row.get("color") not in {"W", "B"} or reverse[0].get("color") != {"W":"B", "B":"W"}.get(row.get("color")):
+                    reasons.append("Published game colors need review.")
+    return list(dict.fromkeys(reasons))

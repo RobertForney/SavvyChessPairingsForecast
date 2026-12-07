@@ -28,6 +28,31 @@ def html_snapshot(csv_text):
 
 
 class FollowServerTests(unittest.TestCase):
+    def test_chessroster_descriptive_byes_url_previews_and_applies_round_one(self):
+        from test_chessroster import html, payload, section, player
+        source_section=section(index=3,name="Open(2100+)")
+        for row in source_section["registrations"]:
+            row["byes"]="None"
+        requested=player("Casey Three","33333333",byes="Half-point: round 1")
+        source_section["registrations"].append(requested)
+        source_section["wallChart"].append({**requested,"id":"wall-3","pairNum":3,"score":.5,
+            "byes":"None","rounds":[{"result":"H","opponent":None,"color":None}]})
+        url="https://www.chessroster.com/tournaments/public-test/reports?section=3&reportType=standings&round=1"
+        before=self.store.path.read_bytes()
+        with patch("app.feeds.fetch_source",return_value=(html(payload([source_section])),url,"text/html",False)):
+            preview=self.request("/api/follow/preview",{"url":url,"reportType":"auto"})
+        self.assertEqual(self.store.path.read_bytes(),before)
+        imported=preview["tournament"]
+        self.assertEqual(imported["section"],"Open(2100+)")
+        self.assertEqual(imported["completedRounds"],1)
+        self.assertEqual(len(imported["players"]),3)
+        self.assertTrue(all(r["round"]==1 for p in imported["players"] for r in p["results"]))
+        casey=next(p for p in imported["players"] if p["usChessId"]=="33333333")
+        self.assertEqual(casey["scheduledByes"],[{"round":1,"points":.5}])
+        applied=self.apply_preview(preview)
+        self.assertEqual(applied["tournament"]["completedRounds"],1)
+        self.assertEqual(len(applied["tournament"]["players"]),3)
+
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()

@@ -1,0 +1,199 @@
+{
+  "evaluationDate": "2026-11-25",
+  "timezone": "America/Chicago",
+  "method": "Live application browser -> local API -> public publisher URL -> review -> apply -> forecast. Registration and published history are separate imports. No CSV/manual field mapping used in this verification.",
+  "registrationImports": [
+    {
+      "source": "official",
+      "sourceUrl": "https://www.chessroster.com/tournaments/ojVrDd5j2R9x/reports",
+      "reportType": "registration",
+      "players": 51,
+      "numericRatings": 48,
+      "unrated": 3,
+      "historyRecords": 0,
+      "requestedByeRecords": 14,
+      "firstRoundRequestedByes": 3,
+      "sourceSettings": {
+        "schedulePolicy": "separate",
+        "schedulePolicyUntilRound": 1
+      },
+      "trackingFacts": {
+        "profile": "unknown",
+        "assumedProfile": "us-chess",
+        "roundsKnown": false,
+        "firstRoundColor": null,
+        "startingOrderKnown": false,
+        "acceleration": "unknown"
+      },
+      "forecastGeneratedAt": "2026-11-26T01:31:52.163133+00:00",
+      "inputHash": "839187412ecc9ac26f4e4ef252645f52ee185b4dc0f106df97edf9ab0490dbf5",
+      "rulesHash": "51145be1dc84aecaac3b8d7de932861ebb86d8d8937df717849212be0c074977",
+      "exactlyReproducesFrozenPrimaryAssignments": true,
+      "comparison": {
+        "actualGames": 24,
+        "colorAgreementOnMatchedGamesPercent": 100,
+        "forecastStatus": "ok",
+        "matchedOpponentAndColorGames": 20,
+        "matchedOpponentGames": 20,
+        "opponentPrecisionPercent": 83.33,
+        "opponentRecallPercent": 83.33,
+        "phases": [
+          {
+            "actualGames": 8,
+            "matchedOpponentAndColorGames": 8,
+            "matchedOpponentGames": 8,
+            "predictedGames": 8,
+            "schedule": "Open 3-Day"
+          },
+          {
+            "actualGames": 16,
+            "matchedOpponentAndColorGames": 12,
+            "matchedOpponentGames": 12,
+            "predictedGames": 16,
+            "schedule": "Open 4-Day"
+          }
+        ],
+        "predictedGames": 24,
+        "predictionSha256": "2d01d1e70fd57e3c0b066e13f93749faed76a5479d9252708088b49029a91b45",
+        "truthSha256": "085f084ce8d71de5122720923b64b9fd3028b07a601cf6b18de60ed095a7925b"
+      }
+    },
+    {
+      "source": "king",
+      "sourceUrl": "https://www.kingregistration.com/entrylist/2026LAStateChamp",
+      "reportType": "registration",
+      "players": 51,
+      "numericRatings": 48,
+      "unrated": 3,
+      "historyRecords": 0,
+      "requestedByeRecords": 16,
+      "firstRoundRequestedByes": 4,
+      "sourceSettings": {
+        "schedulePolicy": "merge",
+        "mergeRound": 2
+      },
+      "trackingFacts": {
+        "profile": "us-chess",
+        "assumedProfile": null,
+        "roundsKnown": true,
+        "firstRoundColor": null,
+        "startingOrderKnown": false,
+        "acceleration": "unknown"
+      },
+      "forecastGeneratedAt": "2026-11-26T01:36:05.542361+00:00",
+      "inputHash": "bea74da86475a2ce212b37a4ba64fa21334f249ad2cdc6de62e6a46f35940299",
+      "rulesHash": "51145be1dc84aecaac3b8d7de932861ebb86d8d8937df717849212be0c074977",
+      "exactlyReproducesFrozenPrimaryAssignments": true,
+      "comparison": {
+        "actualGames": 24,
+        "colorAgreementOnMatchedGamesPercent": 100,
+        "forecastStatus": "ok",
+        "matchedOpponentAndColorGames": 16,
+        "matchedOpponentGames": 16,
+        "opponentPrecisionPercent": 69.57,
+        "opponentRecallPercent": 66.67,
+        "phases": [
+          {
+            "actualGames": 8,
+            "matchedOpponentAndColorGames": 4,
+            "matchedOpponentGames": 4,
+            "predictedGames": 7,
+            "schedule": "Open 3-Day"
+          },
+          {
+            "actualGames": 16,
+            "matchedOpponentAndColorGames": 12,
+            "matchedOpponentGames": 12,
+            "predictedGames": 16,
+            "schedule": "Open 4-Day"
+          }
+        ],
+        "predictedGames": 23,
+        "predictionSha256": "7964beb7d85736949b2630dfe8c0fd1d59dccc87d6952634e9510c342696bca2",
+        "truthSha256": "085f084ce8d71de5122720923b64b9fd3028b07a601cf6b18de60ed095a7925b"
+      }
+    }
+  ],
+  "publishedPairingsImport": {
+    "sourceUrl": "https://www.chessroster.com/tournaments/ojVrDd5j2R9x/reports",
+    "reportType": "pairings",
+    "roundFilter": 1,
+    "players": 51,
+    "records": 51,
+    "completedRounds": 1,
+    "actualGamesMatchedOpponentsAndColors": 24,
+    "actualByes": 3,
+    "futureHistoryImported": false
+  },
+  "manualCorrection": {
+    "hypotheticalOpponentSwapPreviewed": true,
+    "changedEncountersResetToUnknown": 4,
+    "hypotheticalSwapApplied": false,
+    "publishedResultsUnchanged": true,
+    "appliedCorrection": {
+      "at": "2026-11-26T01:38:22.669081+00:00",
+      "baseHash": "d0be0fac520387928d637a624eaee31b235a3817e93d6f10c82e14b23d1546f9",
+      "round": 1,
+      "reason": "Reconcile round one with the published ChessRoster pairings: Tagorda played Apper, so the earlier registration bye request was superseded. Retain all published game results.",
+      "changes": [],
+      "cancelledRequests": [
+        {
+          "playerId": "12840610",
+          "name": "Tagorda, Ramon",
+          "round": 1,
+          "previousRequest": {
+            "round": 1,
+            "points": 0.5
+          },
+          "actualAssignment": {
+            "round": 1,
+            "opponentId": "12533911",
+            "color": "W",
+            "result": "L",
+            "played": true
+          }
+        }
+      ]
+    },
+    "nextRound": 2,
+    "forecastStatus": "ok",
+    "games": 25,
+    "noRepeatOpponents": true,
+    "historyIssues": [],
+    "stats": {
+      "nodes": 9812,
+      "elapsedMs": 715,
+      "exhaustive": false,
+      "activePlayers": 50,
+      "scoreGroups": 3,
+      "searchSpace": "US procedural score-bracket candidates",
+      "candidateQuotaReached": true
+    }
+  },
+  "validation": {
+    "pythonTestsPassed": 471,
+    "javascriptSuitesPassed": true,
+    "mobileViewportWidth": 375,
+    "mobilePageWidth": 360,
+    "mobileControlFonts": "16px",
+    "browserWarningsAndErrors": []
+  },
+  "codeSnapshot": {
+    "gitCommit": "ecb8899a976e4a96f84c0806f73ce744bed786f4",
+    "uncommittedChanges": true,
+    "sha256": {
+      "app/feeds.py": "f651a8c9056c5e656ff3bd6c8a8f2a58740b01ca51b8c5042cd07e38833df95c",
+      "app/kingregistration.py": "bc8630fab1bbf99f6399fb2eca8228c850325959f36f4a359168226972e9130f",
+      "app/chessroster.py": "0d4764a98955bb9286171e8e7f7698eb433e86ba8912178dbd9bb123ecb8732e",
+      "app/pairing_edits.py": "5713d7b2ae9aeb72d568e115f8f19eb9bbb0af8666df293a8c3ca387cebc43f5",
+      "app/pairing.py": "a3d2d407ae5b62674369903129f3336e9558bbc087b8a777cd0025703acfe628",
+      "app/us_swiss.py": "9fe2b180a931db0564e918992786047ade7e46b291c1a561426e886277fcf9e3",
+      "app/phases.py": "8a43c5f56a4e2d685e7e96142621172b48e8880b3641a9b2cdbdfba5d3b2c638",
+      "app/follow.py": "02218bcb89e088c57611c96772e44bf3f081ccd9ef472f695c4db18a271e573b",
+      "app/server.py": "a2e36a87c09d9dc3f88477d6f537b9247a275808e3d5a115cd99667f2708e461",
+      "web/follow.js": "37f1d08b5396a2afd7ca3fb535325436f243d556150b8bfb1b77e7a92d079d6d",
+      "web/pairing-edits.js": "f6732827f3070f9137cd1a2b6ebb2d98764373bd418a340c8a49511ac51da3dc",
+      "web/rule-controls.js": "5d5d265a52afb8755abc0e85f19245da39c61d7c7d5dfbb84dc40af782c02f53"
+    }
+  }
+}

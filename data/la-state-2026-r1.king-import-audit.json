@@ -1,0 +1,529 @@
+[
+  {
+    "section": "Open 3-Day",
+    "status": "parsed",
+    "players": 18,
+    "warnings": [
+      "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+      "This standings source supplies no round history. Totals do not establish opponents, results or played colors."
+    ],
+    "tournament": {
+      "name": "king-entrylist",
+      "section": "Open 3-Day",
+      "rounds": 50,
+      "players": [
+        {
+          "id": "1",
+          "name": "FM Matta, Nicholas F",
+          "rating": 2323,
+          "results": [],
+          "sourceId": "1",
+          "usChessId": "12845401",
+          "active": true
+        },
+        {
+          "id": "2",
+          "name": "Webster, Dex",
+          "rating": 2317,
+          "results": [],
+          "sourceId": "2",
+          "usChessId": "13743486",
+          "active": true
+        },
+        {
+          "id": "5",
+          "name": "Forney, Robert",
+          "rating": 2009,
+          "results": [],
+          "sourceId": "5",
+          "usChessId": "14069988",
+          "active": true
+        },
+        {
+          "id": "20",
+          "name": "Dela Bajan, Vaughn Daemian",
+          "rating": 1753,
+          "results": [],
+          "sourceId": "20",
+          "usChessId": "31396931",
+          "active": true
+        },
+        {
+          "id": "23",
+          "name": "Etienne, Jace A",
+          "rating": 1700,
+          "results": [],
+          "sourceId": "23",
+          "usChessId": "12546378",
+          "active": true
+        },
+        {
+          "id": "25",
+          "name": "Tagorda, Ramon",
+          "rating": 1677,
+          "results": [],
+          "sourceId": "25",
+          "usChessId": "12840610",
+          "active": true
+        },
+        {
+          "id": "26",
+          "name": "Bennett, Roland D",
+          "rating": 1641,
+          "results": [],
+          "sourceId": "26",
+          "usChessId": "12568990",
+          "active": true
+        },
+        {
+          "id": "27",
+          "name": "Natal, Gregory",
+          "rating": 1613,
+          "results": [],
+          "sourceId": "27",
+          "usChessId": "31912622",
+          "active": true
+        },
+        {
+          "id": "28",
+          "name": "Minvielle, L Steven",
+          "rating": 1600,
+          "results": [],
+          "sourceId": "28",
+          "usChessId": "10379504",
+          "active": true
+        },
+        {
+          "id": "29",
+          "name": "Samant, Ishan",
+          "rating": 1487,
+          "results": [],
+          "sourceId": "29",
+          "usChessId": "32093700",
+          "active": true
+        },
+        {
+          "id": "30",
+          "name": "Cryer, Anthony",
+          "rating": 1468,
+          "results": [],
+          "sourceId": "30",
+          "usChessId": "32684996",
+          "active": true
+        },
+        {
+          "id": "31",
+          "name": "Ren, Hannah",
+          "rating": 1454,
+          "results": [],
+          "sourceId": "31",
+          "usChessId": "30884711",
+          "active": true
+        },
+        {
+          "id": "34",
+          "name": "Murru, Vihas",
+          "rating": 1415,
+          "results": [],
+          "sourceId": "34",
+          "usChessId": "31891143",
+          "active": true
+        },
+        {
+          "id": "35",
+          "name": "Slaton Jr, Hershel",
+          "rating": 1400,
+          "results": [],
+          "sourceId": "35",
+          "usChessId": "12049250",
+          "active": true
+        },
+        {
+          "id": "42",
+          "name": "Apper, Lorna Zoe",
+          "rating": 1132,
+          "results": [],
+          "sourceId": "42",
+          "usChessId": "12533911",
+          "active": true
+        },
+        {
+          "id": "43",
+          "name": "Braband, Jude",
+          "rating": 1117,
+          "results": [],
+          "sourceId": "43",
+          "usChessId": "32824009",
+          "active": true
+        },
+        {
+          "id": "45",
+          "name": "Kabachnik, Kevin",
+          "rating": 974,
+          "results": [],
+          "sourceId": "45",
+          "usChessId": "17055557",
+          "active": true
+        },
+        {
+          "id": "47",
+          "name": "Braband, Bryce Carter",
+          "rating": 650,
+          "results": [],
+          "sourceId": "47",
+          "usChessId": "32824058",
+          "active": true
+        }
+      ],
+      "warnings": [
+        "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+        "This standings source supplies no round history. Totals do not establish opponents, results or played colors."
+      ],
+      "feed": {
+        "identityScope": "snapshot-rows",
+        "roundsKnown": false,
+        "historyColumns": []
+      },
+      "completedRounds": 0,
+      "latestRound": 0,
+      "provenance": {
+        "source": "king-entrylist.csv",
+        "format": "Standings table",
+        "importedAt": "2026-11-26T00:39:54.153871+00:00",
+        "importedFile": "king-entrylist.csv",
+        "lastImportedAt": "2026-11-26T00:39:54.153877+00:00"
+      }
+    }
+  },
+  {
+    "section": "Open 4-Day",
+    "status": "parsed",
+    "players": 33,
+    "warnings": [
+      "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+      "This standings source supplies no round history. Totals do not establish opponents, results or played colors."
+    ],
+    "tournament": {
+      "name": "king-entrylist",
+      "section": "Open 4-Day",
+      "rounds": 50,
+      "players": [
+        {
+          "id": "3",
+          "name": "Reyes, Oshrie Jhames",
+          "rating": 2146,
+          "results": [],
+          "sourceId": "3",
+          "usChessId": "32528885",
+          "active": true
+        },
+        {
+          "id": "4",
+          "name": "Caveney, Adam S",
+          "rating": 2034,
+          "results": [],
+          "sourceId": "4",
+          "usChessId": "12497048",
+          "active": true
+        },
+        {
+          "id": "6",
+          "name": "Phillips, Rene W",
+          "rating": 2000,
+          "results": [],
+          "sourceId": "6",
+          "usChessId": "11489052",
+          "active": true
+        },
+        {
+          "id": "7",
+          "name": "Baxter, Paul Anthony",
+          "rating": 1986,
+          "results": [],
+          "sourceId": "7",
+          "usChessId": "12876351",
+          "active": true
+        },
+        {
+          "id": "8",
+          "name": "Martin, Malik",
+          "rating": 1954,
+          "results": [],
+          "sourceId": "8",
+          "usChessId": "30190077",
+          "active": true
+        },
+        {
+          "id": "9",
+          "name": "Stewart, Aubrey Elijah",
+          "rating": 1953,
+          "results": [],
+          "sourceId": "9",
+          "usChessId": "16088776",
+          "active": true
+        },
+        {
+          "id": "10",
+          "name": "Costanza, Mitchell",
+          "rating": 1943,
+          "results": [],
+          "sourceId": "10",
+          "usChessId": "11489061",
+          "active": true
+        },
+        {
+          "id": "11",
+          "name": "Hargrove, James Eryk",
+          "rating": 1916,
+          "results": [],
+          "sourceId": "11",
+          "usChessId": "12694454",
+          "active": true
+        },
+        {
+          "id": "12",
+          "name": "Brack, Frank Edward",
+          "rating": 1912,
+          "results": [],
+          "sourceId": "12",
+          "usChessId": "12412040",
+          "active": true
+        },
+        {
+          "id": "13",
+          "name": "Beavers, Carl T",
+          "rating": 1912,
+          "results": [],
+          "sourceId": "13",
+          "usChessId": "10212430",
+          "active": true
+        },
+        {
+          "id": "14",
+          "name": "Rowe-Watters, Chauncey",
+          "rating": 1900,
+          "results": [],
+          "sourceId": "14",
+          "usChessId": "16727150",
+          "active": true
+        },
+        {
+          "id": "15",
+          "name": "Riley, Nathaniel",
+          "rating": 1900,
+          "results": [],
+          "sourceId": "15",
+          "usChessId": "11352758",
+          "active": true
+        },
+        {
+          "id": "16",
+          "name": "Janusa, Austin",
+          "rating": 1884,
+          "results": [],
+          "sourceId": "16",
+          "usChessId": "16531240",
+          "active": true
+        },
+        {
+          "id": "17",
+          "name": "Serice, Jackson",
+          "rating": 1841,
+          "results": [],
+          "sourceId": "17",
+          "usChessId": "14659094",
+          "active": true
+        },
+        {
+          "id": "18",
+          "name": "Butler, Bryan",
+          "rating": 1797,
+          "results": [],
+          "sourceId": "18",
+          "usChessId": "31906704",
+          "active": true
+        },
+        {
+          "id": "19",
+          "name": "Yuan, Roy",
+          "rating": 1781,
+          "results": [],
+          "sourceId": "19",
+          "usChessId": "30770821",
+          "active": true
+        },
+        {
+          "id": "21",
+          "name": "Reyes, Prince Jhamie",
+          "rating": 1746,
+          "results": [],
+          "sourceId": "21",
+          "usChessId": "32528936",
+          "active": true
+        },
+        {
+          "id": "22",
+          "name": "Wilder, Marcel Eugene",
+          "rating": 1713,
+          "results": [],
+          "sourceId": "22",
+          "usChessId": "15137535",
+          "active": true
+        },
+        {
+          "id": "24",
+          "name": "Ner, John Kenneth T",
+          "rating": 1692,
+          "results": [],
+          "sourceId": "24",
+          "usChessId": "15446333",
+          "active": true
+        },
+        {
+          "id": "32",
+          "name": "Rodriguez, Abdiel David",
+          "rating": 1452,
+          "results": [],
+          "sourceId": "32",
+          "usChessId": "32699022",
+          "active": true
+        },
+        {
+          "id": "33",
+          "name": "Cloud, Kevin",
+          "rating": 1436,
+          "results": [],
+          "sourceId": "33",
+          "usChessId": "32420868",
+          "active": true
+        },
+        {
+          "id": "36",
+          "name": "Lutz, Nicholas",
+          "rating": 1389,
+          "results": [],
+          "sourceId": "36",
+          "usChessId": "32556798",
+          "active": true
+        },
+        {
+          "id": "37",
+          "name": "Ziemba, Radoslaw",
+          "rating": 1329,
+          "results": [],
+          "sourceId": "37",
+          "usChessId": "32349288",
+          "active": true
+        },
+        {
+          "id": "38",
+          "name": "Breaux, Jacob",
+          "rating": 1259,
+          "results": [],
+          "sourceId": "38",
+          "usChessId": "30945472",
+          "active": true
+        },
+        {
+          "id": "39",
+          "name": "Wells, Torian Latravis",
+          "rating": 1172,
+          "results": [],
+          "sourceId": "39",
+          "usChessId": "30692424",
+          "active": true
+        },
+        {
+          "id": "40",
+          "name": "Marks, Jonathon",
+          "rating": 1165,
+          "results": [],
+          "sourceId": "40",
+          "usChessId": "32190448",
+          "active": true
+        },
+        {
+          "id": "41",
+          "name": "Casby, Joseph",
+          "rating": 1150,
+          "results": [],
+          "sourceId": "41",
+          "usChessId": "12595721",
+          "active": true
+        },
+        {
+          "id": "44",
+          "name": "Brooks, Sara",
+          "rating": 1047,
+          "results": [],
+          "sourceId": "44",
+          "usChessId": "32530917",
+          "active": true
+        },
+        {
+          "id": "46",
+          "name": "Cloud, Mason",
+          "rating": 915,
+          "results": [],
+          "sourceId": "46",
+          "usChessId": "32420924",
+          "active": true
+        },
+        {
+          "id": "48",
+          "name": "Anderson, Michael",
+          "rating": 558,
+          "results": [],
+          "sourceId": "48",
+          "usChessId": "33182772",
+          "active": true
+        },
+        {
+          "id": "49",
+          "name": "Reeves, Hector",
+          "rating": 0,
+          "results": [],
+          "sourceId": "49",
+          "usChessId": "31717987",
+          "active": true
+        },
+        {
+          "id": "50",
+          "name": "Fuselier, Ian",
+          "rating": 0,
+          "results": [],
+          "sourceId": "50",
+          "usChessId": "33245318",
+          "active": true
+        },
+        {
+          "id": "51",
+          "name": "FAID Jr., GAMAL BELAL",
+          "rating": 0,
+          "results": [],
+          "sourceId": "51",
+          "usChessId": "33234618",
+          "active": true
+        }
+      ],
+      "warnings": [
+        "Published row numbers identify this snapshot only; they are not original pairing numbers.",
+        "This standings source supplies no round history. Totals do not establish opponents, results or played colors."
+      ],
+      "feed": {
+        "identityScope": "snapshot-rows",
+        "roundsKnown": false,
+        "historyColumns": []
+      },
+      "completedRounds": 0,
+      "latestRound": 0,
+      "provenance": {
+        "source": "king-entrylist.csv",
+        "format": "Standings table",
+        "importedAt": "2026-11-26T00:39:54.155082+00:00",
+        "importedFile": "king-entrylist.csv",
+        "lastImportedAt": "2026-11-26T00:39:54.155086+00:00"
+      }
+    }
+  }
+]

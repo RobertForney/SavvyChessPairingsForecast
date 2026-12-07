@@ -39,6 +39,8 @@ def update_follow(tournament, body):
             tracking[key] = str(body[key] or "").strip()[:160]
     if "sourceUrl" in body:
         tracking["sourceUrl"] = _url(body["sourceUrl"])
+    if "sourceRound" in body:
+        tracking["sourceRound"] = "" if body["sourceRound"] in {None, ""} else integer(body["sourceRound"], "Source round", 1, 50)
     if "profile" in body:
         if body["profile"] not in {"unknown", "us-chess", "fide-dutch", "other"}:
             raise ValueError("Choose a supported procedure or leave it unknown.")
@@ -69,8 +71,16 @@ def update_follow(tournament, body):
         if selected and selected not in {p["id"] for p in result["players"]}:
             raise ValueError("Select yourself from the imported roster.")
         tracking["focusPlayerId"] = selected or None
+    if "forecastSettings" in body:
+        from .forecast_settings import normalize_forecast_settings
+        result["forecastSettings"] = normalize_forecast_settings(body["forecastSettings"])
     settings = deepcopy(result.get("sourceSettings", {}))
+    if "confirmSchedulePolicy" in body and not isinstance(body["confirmSchedulePolicy"], bool):
+        raise ValueError("Schedule-policy confirmation must be true or false.")
     if "schedulePolicy" in body:
+        if body["schedulePolicy"] != settings.get("schedulePolicy") or body.get("confirmSchedulePolicy") is True:
+            settings.pop("schedulePolicyUntilRound", None)
+            settings.pop("registrationPoolAssumption", None)
         if body["schedulePolicy"] not in {"unknown", "single", "separate", "merge"}:
             raise ValueError("Choose how tournament schedules are paired.")
         if body["schedulePolicy"] == "unknown":
@@ -126,12 +136,19 @@ def follow_status(tournament, rules=None):
     if tracking.get("acceleration", "unknown") == "unknown":
         missing.append("Acceleration is unconfirmed; this forecast uses the currently configured acceleration/virtual points, or ordinary unaccelerated pairings when none are entered.")
     if not tracking.get("focusPlayerId"):
-        missing.append("Select yourself after the roster arrives to see your predicted opponents.")
+        missing.append("Choose your name in Forecast for at the top of Follow tournament to see your predicted opponents.")
     current_rules = normalize_rules(rules)
     if profile in {"us-chess", "fide-dutch"} and profile != current_rules["profile"]:
         missing.append(f"Event setup lists {profile}; this forecast uses {current_rules['profile']} as an alternative rule hypothesis.")
     if tracking.get("firstRoundColor") and tracking["firstRoundColor"] != current_rules["firstRoundColor"]:
         missing.append(f"The confirmed initial color is {tracking['firstRoundColor']}; this forecast uses {current_rules['firstRoundColor']} as an alternative color hypothesis.")
+    configured_acceleration = tournament.get("acceleration", "none")
+    if isinstance(configured_acceleration, dict):
+        configured_acceleration = configured_acceleration.get("method", "none")
+    if configured_acceleration == "none" and any(v.get("points", 0) for p in players for v in p.get("virtualPoints", [])):
+        configured_acceleration = "manual"
+    if tracking.get("acceleration") in {"none", "baku", "manual"} and tracking["acceleration"] != configured_acceleration:
+        missing.append(f"Event setup lists {tracking['acceleration']} acceleration; this forecast uses {configured_acceleration} as an alternative acceleration hypothesis.")
     if not tracking.get("roundsKnown") and (tournament.get("acceleration") or tournament.get("scoring")):
         issues.append("Confirm the number of rounds before using automatic acceleration or custom event scoring.")
     if any(p.get("sourceReportedScore", 0) > player_score(p, tournament.get("completedRounds", 0)) for p in players):

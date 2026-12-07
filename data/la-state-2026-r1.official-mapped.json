@@ -1,0 +1,446 @@
+{
+  "acceleration": "unknown",
+  "firstRoundColor": null,
+  "name": "Official registration-only R1 reconstruction",
+  "players": [
+    {
+      "id": "33182772",
+      "name": "Anderson, Michael",
+      "rating": 558,
+      "schedule": "Open 4-Day",
+      "usChessId": "33182772"
+    },
+    {
+      "id": "12876351",
+      "name": "Baxter, Paul Anthony",
+      "rating": 1986,
+      "schedule": "Open 4-Day",
+      "usChessId": "12876351"
+    },
+    {
+      "id": "10212430",
+      "name": "Beavers, Carl T",
+      "rating": 1912,
+      "schedule": "Open 4-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 5
+        },
+        {
+          "points": 0.5,
+          "round": 7
+        }
+      ],
+      "usChessId": "10212430"
+    },
+    {
+      "id": "12412040",
+      "name": "Brack, Frank Edward",
+      "rating": 1912,
+      "schedule": "Open 4-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 4
+        }
+      ],
+      "usChessId": "12412040"
+    },
+    {
+      "id": "30945472",
+      "name": "Breaux, Jacob",
+      "rating": 1259,
+      "schedule": "Open 4-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 5
+        }
+      ],
+      "usChessId": "30945472"
+    },
+    {
+      "id": "32530917",
+      "name": "Brooks, Sara",
+      "rating": 1047,
+      "schedule": "Open 4-Day",
+      "usChessId": "32530917"
+    },
+    {
+      "id": "31906704",
+      "name": "Butler, Bryan",
+      "rating": 1797,
+      "schedule": "Open 4-Day",
+      "usChessId": "31906704"
+    },
+    {
+      "id": "12595721",
+      "name": "Casby, Joseph",
+      "rating": 1150,
+      "schedule": "Open 4-Day",
+      "usChessId": "12595721"
+    },
+    {
+      "id": "12497048",
+      "name": "Caveney, Adam S",
+      "rating": 2034,
+      "schedule": "Open 4-Day",
+      "usChessId": "12497048"
+    },
+    {
+      "id": "32420868",
+      "name": "Cloud, Kevin",
+      "rating": 1436,
+      "schedule": "Open 4-Day",
+      "usChessId": "32420868"
+    },
+    {
+      "id": "32420924",
+      "name": "Cloud, Mason",
+      "rating": 915,
+      "schedule": "Open 4-Day",
+      "usChessId": "32420924"
+    },
+    {
+      "id": "11489061",
+      "name": "Costanza, Mitchell",
+      "rating": 1943,
+      "schedule": "Open 4-Day",
+      "usChessId": "11489061"
+    },
+    {
+      "id": "33234618",
+      "name": "FAID Jr., GAMAL BELAL",
+      "rating": 0,
+      "schedule": "Open 4-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 1
+        },
+        {
+          "points": 0.5,
+          "round": 3
+        }
+      ],
+      "usChessId": "33234618"
+    },
+    {
+      "id": "33245318",
+      "name": "Fuselier, Ian",
+      "rating": 0,
+      "schedule": "Open 4-Day",
+      "usChessId": "33245318"
+    },
+    {
+      "id": "12694454",
+      "name": "Hargrove, James Eryk",
+      "rating": 1916,
+      "schedule": "Open 4-Day",
+      "usChessId": "12694454"
+    },
+    {
+      "id": "16531240",
+      "name": "Janusa, Austin",
+      "rating": 1884,
+      "schedule": "Open 4-Day",
+      "usChessId": "16531240"
+    },
+    {
+      "id": "32556798",
+      "name": "Lutz, Nicholas",
+      "rating": 1389,
+      "schedule": "Open 4-Day",
+      "usChessId": "32556798"
+    },
+    {
+      "id": "32190448",
+      "name": "Marks, Jonathon",
+      "rating": 1165,
+      "schedule": "Open 4-Day",
+      "usChessId": "32190448"
+    },
+    {
+      "id": "30190077",
+      "name": "Martin, Malik",
+      "rating": 1954,
+      "schedule": "Open 4-Day",
+      "usChessId": "30190077"
+    },
+    {
+      "id": "15446333",
+      "name": "Ner, John Kenneth T",
+      "rating": 1692,
+      "schedule": "Open 4-Day",
+      "usChessId": "15446333"
+    },
+    {
+      "id": "11489052",
+      "name": "Phillips, Rene W",
+      "rating": 2000,
+      "schedule": "Open 4-Day",
+      "usChessId": "11489052"
+    },
+    {
+      "id": "31717987",
+      "name": "Reeves, Hector",
+      "rating": 0,
+      "schedule": "Open 4-Day",
+      "usChessId": "31717987"
+    },
+    {
+      "id": "32528885",
+      "name": "Reyes, Oshrie Jhames",
+      "rating": 2146,
+      "schedule": "Open 4-Day",
+      "usChessId": "32528885"
+    },
+    {
+      "id": "32528936",
+      "name": "Reyes, Prince Jhamie",
+      "rating": 1746,
+      "schedule": "Open 4-Day",
+      "usChessId": "32528936"
+    },
+    {
+      "id": "11352758",
+      "name": "Riley, Nathaniel",
+      "rating": 1900,
+      "schedule": "Open 4-Day",
+      "usChessId": "11352758"
+    },
+    {
+      "id": "32699022",
+      "name": "Rodriguez, Abdiel David",
+      "rating": 1452,
+      "schedule": "Open 4-Day",
+      "usChessId": "32699022"
+    },
+    {
+      "id": "16727150",
+      "name": "Rowe-Watters, Chauncey",
+      "rating": 1900,
+      "schedule": "Open 4-Day",
+      "usChessId": "16727150"
+    },
+    {
+      "id": "14659094",
+      "name": "Serice, Jackson",
+      "rating": 1841,
+      "schedule": "Open 4-Day",
+      "usChessId": "14659094"
+    },
+    {
+      "id": "16088776",
+      "name": "Stewart, Aubrey Elijah",
+      "rating": 1953,
+      "schedule": "Open 4-Day",
+      "usChessId": "16088776"
+    },
+    {
+      "id": "30692424",
+      "name": "Wells, Torian Latravis",
+      "rating": 1172,
+      "schedule": "Open 4-Day",
+      "usChessId": "30692424"
+    },
+    {
+      "id": "15137535",
+      "name": "Wilder, Marcel Eugene",
+      "rating": 1713,
+      "schedule": "Open 4-Day",
+      "usChessId": "15137535"
+    },
+    {
+      "id": "30770821",
+      "name": "Yuan, Roy",
+      "rating": 1781,
+      "schedule": "Open 4-Day",
+      "usChessId": "30770821"
+    },
+    {
+      "id": "32349288",
+      "name": "Ziemba, Radoslaw",
+      "rating": 1329,
+      "schedule": "Open 4-Day",
+      "usChessId": "32349288"
+    },
+    {
+      "id": "12533911",
+      "name": "Apper, Lorna Zoe",
+      "rating": 1132,
+      "schedule": "Open 3-Day",
+      "usChessId": "12533911"
+    },
+    {
+      "id": "12568990",
+      "name": "Bennett, Roland D",
+      "rating": 1641,
+      "schedule": "Open 3-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 3
+        }
+      ],
+      "usChessId": "12568990"
+    },
+    {
+      "id": "32824058",
+      "name": "Braband, Bryce Carter",
+      "rating": 650,
+      "schedule": "Open 3-Day",
+      "usChessId": "32824058"
+    },
+    {
+      "id": "32824009",
+      "name": "Braband, Jude",
+      "rating": 1117,
+      "schedule": "Open 3-Day",
+      "usChessId": "32824009"
+    },
+    {
+      "id": "32684996",
+      "name": "Cryer, Anthony",
+      "rating": 1468,
+      "schedule": "Open 3-Day",
+      "usChessId": "32684996"
+    },
+    {
+      "id": "31396931",
+      "name": "Dela Bajan, Vaughn Daemian",
+      "rating": 1753,
+      "schedule": "Open 3-Day",
+      "usChessId": "31396931"
+    },
+    {
+      "id": "12546378",
+      "name": "Etienne, Jace A",
+      "rating": 1700,
+      "schedule": "Open 3-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 1
+        }
+      ],
+      "usChessId": "12546378"
+    },
+    {
+      "id": "14069988",
+      "name": "Forney, Robert",
+      "rating": 2009,
+      "schedule": "Open 3-Day",
+      "usChessId": "14069988"
+    },
+    {
+      "id": "17055557",
+      "name": "Kabachnik, Kevin",
+      "rating": 974,
+      "schedule": "Open 3-Day",
+      "usChessId": "17055557"
+    },
+    {
+      "id": "12845401",
+      "name": "FM Matta, Nicholas F",
+      "rating": 2323,
+      "schedule": "Open 3-Day",
+      "usChessId": "12845401"
+    },
+    {
+      "id": "10379504",
+      "name": "Minvielle, Steven L",
+      "rating": 1600,
+      "schedule": "Open 3-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 3
+        }
+      ],
+      "usChessId": "10379504"
+    },
+    {
+      "id": "31891143",
+      "name": "Murru, Vihas",
+      "rating": 1415,
+      "schedule": "Open 3-Day",
+      "usChessId": "31891143"
+    },
+    {
+      "id": "31912622",
+      "name": "Natal, Gregory",
+      "rating": 1613,
+      "schedule": "Open 3-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 3
+        }
+      ],
+      "usChessId": "31912622"
+    },
+    {
+      "id": "30884711",
+      "name": "Ren, Hannah",
+      "rating": 1454,
+      "schedule": "Open 3-Day",
+      "usChessId": "30884711"
+    },
+    {
+      "id": "32093700",
+      "name": "Samant, Ishan",
+      "rating": 1487,
+      "schedule": "Open 3-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 6
+        },
+        {
+          "points": 0.5,
+          "round": 7
+        }
+      ],
+      "usChessId": "32093700"
+    },
+    {
+      "id": "12049250",
+      "name": "Slaton Jr, Hershel",
+      "rating": 1400,
+      "schedule": "Open 3-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 1
+        }
+      ],
+      "usChessId": "12049250"
+    },
+    {
+      "id": "12840610",
+      "name": "Tagorda, Ramon",
+      "rating": 1677,
+      "schedule": "Open 3-Day",
+      "scheduledByes": [
+        {
+          "points": 0.5,
+          "round": 2
+        }
+      ],
+      "usChessId": "12840610"
+    },
+    {
+      "id": "13743486",
+      "name": "Webster, Dex",
+      "rating": 2317,
+      "schedule": "Open 3-Day",
+      "usChessId": "13743486"
+    }
+  ],
+  "profile": "us-chess",
+  "rounds": 7,
+  "schedulePolicy": "separate",
+  "section": "Open"
+}

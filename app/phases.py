@@ -64,6 +64,11 @@ def forecast_phases(tournament, rules, pool_forecast):
     if policy in {None, ""}:
         policy = "merge" if merge_round is not None else "unknown"
     context = _context("unconfirmed", policy, merge_round, display_schedules)
+    scope_round = settings.get("schedulePolicyUntilRound")
+    if scope_round is not None and (isinstance(scope_round, bool) or not isinstance(scope_round, int) or not 1 <= scope_round <= tournament["rounds"]):
+        return _blocked(tournament, rules, context, ["The imported schedule-pool scope is invalid. Review the announced schedule policy."])
+    if scope_round is not None and rnd > scope_round:
+        return _blocked(tournament, rules, context, ["The registration source establishes separate first-round schedules only. Confirm whether schedules stay separate or merge, and the merge round, before forecasting this round."])
     if policy not in {"unknown", "single", "separate", "merge"}:
         return _blocked(tournament, rules, context, ["Choose whether schedules form one pairing pool, stay separate, or merge at an announced round."])
     if policy == "unknown" and len(schedules) > 1 and named:

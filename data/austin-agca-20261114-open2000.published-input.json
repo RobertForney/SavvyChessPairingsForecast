@@ -1,0 +1,55 @@
+{
+  "acceleration": "unknown",
+  "firstRoundColor": null,
+  "name": "AGCA November Open 2026",
+  "players": [
+    {
+      "active": true,
+      "id": "16959235",
+      "name": "Santhosh Ayyappan",
+      "rating": 2271,
+      "usChessId": "16959235"
+    },
+    {
+      "active": true,
+      "id": "30658202",
+      "name": "Kai Lan",
+      "rating": 2065,
+      "usChessId": "30658202"
+    },
+    {
+      "active": true,
+      "id": "16669663",
+      "name": "Shahin Cazares Masoumi",
+      "rating": 1994,
+      "usChessId": "16669663"
+    },
+    {
+      "active": true,
+      "id": "32149890",
+      "name": "Muhammad Abdur Rahman Kadher Sulaimon",
+      "rating": 1871,
+      "usChessId": "32149890"
+    },
+    {
+      "active": true,
+      "id": "30701271",
+      "name": "Alan Ni",
+      "rating": 1867,
+      "usChessId": "30701271"
+    },
+    {
+      "active": true,
+      "id": "31926688",
+      "name": "Yixin Wang",
+      "rating": 1871,
+      "usChessId": "31926688"
+    }
+  ],
+  "profile": "us-chess",
+  "rounds": 4,
+  "schedulePolicy": "single",
+  "section": "Open 2000+",
+  "sourceUrl": "https://austin-chess.com/events/agca-november-open-2026-11-14",
+  "startingOrderKnown": false
+}

@@ -1,0 +1,145 @@
+Condition,Color hypothesis,Schedule,Actual board,Actual White,Actual Black,Predicted opponents matched,Predicted colors matched
+official-current-parser,W,Open 3-Day,1,"FM Matta, Nicholas F","Samant, Ishan",False,False
+official-current-parser,W,Open 3-Day,2,"Cryer, Anthony","Webster, Dex",False,False
+official-current-parser,W,Open 3-Day,3,"Forney, Robert","Ren, Hannah",False,False
+official-current-parser,W,Open 3-Day,4,"Murru, Vihas","Dela Bajan, Vaughn Daemian",False,False
+official-current-parser,W,Open 3-Day,5,"Tagorda, Ramon","Apper, Lorna Zoe",False,False
+official-current-parser,W,Open 3-Day,6,"Braband, Jude","Bennett, Roland D",False,False
+official-current-parser,W,Open 3-Day,7,"Natal, Gregory","Kabachnik, Kevin",False,False
+official-current-parser,W,Open 3-Day,8,"Braband, Bryce Carter","Minvielle, Steven L",False,False
+official-current-parser,W,Open 4-Day,1,"Reyes, Oshrie Jhames","Wilder, Marcel Eugene",False,False
+official-current-parser,W,Open 4-Day,2,"Reyes, Prince Jhamie","Caveney, Adam S",False,False
+official-current-parser,W,Open 4-Day,3,"Phillips, Rene W","Ner, John Kenneth T",False,False
+official-current-parser,W,Open 4-Day,4,"Rodriguez, Abdiel David","Baxter, Paul Anthony",False,False
+official-current-parser,W,Open 4-Day,5,"Martin, Malik","Cloud, Kevin",False,False
+official-current-parser,W,Open 4-Day,6,"Lutz, Nicholas","Stewart, Aubrey Elijah",True,True
+official-current-parser,W,Open 4-Day,7,"Costanza, Mitchell","Ziemba, Radoslaw",False,False
+official-current-parser,W,Open 4-Day,8,"Breaux, Jacob","Hargrove, James Eryk",False,False
+official-current-parser,W,Open 4-Day,9,"Beavers, Carl T","Wells, Torian Latravis",False,False
+official-current-parser,W,Open 4-Day,10,"Marks, Jonathon","Brack, Frank Edward",False,False
+official-current-parser,W,Open 4-Day,11,"Riley, Nathaniel","Casby, Joseph",False,False
+official-current-parser,W,Open 4-Day,12,"Brooks, Sara","Rowe-Watters, Chauncey",False,False
+official-current-parser,W,Open 4-Day,13,"Janusa, Austin","Cloud, Mason",False,False
+official-current-parser,W,Open 4-Day,14,"Anderson, Michael","Serice, Jackson",False,False
+official-current-parser,W,Open 4-Day,15,"Butler, Bryan","Fuselier, Ian",False,False
+official-current-parser,W,Open 4-Day,16,"Reeves, Hector","Yuan, Roy",False,False
+official-current-parser,B,Open 3-Day,1,"FM Matta, Nicholas F","Samant, Ishan",False,False
+official-current-parser,B,Open 3-Day,2,"Cryer, Anthony","Webster, Dex",False,False
+official-current-parser,B,Open 3-Day,3,"Forney, Robert","Ren, Hannah",False,False
+official-current-parser,B,Open 3-Day,4,"Murru, Vihas","Dela Bajan, Vaughn Daemian",False,False
+official-current-parser,B,Open 3-Day,5,"Tagorda, Ramon","Apper, Lorna Zoe",False,False
+official-current-parser,B,Open 3-Day,6,"Braband, Jude","Bennett, Roland D",False,False
+official-current-parser,B,Open 3-Day,7,"Natal, Gregory","Kabachnik, Kevin",False,False
+official-current-parser,B,Open 3-Day,8,"Braband, Bryce Carter","Minvielle, Steven L",False,False
+official-current-parser,B,Open 4-Day,1,"Reyes, Oshrie Jhames","Wilder, Marcel Eugene",False,False
+official-current-parser,B,Open 4-Day,2,"Reyes, Prince Jhamie","Caveney, Adam S",False,False
+official-current-parser,B,Open 4-Day,3,"Phillips, Rene W","Ner, John Kenneth T",False,False
+official-current-parser,B,Open 4-Day,4,"Rodriguez, Abdiel David","Baxter, Paul Anthony",False,False
+official-current-parser,B,Open 4-Day,5,"Martin, Malik","Cloud, Kevin",False,False
+official-current-parser,B,Open 4-Day,6,"Lutz, Nicholas","Stewart, Aubrey Elijah",True,False
+official-current-parser,B,Open 4-Day,7,"Costanza, Mitchell","Ziemba, Radoslaw",False,False
+official-current-parser,B,Open 4-Day,8,"Breaux, Jacob","Hargrove, James Eryk",False,False
+official-current-parser,B,Open 4-Day,9,"Beavers, Carl T","Wells, Torian Latravis",False,False
+official-current-parser,B,Open 4-Day,10,"Marks, Jonathon","Brack, Frank Edward",False,False
+official-current-parser,B,Open 4-Day,11,"Riley, Nathaniel","Casby, Joseph",False,False
+official-current-parser,B,Open 4-Day,12,"Brooks, Sara","Rowe-Watters, Chauncey",False,False
+official-current-parser,B,Open 4-Day,13,"Janusa, Austin","Cloud, Mason",False,False
+official-current-parser,B,Open 4-Day,14,"Anderson, Michael","Serice, Jackson",False,False
+official-current-parser,B,Open 4-Day,15,"Butler, Bryan","Fuselier, Ian",False,False
+official-current-parser,B,Open 4-Day,16,"Reeves, Hector","Yuan, Roy",False,False
+official-mapped-registration,W,Open 3-Day,1,"FM Matta, Nicholas F","Samant, Ishan",True,True
+official-mapped-registration,W,Open 3-Day,2,"Cryer, Anthony","Webster, Dex",True,True
+official-mapped-registration,W,Open 3-Day,3,"Forney, Robert","Ren, Hannah",True,True
+official-mapped-registration,W,Open 3-Day,4,"Murru, Vihas","Dela Bajan, Vaughn Daemian",True,True
+official-mapped-registration,W,Open 3-Day,5,"Tagorda, Ramon","Apper, Lorna Zoe",True,True
+official-mapped-registration,W,Open 3-Day,6,"Braband, Jude","Bennett, Roland D",True,True
+official-mapped-registration,W,Open 3-Day,7,"Natal, Gregory","Kabachnik, Kevin",True,True
+official-mapped-registration,W,Open 3-Day,8,"Braband, Bryce Carter","Minvielle, Steven L",True,True
+official-mapped-registration,W,Open 4-Day,1,"Reyes, Oshrie Jhames","Wilder, Marcel Eugene",False,False
+official-mapped-registration,W,Open 4-Day,2,"Reyes, Prince Jhamie","Caveney, Adam S",False,False
+official-mapped-registration,W,Open 4-Day,3,"Phillips, Rene W","Ner, John Kenneth T",True,True
+official-mapped-registration,W,Open 4-Day,4,"Rodriguez, Abdiel David","Baxter, Paul Anthony",True,True
+official-mapped-registration,W,Open 4-Day,5,"Martin, Malik","Cloud, Kevin",True,True
+official-mapped-registration,W,Open 4-Day,6,"Lutz, Nicholas","Stewart, Aubrey Elijah",True,True
+official-mapped-registration,W,Open 4-Day,7,"Costanza, Mitchell","Ziemba, Radoslaw",True,True
+official-mapped-registration,W,Open 4-Day,8,"Breaux, Jacob","Hargrove, James Eryk",True,True
+official-mapped-registration,W,Open 4-Day,9,"Beavers, Carl T","Wells, Torian Latravis",True,True
+official-mapped-registration,W,Open 4-Day,10,"Marks, Jonathon","Brack, Frank Edward",True,True
+official-mapped-registration,W,Open 4-Day,11,"Riley, Nathaniel","Casby, Joseph",True,True
+official-mapped-registration,W,Open 4-Day,12,"Brooks, Sara","Rowe-Watters, Chauncey",True,True
+official-mapped-registration,W,Open 4-Day,13,"Janusa, Austin","Cloud, Mason",True,True
+official-mapped-registration,W,Open 4-Day,14,"Anderson, Michael","Serice, Jackson",True,True
+official-mapped-registration,W,Open 4-Day,15,"Butler, Bryan","Fuselier, Ian",False,False
+official-mapped-registration,W,Open 4-Day,16,"Reeves, Hector","Yuan, Roy",False,False
+official-mapped-registration,B,Open 3-Day,1,"FM Matta, Nicholas F","Samant, Ishan",True,False
+official-mapped-registration,B,Open 3-Day,2,"Cryer, Anthony","Webster, Dex",True,False
+official-mapped-registration,B,Open 3-Day,3,"Forney, Robert","Ren, Hannah",True,False
+official-mapped-registration,B,Open 3-Day,4,"Murru, Vihas","Dela Bajan, Vaughn Daemian",True,False
+official-mapped-registration,B,Open 3-Day,5,"Tagorda, Ramon","Apper, Lorna Zoe",True,False
+official-mapped-registration,B,Open 3-Day,6,"Braband, Jude","Bennett, Roland D",True,False
+official-mapped-registration,B,Open 3-Day,7,"Natal, Gregory","Kabachnik, Kevin",True,False
+official-mapped-registration,B,Open 3-Day,8,"Braband, Bryce Carter","Minvielle, Steven L",True,False
+official-mapped-registration,B,Open 4-Day,1,"Reyes, Oshrie Jhames","Wilder, Marcel Eugene",False,False
+official-mapped-registration,B,Open 4-Day,2,"Reyes, Prince Jhamie","Caveney, Adam S",False,False
+official-mapped-registration,B,Open 4-Day,3,"Phillips, Rene W","Ner, John Kenneth T",True,False
+official-mapped-registration,B,Open 4-Day,4,"Rodriguez, Abdiel David","Baxter, Paul Anthony",True,False
+official-mapped-registration,B,Open 4-Day,5,"Martin, Malik","Cloud, Kevin",True,False
+official-mapped-registration,B,Open 4-Day,6,"Lutz, Nicholas","Stewart, Aubrey Elijah",True,False
+official-mapped-registration,B,Open 4-Day,7,"Costanza, Mitchell","Ziemba, Radoslaw",True,False
+official-mapped-registration,B,Open 4-Day,8,"Breaux, Jacob","Hargrove, James Eryk",True,False
+official-mapped-registration,B,Open 4-Day,9,"Beavers, Carl T","Wells, Torian Latravis",True,False
+official-mapped-registration,B,Open 4-Day,10,"Marks, Jonathon","Brack, Frank Edward",True,False
+official-mapped-registration,B,Open 4-Day,11,"Riley, Nathaniel","Casby, Joseph",True,False
+official-mapped-registration,B,Open 4-Day,12,"Brooks, Sara","Rowe-Watters, Chauncey",True,False
+official-mapped-registration,B,Open 4-Day,13,"Janusa, Austin","Cloud, Mason",True,False
+official-mapped-registration,B,Open 4-Day,14,"Anderson, Michael","Serice, Jackson",True,False
+official-mapped-registration,B,Open 4-Day,15,"Butler, Bryan","Fuselier, Ian",False,False
+official-mapped-registration,B,Open 4-Day,16,"Reeves, Hector","Yuan, Roy",False,False
+king-mapped-registration,W,Open 3-Day,1,"FM Matta, Nicholas F","Samant, Ishan",True,True
+king-mapped-registration,W,Open 3-Day,2,"Cryer, Anthony","Webster, Dex",True,True
+king-mapped-registration,W,Open 3-Day,3,"Forney, Robert","Ren, Hannah",True,True
+king-mapped-registration,W,Open 3-Day,4,"Murru, Vihas","Dela Bajan, Vaughn Daemian",True,True
+king-mapped-registration,W,Open 3-Day,5,"Tagorda, Ramon","Apper, Lorna Zoe",False,False
+king-mapped-registration,W,Open 3-Day,6,"Braband, Jude","Bennett, Roland D",False,False
+king-mapped-registration,W,Open 3-Day,7,"Natal, Gregory","Kabachnik, Kevin",False,False
+king-mapped-registration,W,Open 3-Day,8,"Braband, Bryce Carter","Minvielle, Steven L",False,False
+king-mapped-registration,W,Open 4-Day,1,"Reyes, Oshrie Jhames","Wilder, Marcel Eugene",False,False
+king-mapped-registration,W,Open 4-Day,2,"Reyes, Prince Jhamie","Caveney, Adam S",False,False
+king-mapped-registration,W,Open 4-Day,3,"Phillips, Rene W","Ner, John Kenneth T",True,True
+king-mapped-registration,W,Open 4-Day,4,"Rodriguez, Abdiel David","Baxter, Paul Anthony",True,True
+king-mapped-registration,W,Open 4-Day,5,"Martin, Malik","Cloud, Kevin",True,True
+king-mapped-registration,W,Open 4-Day,6,"Lutz, Nicholas","Stewart, Aubrey Elijah",True,True
+king-mapped-registration,W,Open 4-Day,7,"Costanza, Mitchell","Ziemba, Radoslaw",True,True
+king-mapped-registration,W,Open 4-Day,8,"Breaux, Jacob","Hargrove, James Eryk",True,True
+king-mapped-registration,W,Open 4-Day,9,"Beavers, Carl T","Wells, Torian Latravis",True,True
+king-mapped-registration,W,Open 4-Day,10,"Marks, Jonathon","Brack, Frank Edward",True,True
+king-mapped-registration,W,Open 4-Day,11,"Riley, Nathaniel","Casby, Joseph",True,True
+king-mapped-registration,W,Open 4-Day,12,"Brooks, Sara","Rowe-Watters, Chauncey",True,True
+king-mapped-registration,W,Open 4-Day,13,"Janusa, Austin","Cloud, Mason",True,True
+king-mapped-registration,W,Open 4-Day,14,"Anderson, Michael","Serice, Jackson",True,True
+king-mapped-registration,W,Open 4-Day,15,"Butler, Bryan","Fuselier, Ian",False,False
+king-mapped-registration,W,Open 4-Day,16,"Reeves, Hector","Yuan, Roy",False,False
+king-mapped-registration,B,Open 3-Day,1,"FM Matta, Nicholas F","Samant, Ishan",True,False
+king-mapped-registration,B,Open 3-Day,2,"Cryer, Anthony","Webster, Dex",True,False
+king-mapped-registration,B,Open 3-Day,3,"Forney, Robert","Ren, Hannah",True,False
+king-mapped-registration,B,Open 3-Day,4,"Murru, Vihas","Dela Bajan, Vaughn Daemian",True,False
+king-mapped-registration,B,Open 3-Day,5,"Tagorda, Ramon","Apper, Lorna Zoe",False,False
+king-mapped-registration,B,Open 3-Day,6,"Braband, Jude","Bennett, Roland D",False,False
+king-mapped-registration,B,Open 3-Day,7,"Natal, Gregory","Kabachnik, Kevin",False,False
+king-mapped-registration,B,Open 3-Day,8,"Braband, Bryce Carter","Minvielle, Steven L",False,False
+king-mapped-registration,B,Open 4-Day,1,"Reyes, Oshrie Jhames","Wilder, Marcel Eugene",False,False
+king-mapped-registration,B,Open 4-Day,2,"Reyes, Prince Jhamie","Caveney, Adam S",False,False
+king-mapped-registration,B,Open 4-Day,3,"Phillips, Rene W","Ner, John Kenneth T",True,False
+king-mapped-registration,B,Open 4-Day,4,"Rodriguez, Abdiel David","Baxter, Paul Anthony",True,False
+king-mapped-registration,B,Open 4-Day,5,"Martin, Malik","Cloud, Kevin",True,False
+king-mapped-registration,B,Open 4-Day,6,"Lutz, Nicholas","Stewart, Aubrey Elijah",True,False
+king-mapped-registration,B,Open 4-Day,7,"Costanza, Mitchell","Ziemba, Radoslaw",True,False
+king-mapped-registration,B,Open 4-Day,8,"Breaux, Jacob","Hargrove, James Eryk",True,False
+king-mapped-registration,B,Open 4-Day,9,"Beavers, Carl T","Wells, Torian Latravis",True,False
+king-mapped-registration,B,Open 4-Day,10,"Marks, Jonathon","Brack, Frank Edward",True,False
+king-mapped-registration,B,Open 4-Day,11,"Riley, Nathaniel","Casby, Joseph",True,False
+king-mapped-registration,B,Open 4-Day,12,"Brooks, Sara","Rowe-Watters, Chauncey",True,False
+king-mapped-registration,B,Open 4-Day,13,"Janusa, Austin","Cloud, Mason",True,False
+king-mapped-registration,B,Open 4-Day,14,"Anderson, Michael","Serice, Jackson",True,False
+king-mapped-registration,B,Open 4-Day,15,"Butler, Bryan","Fuselier, Ian",False,False
+king-mapped-registration,B,Open 4-Day,16,"Reeves, Hector","Yuan, Roy",False,False

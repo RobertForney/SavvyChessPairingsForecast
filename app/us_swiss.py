@@ -25,6 +25,10 @@ class _Planner:
         self.players = {p["id"]: p for p in players}
         self.started = started
         self.deadline = started + rules["searchMillis"] / 1000
+        from .execution import deadline
+        request_deadline = deadline()
+        if request_deadline is not None:
+            self.deadline = min(self.deadline, request_deadline)
         self.nodes = 0
         self.stopped = False
         self.quota_reached = False
